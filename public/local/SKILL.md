@@ -9,11 +9,11 @@ Use the full performance at https://youtu.be/VIDEO_ID. Transcribe from the begin
 
 ## Install and verify
 
-Use macOS, Linux or WSL with Git, uv, FFmpeg (including ffprobe), and Deno on PATH. Inspect the readable launcher and scripts at https://github.com/Robinnnnn/skills/tree/63c34c439941bff29de3f5f90ca37300c3878bb5/skills/yt-guitar-tabs. In a fresh work directory, check out that exact revision. uv provisions Python 3.11 and the analysis packages on first use.
+Use macOS, Linux or WSL with Git, uv, FFmpeg (including ffprobe), and Deno on PATH. Inspect the readable launcher and scripts at https://github.com/Robinnnnn/skills/tree/a43c989ffcc57c32ae5ee492bb9df2cf3ceebfa1/skills/yt-guitar-tabs. In a fresh work directory, check out that exact revision. uv provisions Python 3.11 and the analysis packages on first use.
 
 ```sh
 git clone https://github.com/Robinnnnn/skills.git skill-source
-git -C skill-source checkout --detach 63c34c439941bff29de3f5f90ca37300c3878bb5
+git -C skill-source checkout --detach a43c989ffcc57c32ae5ee492bb9df2cf3ceebfa1
 skill-source/skills/yt-guitar-tabs/scripts/transcribe --check --output local-check
 ```
 
@@ -34,6 +34,16 @@ skill-source/skills/yt-guitar-tabs/scripts/transcribe 'https://youtu.be/VIDEO_ID
 ```
 
 Pass --tuning D2,A2,D3,G3,B3,E4 --capo 2 --frets 22 for that setup. Use --output DIRECTORY for another destination. Keep the run directory and rerun the same command to resume saved successful reviews. If YouTube declines the recording, report the source failure.
+
+## Review a difficult phrase
+
+To double-check a section, extract video frames just before, at and after each note onset from the saved performance. This step runs offline.
+
+```sh
+skill-source/skills/yt-guitar-tabs/scripts/transcribe --review-phrase guitar-tabs/VIDEO_ID --start 0:08 --end 0:14
+```
+
+Inspect the pictures alongside the candidate fingerings. Report which string or fret contacts you can see and where neighboring notes support the hand position. Mark obscured contacts unclear.
 
 ## Deliver
 
