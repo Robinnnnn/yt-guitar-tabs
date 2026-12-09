@@ -109,11 +109,12 @@ export function mountSongPicker(songs, navigate) {
       if (!response.ok) throw new Error('Library unavailable');
       const {scope, jobs} = await response.json();
       if (turn !== read) return;
-      const ready = scope === 'signed-out' ? [] : jobs.filter(job => job.status === 'ready');
-      section = ready.length ? [
+      const visible = scope === 'signed-out' ? [] : jobs.filter(job => ['queued','processing','ready'].includes(job.status));
+      section = visible.length ? [
         {title:scope === 'account' ? 'Your tabs' : 'Saved for this session', divider:true},
-        ...ready.map(job => ({value:'/?job=' + job.id, title:job.title || 'Your transcription',
-          detail:job.mode === 'full' ? 'Full track' : '15-second preview'}))
+        ...visible.map(job => ({value:'/?job=' + job.id, title:job.title || 'Your transcription',
+          detail:job.status === 'queued' ? 'Queued' : job.status === 'processing' ? 'Transcribing…'
+            : job.mode === 'full' ? 'Full track' : '15-second preview'}))
       ] : [];
     } catch {
       // Keep the last available list. Reopening the picker fetches it again.
