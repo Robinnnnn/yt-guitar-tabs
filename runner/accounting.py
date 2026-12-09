@@ -3,6 +3,7 @@ from collections import defaultdict
 from contextlib import closing, contextmanager
 from contextvars import ContextVar
 from decimal import Decimal, InvalidOperation
+import hashlib
 import sqlite3
 import threading
 import time
@@ -48,6 +49,12 @@ class Ledger:
                     attempt INTEGER PRIMARY KEY, item_hash TEXT NOT NULL, sent_ms INTEGER NOT NULL, received_ms INTEGER
                 );
                 CREATE TABLE IF NOT EXISTS receipts (id TEXT PRIMARY KEY, input TEXT, model TEXT, usd TEXT);
+                CREATE TABLE IF NOT EXISTS review_wave_members (
+                    batch TEXT NOT NULL, kind TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(kind,value));
+                CREATE INDEX IF NOT EXISTS review_wave_batch ON review_wave_members(batch);
+                CREATE VIEW IF NOT EXISTS unlinked_attempts AS
+                    SELECT a.rowid AS attempt_no,a.* FROM attempts a WHERE a.receipt IS NULL AND NOT EXISTS (
+                        SELECT 1 FROM review_wave_members w WHERE w.kind='attempt' AND w.value=CAST(a.rowid AS TEXT));
             """)
             db.execute("INSERT OR IGNORE INTO origin VALUES (1,?)", (legacy,))
 
@@ -93,6 +100,8 @@ class Ledger:
         # Include known successful calls that predate the ledger or a response checkpoint.
         with self.db() as db:
             for reply in rows:
+                if reply.get("reconciledWave") and not reply.get("request_id"):
+                    continue
                 self.receipt(db, reply["request_id"], reply.get("inputType", "video"),
                              reply["model"], reply.get("cost_usd"))
 
@@ -139,6 +148,44 @@ class Ledger:
                 JOIN receipts r ON r.id=a.receipt WHERE a.http_status=200 ORDER BY a.rowid""")
             return {key:(receipt,model,cost) for key,receipt,model,cost in rows}
 
+    def reconciled_review_items(self):
+        with self.db() as db:
+            return dict(db.execute("SELECT value,batch FROM review_wave_members WHERE kind='item'"))
+
+    def settle_review_wave(self, model, anchor, charges, item_keys):
+        """Record a provider-confirmed set without assigning a receipt to an individual fingering."""
+        n = len(charges)
+        if not n or len(set(item_keys)) != n or any(usd(value) is None for value in charges.values()):
+            raise ValueError("Invalid batch accounting evidence")
+        if any(not isinstance(k,str) or not 0 < len(k) <= 256 for k in charges) or anchor in charges:
+            raise ValueError("Invalid batch receipts")
+        group = hashlib.sha256(repr((model,anchor,sorted(charges),sorted(item_keys))).encode()).hexdigest()
+        with self.db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            previous = dict(db.execute("""SELECT r.id,r.usd FROM review_wave_members w
+                JOIN receipts r ON r.id=w.value WHERE w.batch=? AND w.kind='receipt'""",(group,)))
+            if previous:
+                if {k:usd(v) for k,v in previous.items()} != {k:usd(v) for k,v in charges.items()}:
+                    raise ValueError("Reconciliation conflicts with the saved prices")
+                return
+            if not db.execute("SELECT 1 FROM receipts WHERE id=? AND model=? AND input='fretboard-crops'",
+                              (anchor,model)).fetchone():
+                raise ValueError("The provider wave's confirmed sibling is absent")
+            pending = list(db.execute("""SELECT a.attempt_no,k.item_hash FROM unlinked_attempts a
+                LEFT JOIN review_attempt_items k ON k.attempt=a.attempt_no
+                LEFT JOIN unreceipted_charges u ON u.attempt=a.attempt_no
+                WHERE a.input='fretboard-crops' AND a.model=? AND a.http_status IS NULL AND u.usd IS NULL""",(model,)))
+            if len(pending) != n or any(key and key not in item_keys for _,key in pending):
+                raise ValueError("The interrupted request set does not match the evidence")
+            for receipt,price in charges.items():
+                if db.execute("SELECT 1 FROM receipts WHERE id=?",(receipt,)).fetchone():
+                    raise ValueError("A supplied receipt was already recorded")
+                self.receipt(db,receipt,"fretboard-crops",model,price)
+            members = [("attempt",str(num)) for num,_ in pending]
+            members += [("receipt",receipt) for receipt in charges]
+            members += [("item",key) for key in item_keys]
+            db.executemany("INSERT INTO review_wave_members VALUES (?,?,?)",[(group,k,v) for k,v in members])
+
     def previous_visual_attempts(self, input_type):
         with self.db() as db:
             stages = db.execute("SELECT COUNT(*) FROM stages WHERE stage='disputeReview'").fetchone()[0]
@@ -151,8 +198,8 @@ class Ledger:
         method = "fretboard-crops"
         with self.db() as db:
             unknown = db.execute("""
-                SELECT COUNT(*) FROM attempts a LEFT JOIN unreceipted_charges c ON c.attempt=a.rowid
-                WHERE a.input=? AND a.receipt IS NULL AND c.usd IS NULL
+                SELECT COUNT(*) FROM unlinked_attempts a LEFT JOIN unreceipted_charges c ON c.attempt=a.attempt_no
+                WHERE a.input=? AND c.usd IS NULL
                   AND (a.http_status IS NULL OR a.http_status NOT IN (401,402,403))""", (method,)).fetchone()[0]
             charges = [usd(r[0]) for r in db.execute(
                 "SELECT usd FROM receipts WHERE input=? UNION ALL "
@@ -176,15 +223,18 @@ class Ledger:
             receipts = list(db.execute("SELECT input,model,usd FROM receipts"))
             unidentified = [usd(row[0]) for row in db.execute("SELECT usd FROM unreceipted_charges")]
             untracked = db.execute("""SELECT COUNT(*) FROM receipts WHERE NOT EXISTS
-                                      (SELECT 1 FROM attempts WHERE attempts.receipt=receipts.id)""").fetchone()[0]
+                                      (SELECT 1 FROM attempts WHERE attempts.receipt=receipts.id) AND NOT EXISTS
+                                      (SELECT 1 FROM review_wave_members WHERE kind='receipt' AND value=receipts.id)""").fetchone()[0]
             unreceipted_groups = [
                 {"inputType":method, "model":model, "attempts":count, "reportedUsd":float(cost) if cost is not None else None}
                 for method, model, count, cost in db.execute("""
                     SELECT a.input,a.model,COUNT(*),SUM(CAST(c.usd AS REAL))
-                    FROM attempts a LEFT JOIN unreceipted_charges c ON c.attempt=a.rowid
-                    WHERE a.receipt IS NULL GROUP BY a.input,a.model ORDER BY a.input,a.model""")
+                    FROM unlinked_attempts a LEFT JOIN unreceipted_charges c ON c.attempt=a.attempt_no
+                    GROUP BY a.input,a.model ORDER BY a.input,a.model""")
             ]
-            attempts, missing = db.execute("SELECT COUNT(*),COUNT(*)-COUNT(receipt) FROM attempts").fetchone()
+            attempts = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
+            missing = db.execute("SELECT COUNT(*) FROM unlinked_attempts").fetchone()[0]
+            wave_receipts = db.execute("SELECT COUNT(*) FROM review_wave_members WHERE kind='receipt'").fetchone()[0]
         stage_seconds = {name:None for name in STAGES}
         for stage, seconds, _ in stages:
             if seconds is not None:
@@ -209,7 +259,7 @@ class Ledger:
                       "totalRecordedSeconds":sum(durations) if durations else None},
             "providerBreakdown":breakdown, "reportedRequests":len(known), "knownSubtotalUsd":subtotal,
             "providerAccounting":{"coverage":"complete" if full_accounting else "partial",
-                                  "attempts":None if partial_history else attempts, "recordedAttempts":attempts,
+                                  "attempts":None if partial_history else attempts, "recordedAttempts":attempts, "waveReconciledReceipts":wave_receipts,
                                   "unreceiptedAttempts":None if partial_history else missing, "recordedUnreceiptedAttempts":missing,
                                   "unreceiptedReportedRequests":len(unidentified),
                                   "unreceiptedReportedUsd":float(sum(unidentified)) if unidentified else None,

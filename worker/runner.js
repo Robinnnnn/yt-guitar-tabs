@@ -78,14 +78,14 @@ export class TranscriptionRunner extends DurableObject {
     return response.json();
   }
 
-  async #prepareResume(id, upstream, expectedReady) {
+  async #prepareResume(id, upstream, expectedReady, reconcileReceipts = false) {
     const container = this.ctx.container;
     const storage = this.ctx.storage;
     const pending = await storage.get('upgrade');
-    const {status,retryable} = await this.#jobStatus(id,upstream);
+    const {status,retryable,needsReceiptReconciliation} = await this.#jobStatus(id,upstream);
     if (status === 'processing' || status === 'queued') return upstream;
     if (expectedReady && status !== 'ready') throw new Error('Published runner checkpoint is missing');
-    if (status !== 'ready' || !retryable) return upstream;
+    if (status !== 'ready' || !(retryable || (reconcileReceipts && needsReceiptReconciliation))) return upstream;
 
     const revision = await this.#guestText(['cat','/release/revision']);
     if (!pending && revision === runnerRelease.RUNNER_SHA256) return upstream;
@@ -120,8 +120,8 @@ export class TranscriptionRunner extends DurableObject {
       let upstream = await this.#ready();
       const before = await this.#jobStatus(id,upstream);
       if (before.status !== 'ready') return {eligible:false,status:before.status};
-      if (before.retryable) {
-        upstream = await this.#prepareResume(id,upstream,true);
+      if (before.retryable || before.needsReceiptReconciliation) {
+        upstream = await this.#prepareResume(id,upstream,true,true);
       } else if (!await this.ctx.storage.get('verifiedFingerprint')) {
         return {eligible:false,status:before.status};
       }

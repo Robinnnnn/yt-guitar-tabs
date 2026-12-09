@@ -13,6 +13,33 @@ class AccountingTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.job = Path(self.temp.name)
 
+    def test_wave_reconciliation_is_atomic_idempotent_and_preserves_unassigned_positions(self):
+        ledger = Ledger(self.job)
+        model = "test-glm"
+        with ledger.db() as db:
+            db.executemany("INSERT INTO attempts(input,model,receipt,http_status) VALUES ('fretboard-crops',?,?,?)",
+                           [(model,"anchor",200),(model,None,None),(model,None,None)])
+            ledger.receipt(db,"anchor","fretboard-crops",model,.01)
+        charges={"external-a":".009","external-b":".012"}
+        keys=["candidate-z","candidate-x"]
+        with self.assertRaises(ValueError):
+            ledger.settle_review_wave(model,"wrong",charges,keys)
+        self.assertIsNone(ledger.second_review_spend())
+        ledger.settle_review_wave(model,"anchor",charges,keys)
+        ledger.settle_review_wave(model,"anchor",dict(reversed(list(charges.items()))),list(reversed(keys)))
+        self.assertEqual(float(ledger.second_review_spend()),.031)
+        summary=ledger.summary()["providerAccounting"]
+        self.assertEqual((summary["totalUsd"],summary["recordedAttempts"],summary["unreceiptedAttempts"],
+                          summary["waveReconciledReceipts"]),(.031,3,0,2))
+        groups=ledger.reconciled_review_items()
+        self.assertEqual(set(groups),set(keys))
+        self.assertEqual(len(set(groups.values())),1)
+        with ledger.db() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM attempts WHERE receipt IS NULL").fetchone()[0],2)
+        with self.assertRaises(ValueError):
+            ledger.settle_review_wave(model,"anchor",{**charges,"external-a":".05"},keys)
+        self.assertEqual(float(ledger.second_review_spend()),.031)
+
     def send(self, ledger, input_type, body, status=200):
         response = Mock(status_code=status)
         response.json.return_value = body

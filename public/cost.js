@@ -146,6 +146,8 @@ export function mountCost() {
       const prefix = known(accounting.unreceiptedAttempts) ? ' ' : ' At least ';
       note += prefix + count(missing) + (missing === 1 ? ' attempt has' : ' attempts have') + ' no receipt.';
     }
+    const verified = accounting?.waveReconciledReceipts;
+    if (verified > 0) note += ' ' + count(verified) + ' charges verified together in OpenRouter activity.';
     byId('cost-note').textContent = note.trim();
     byId('cost-note').hidden = !note;
     showTiming(cost?.timing);

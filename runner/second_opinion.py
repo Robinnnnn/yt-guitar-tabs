@@ -128,11 +128,19 @@ def summarize(plan, disputed, reviewed):
 
 def recover_tracked_receipts(work, events, primary, policy, ledger):
     tracked = ledger.tracked_review_receipts()
-    if not tracked:
+    reconciled = ledger.reconciled_review_items()
+    if not tracked and not reconciled:
         return
     for item in review_plan(events,primary,policy)[0]:
         path = cache_path(work,item)
-        if path.exists() or path.stem not in tracked:
+        if path.exists():
+            continue
+        if path.stem in reconciled:
+            path.parent.mkdir(exist_ok=True)
+            save_json(path,{"time":item["time"], "invalidOutput":True, "model":MODEL, "inputType":IMAGE_TYPE,
+                            "reconciledWave":reconciled[path.stem]})
+            continue
+        if path.stem not in tracked:
             continue
         # The provider charged this exact group before its validated choice reached disk.
         # A missing choice is never interpreted as a vote and must never be billed again.

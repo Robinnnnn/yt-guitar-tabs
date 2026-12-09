@@ -464,6 +464,37 @@ def generate(job, key):
         os.environ.pop("OPENROUTER_API_KEY", None)
 
 
+def reconcile_review_wave(job, evidence):
+    """Operator-only import of verified account activity on a terminal job, without provider calls."""
+    if (evidence.get("jobId") != job.name or evidence.get("model") != second_opinion.MODEL
+            or not (job/"result.json").is_file() or json.loads((job/"result.json").read_text()).get("status") != "ready"):
+        raise ValueError("Expected the corresponding terminal job and model")
+    work = job/"work"
+    events = json.loads((work/"notes.json").read_text())["events"]
+    primary = saved_reviews(work,events)
+    policy = json.loads((job/"job.json").read_text()).get("secondaryReviewMode","full")
+    targets = evidence["onsets"]
+    charges = {r["id"]:r["usd"] for r in evidence["charges"]}
+    if len(charges) != len(evidence["charges"]) or len(set(targets)) != len(targets) or len(charges) != len(targets):
+        raise ValueError("Expected one distinct billed request per affected position")
+    plan = second_opinion.review_plan(events,primary,policy)[0]
+    indices = [i for i,item in enumerate(plan) if item["time"] in targets]
+    anchor_indices = []
+    for i,item in enumerate(plan):
+        path = second_opinion.cache_path(work,item)
+        if path.is_file() and json.loads(path.read_text()).get("request_id") == evidence["anchorReceipt"]:
+            anchor_indices.append(i)
+    wave = sorted(indices + anchor_indices)
+    if len(anchor_indices) != 1 or wave != list(range(wave[0],wave[0] + len(wave))) or len(wave) > 3:
+        raise ValueError("Expected a single independently verified sibling in the same dispatch wave")
+    paths = [second_opinion.cache_path(work,plan[i]) for i in indices]
+    if len(paths) != len(targets) or any(path.exists() and not json.loads(path.read_text()).get("reconciledWave") for path in paths):
+        raise ValueError("Evidence does not match only unresolved positions in the immutable review plan")
+    ledger = Ledger(job)
+    ledger.settle_review_wave(second_opinion.MODEL,evidence["anchorReceipt"],charges,[p.stem for p in paths])
+    return publish_checkpoint(job)
+
+
 def publish_checkpoint(job):
     """Build a fresh, playable partial from this job's saved files without contacting a provider."""
     os.environ.pop("OPENROUTER_API_KEY", None)
@@ -511,6 +542,9 @@ def watch_service():
 
 def main():
     os.umask(0o077)
+    if len(sys.argv) == 4 and sys.argv[1] == "--reconcile-review-wave":
+        reconcile_review_wave(Path(sys.argv[2]), json.loads(Path(sys.argv[3]).read_text()))
+        return
     if len(sys.argv) == 3 and sys.argv[1] == "--publish-checkpoint":
         publish_checkpoint(Path(sys.argv[2]))
         return
