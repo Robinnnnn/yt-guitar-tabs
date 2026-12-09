@@ -13,8 +13,18 @@ export function runnerFetch(env, fallback = fetch) {
   return async (address, options) => {
     const path = new URL(address).pathname;
     const metadata = path.startsWith('/video-duration/');
-    const id = metadata ? 'metadata-' + runnerRelease.RUNNER_SHA256.slice(0,12) : path === '/jobs' ? JSON.parse(options.body).id : path.split('/')[2];
-    const response = await env.RUNNERS.getByName(id).fetch(address, options);
+    const spec = path === '/jobs' ? JSON.parse(options.body) : null;
+    const revision = runnerRelease.RUNNER_SHA256;
+    const id = metadata ? 'metadata-' + revision.slice(0,12) : spec?.id ?? path.split('/')[2];
+    const stub = env.RUNNERS.getByName(id);
+    if (metadata || (spec && !spec.resumeReviews)) {
+      // Edge and Durable Object code can roll forward at different times.
+      // Prove the guest runtime before forwarding a new job or serving metadata.
+      let ready = false;
+      try { ready = await stub.confirmFreshRelease(revision, metadata); } catch { /* Older DO has no such RPC. */ }
+      if (!ready) return new Response(null,{status:503});
+    }
+    const response = await stub.fetch(address, options);
     if (response.headers.get('X-Unregistered-Runner') && env.LEGACY_RUNNER_ORIGIN && options.method !== 'POST') {
       await response.body?.cancel();
       return fallback(new URL(path, env.LEGACY_RUNNER_ORIGIN).href, options);
@@ -61,6 +71,26 @@ export class TranscriptionRunner extends DurableObject {
       await scheduler.wait(350);
     }
     throw new Error('Runner startup timed out');
+  }
+
+  async confirmFreshRelease(expected, metadata) {
+    if (expected !== runnerRelease.RUNNER_SHA256) return false;
+    return this.#exclusive(async () => {
+      // A duplicate submission must keep its existing job and pinned filesystem.
+      if (await this.ctx.storage.get('job')) return !metadata;
+      if (this.confirmedRelease === expected && this.ctx.container.running) return true;
+      await this.#ready();
+      const revision = () => this.#guestText(['cat','/release/revision']);
+      if (await revision() !== expected) {
+        // A metadata guest holds no job, no snapshot and no paid work.
+        if (!metadata || await this.ctx.storage.get('snapshot')) return false;
+        await this.ctx.container.destroy();
+        await this.#ready();
+        if (await revision() !== expected) return false;
+      }
+      this.confirmedRelease = expected;
+      return true;
+    });
   }
 
   async #guestText(args) {
