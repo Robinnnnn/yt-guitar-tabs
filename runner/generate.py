@@ -114,11 +114,11 @@ def diagnostic(exc):
         status = exc.response.status_code
         kind = "provider_http"
         details = {}
-        if status == 402:
-            kind = "payment_required"
+        if status in (402,403):
+            kind = "payment_required" if status == 402 else "provider_http"
             try:
                 error = exc.response.json()["error"]
-                text = str(error["message"])[:2000].lower()
+                text = str(error.get("message", ""))[:2000].lower()
                 metadata = error.get("metadata") or {}
                 source = metadata.get("limit_source") if isinstance(metadata,dict) else None
                 if source in ("openrouter_key_limit","openrouter_credits","openrouter_in_flight_budget"):
@@ -126,9 +126,11 @@ def diagnostic(exc):
                 match = re.search(r"estimated (?:request )?cost(?: of| is|:)?\s*\$([0-9]{1,8}(?:\.[0-9]{1,12})?)",text)
                 if match:
                     details["estimatedRequestUsd"] = float(match.group(1))
-            except (ValueError, TypeError, KeyError):
+            except (ValueError, TypeError, KeyError, AttributeError):
                 text = ""
-            if any(s in text for s in ("estimated cost", "estimated request", "requires more credits",
+            if status == 403 and details.get("limitSource") == "openrouter_key_limit":
+                kind = "key_limit"
+            elif any(s in text for s in ("estimated cost", "estimated request", "requires more credits",
                                        "can only afford", "more credits or fewer", "requested up to")):
                 kind = "request_estimate"
             elif any(s in text for s in ("key limit", "key credit limit", "key spending limit")):
@@ -174,7 +176,7 @@ def check_review_allowance(ledger, allowance):
     if spent is None:
         raise SupplementPaused("missing_price")
     # Reserve the highest measured GLM request from the 8-call pilot, rounded up.
-    # Requests are serial. Provider billing can still vary on an in-flight request.
+    # Near the allowance, requests run serially. In-flight prices can still vary.
     if usd(allowance) is None or spent + usd(".02") > usd(allowance):
         raise SupplementPaused("allowance")
 

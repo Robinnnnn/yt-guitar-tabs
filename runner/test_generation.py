@@ -72,6 +72,15 @@ class ReviewsTests(unittest.TestCase):
             self.assertFalse(generate.recover_charged_opinion(self.job,ledger,[],{},"full","full"))
             self.assertFalse(path.exists())
 
+    def test_forbidden_key_limit_distinguished_from_generic_refusal(self):
+        response = requests.Response()
+        response.status_code = 403
+        response._content = b'{"error":{"message":"Forbidden","metadata":{"limit_source":"openrouter_key_limit"}}}'
+        exc = requests.HTTPError(response=response)
+        self.assertEqual(generate.diagnostic(exc), {"httpStatus":403,"kind":"key_limit","limitSource":"openrouter_key_limit"})
+        response._content = b'{"error":{"message":"Forbidden","metadata":{"limit_source":"another_policy"}}}'
+        self.assertEqual(generate.diagnostic(exc), {"httpStatus":403,"kind":"provider_http"})
+
     def test_payment_fallback_then_partial(self):
         def partial(e, video, seconds, tuning, cache, checkpoint):
             self.assertEqual(len(e), 3)
