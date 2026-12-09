@@ -33,8 +33,7 @@ def make():
     data = assets/'data'
     media = assets/'media'
     exports = assets/'songs'/DEMO
-    share = assets/'share'
-    for path in (data,media,exports,share):
+    for path in (data,media,exports):
         path.mkdir(parents=True,exist_ok=True)
     events = []
     samples = [0.0] * (SECONDS * RATE)
@@ -73,8 +72,6 @@ def make():
             '-c:a','aac','-b:a','96k','-movflags','+faststart','-shortest',str(video)],check=True)
         subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i',str(video),'-frames:v','1',
                         '-map_metadata','-1',str(media/'poster.jpg')],check=True)
-        subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i',str(video),'-frames:v','1',
-                        '-vf','scale=1200:676,crop=1200:630','-map_metadata','-1',str(share/(DEMO+'.jpg'))],check=True)
     measures=[dict(number=n+1,start=n*4,end=(n+1)*4) for n in range(3)]
     write_json(data/'score.json',dict(title=TITLE,artist=ARTIST,source=None,duration=SECONDS,setup='Standard tuning',
         stringLabels=['e','B','G','D','A','E'],stringNames=['E (s1)','B (s2)','G (s3)','D (s4)','A (s5)','E (s6)'],

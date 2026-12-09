@@ -12,8 +12,8 @@ export function shareInfo(url, catalog) {
     title:song?.title || 'YouTube to Guitar Tabs',
     description:song?.syntheticDemo ? 'Follow an original string-crossing exercise beside its animated fretboard.' : song ? 'Follow ' + song.artist + '’s performance note by note.' : homeDescription,
     canonical:canonical.href,
-    image:new URL('/share/' + (song?.id || 'home') + '.jpg',url.origin).href,
-    alt:song?.syntheticDemo ? 'An illustrated fretboard with the sounding positions highlighted.' : song ? song.artist + ' playing guitar above a passage from the tablature.' : 'A guitarist’s fretting hand above six lines of tablature with the current fret highlighted in blue.',
+    image:new URL('/share/' + (song?.id || 'home') + '-v2.jpg',url.origin).href,
+    alt:song?.syntheticDemo ? 'An animated fretboard beside the study title and description, above the player’s tablature with the sounding notes highlighted.' : song ? song.artist + ' playing guitar above a passage from the tablature.' : 'A guitarist’s fretting hand beside the site title and description, above the player’s six-line tablature with sounding notes highlighted in blue.',
   };
 }
 

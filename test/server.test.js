@@ -247,12 +247,12 @@ test('share metadata distinguishes public songs and keeps private or ambiguous U
     assert.match(page.headers.get('cache-control'), /no-store/);
     const html = await page.text();
     assert.ok(html.includes('<meta property="og:title" content="' + song.title + '">'));
-    assert.ok(html.includes('content="' + origin + '/share/' + song.id + '.jpg"'));
+    assert.ok(html.includes('content="' + origin + '/share/' + song.id + '-v2.jpg"'));
     assert.ok(!html.includes('private-marker'));
     for (const path of ['/?job=private-marker&song=' + song.id, '/?song=' + song.id + '&song=private-marker', '/']) {
       const generic = await (await request(path)).text();
       assert.ok(generic.includes('<title>YouTube to Guitar Tabs</title>'));
-      assert.ok(generic.includes('content="' + origin + '/share/home.jpg"'));
+      assert.ok(generic.includes('content="' + origin + '/share/home-v2.jpg"'));
       assert.ok(!generic.includes('private-marker'));
     }
   }

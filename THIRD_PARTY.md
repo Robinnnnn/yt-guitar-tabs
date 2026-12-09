@@ -2,7 +2,7 @@
 
 The application and the original synthesized exercise are available under the [MIT License](LICENSE).
 
-The home sharing card uses an illustration created for this project. The exercise sharing card comes from the original synthesized demo.
+Both sharing cards include screenshots of the public player rendering the original synthesized exercise. The home card also includes a guitar illustration created for this project. The exercise card pairs the tablature with the corresponding frame from the animated fretboard.
 
 The four Python modules in [runner/engine](runner/engine) derive from the public [guitar transcription skill](https://github.com/Robinnnnn/skills). The original modules are available under [The Unlicense](runner/engine/UNLICENSE). The bundled local instructions link to a specific upstream Git revision.
 
