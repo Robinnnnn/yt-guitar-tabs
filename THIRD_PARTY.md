@@ -2,6 +2,8 @@
 
 The application and the original synthesized exercise are available under the [MIT License](LICENSE).
 
+The home sharing card uses an illustration created for this project. The exercise sharing card comes from the original synthesized demo.
+
 The four Python modules in [runner/engine](runner/engine) derive from the public [guitar transcription skill](https://github.com/Robinnnnn/skills). The original modules are available under [The Unlicense](runner/engine/UNLICENSE). The bundled local instructions link to a specific upstream Git revision.
 
 The distributed typefaces retain their SIL Open Font License 1.1 notices in [public/fonts](public/fonts). They include Crimson Text, IBM Plex Mono and Instrument Sans.

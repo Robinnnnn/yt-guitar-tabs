@@ -237,3 +237,23 @@ test('public duration metadata uses only the runner and validates the returned d
   value = -1;
   assert.equal((await app.request(path)).status, 503);
 });
+
+test('share metadata distinguishes public songs and keeps private or ambiguous URLs generic', async t => {
+  const {request} = await setup(t);
+  const songs = await (await request('/data/songs.json')).json();
+  for (const song of songs) {
+    const page = await request('/?song=' + song.id + '&t=12&title=private-marker');
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get('cache-control'), /no-store/);
+    const html = await page.text();
+    assert.ok(html.includes('<meta property="og:title" content="' + song.title + '">'));
+    assert.ok(html.includes('content="' + origin + '/share/' + song.id + '.jpg"'));
+    assert.ok(!html.includes('private-marker'));
+    for (const path of ['/?job=private-marker&song=' + song.id, '/?song=' + song.id + '&song=private-marker', '/']) {
+      const generic = await (await request(path)).text();
+      assert.ok(generic.includes('<title>YouTube to Guitar Tabs</title>'));
+      assert.ok(generic.includes('content="' + origin + '/share/home.jpg"'));
+      assert.ok(!generic.includes('private-marker'));
+    }
+  }
+});

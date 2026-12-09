@@ -1,3 +1,4 @@
+import {renderSharePage} from './public/share.js';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { generation, generationRoute, videoDuration } from './worker/generation.js';
@@ -105,6 +106,11 @@ export function createTabServer({
     if (!req.url.startsWith('/') || req.url.startsWith('//')) return json(res, 400, {error:'bad_path'});
     const url = new URL(req.url, origin);
     const {pathname} = url;
+    if (['/', '/index.html'].includes(pathname) && ['GET','HEAD'].includes(req.method)) {
+      const [html, catalog] = await Promise.all([readFile(resolve(publicDir,'index.html'),'utf8'), readFile(resolve(publicDir,'data/songs.json'),'utf8')]);
+      res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store'});
+      return res.end(req.method === 'HEAD' ? undefined : renderSharePage(html,url,JSON.parse(catalog)));
+    }
     if (!/^\/(auth|api)\//.test(pathname)) {
       return files(req, res, error => {
         const status = error?.status || 404;

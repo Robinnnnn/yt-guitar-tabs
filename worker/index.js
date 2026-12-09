@@ -1,3 +1,4 @@
+import {renderSharePage} from '../public/share.js';
 import { DurableObject } from 'cloudflare:workers';
 import { reviewEvent, reviewId, ReviewError } from './review.js';
 
@@ -78,6 +79,14 @@ const routes = new Map([
 
 async function dispatch(request, env) {
   const url = new URL(request.url);
+  if (['/', '/index.html'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
+    const [page, catalog] = await Promise.all(['/', '/data/songs.json'].map(path => env.ASSETS.fetch(new Request(new URL(path,url)))));
+    if (!page.ok) return page;
+    const html = renderSharePage(await page.text(), url, catalog.ok ? await catalog.json() : []);
+    return new Response(request.method === 'HEAD' ? null : html, {headers:{
+      'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff',
+    }});
+  }
   if (!url.pathname.startsWith('/api/') && url.pathname.endsWith('.mp4') && ['GET','HEAD'].includes(request.method)) return serveMedia(request, env.ASSETS);
   if (!/^\/(auth|api)\//.test(url.pathname)) return env.ASSETS.fetch(request);
   if (env.PUBLIC_ORIGIN && url.origin !== env.PUBLIC_ORIGIN) return json({error:'unknown_host'}, 421);

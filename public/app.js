@@ -1,3 +1,4 @@
+import {updateSharePage} from './share.js';
 import { mountCost } from './cost.js';
 import { generatedSong, hideGenerationPage, mountGenerationForm, mountReviewRetry, showGenerationPage, waitForJob } from './generations.js';
 import { mountSongPicker } from './song-picker.js';
@@ -222,6 +223,7 @@ function preparePoster(url, signal) {
 async function load(songs, context) {
   const {signal} = context;
   const url = new URL(location.href);
+  updateSharePage(url, songs);
   const params = url.searchParams;
   if (params.get('edition') === 'slides') {
     params.delete('edition');
@@ -275,7 +277,6 @@ async function load(songs, context) {
   video.src = song.video;
   videoSeek = mountVideoSeek(video, song.job ? null : '/review-frames/' + song.id, signal);
   const startAt = Number(params.get('t'));
-  document.title = score.title + ' · YT Guitar Tabs';
   byId('title').textContent = score.title;
   byId('artist').textContent = score.artist;
   const sourceUrl = song.job ? 'https://youtu.be/' + song.job.videoId : score.source;
