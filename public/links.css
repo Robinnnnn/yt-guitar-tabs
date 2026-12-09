@@ -1,0 +1,12 @@
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 3px;
+}
+@media (hover: hover) {
+  .text-link:hover { text-decoration-color: currentColor; }
+}

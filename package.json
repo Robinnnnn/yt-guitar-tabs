@@ -1,0 +1,26 @@
+{
+  "name": "yt-guitar-tabs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test",
+    "build": "python3 scripts/build-media-parts.py && python3 scripts/build-review-frames.py",
+    "deploy": "wrangler deploy --containers-rollout none",
+    "pretest": "cmp .agents/skills/yt-guitar-tabs/SKILL.md public/local/SKILL.md && python3 scripts/build-runner-release.py",
+    "predeploy": "python3 scripts/build-runner-release.py",
+    "deploy:image": "python3 scripts/build-runner-release.py && wrangler deploy"
+  },
+  "dependencies": {
+    "serve-static": "^2.2.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0",
+    "miniflare": "5.20261207.1",
+    "wrangler": "4.172.1"
+  }
+}

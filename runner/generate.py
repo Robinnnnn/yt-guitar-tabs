@@ -1,0 +1,449 @@
+"""One isolated generation subprocess. Its OpenRouter key comes only from the job environment."""
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+import importlib.util
+import json
+import platform
+import re
+from importlib.metadata import version
+import os
+from pathlib import Path
+import signal
+import resource
+import sys
+import tempfile
+import threading
+import time
+
+from accounting import Ledger, record_posts, usd
+from media import JobError, SourceUnavailable, prepare, ROOT, duration
+
+sys.path.insert(0, str(Path(__file__).with_name("engine")))
+import requests
+from export_tab import write_outputs
+from fingerings import map_guitar, limit_sustains
+import review as skill_review
+from review import MODEL, review_events, save_json
+from transcribe import detect
+import stills
+import second_opinion
+
+spec = importlib.util.spec_from_file_location("song_import", ROOT / "scripts/import-song.py")
+song_import = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(song_import)
+NAMES = ["E2", "A2", "D3", "G3", "B3", "E4"]
+TUNING = [64, 59, 55, 50, 45, 40]
+
+
+def progress(job, stage, **fields):
+    save_json(job / "progress.json", {"stage": stage, **fields})
+
+
+def prepare_job(job, request, ledger):
+    work, assets = job / "work", job / "assets"
+    work.mkdir(exist_ok=True)
+    assets.mkdir(exist_ok=True)
+    meta_path = work / "metadata.json"
+    if not meta_path.exists():
+        progress(job, "Preparing the performance video")
+        with ledger.stage("mediaPreparation"):
+            source = prepare(assets, request["videoId"], request["startSeconds"], request["mode"])
+            save_json(meta_path, source)
+    source = json.loads(meta_path.read_text())
+    video = assets / "performance.mp4"
+    if all((work / name).is_file() for name in ("notes.json", "tab.txt", "tab.gp5", "performance.mid")):
+        return source, json.loads((work / "notes.json").read_text())["events"]
+    progress(job, "Detecting guitar notes with Basic Pitch", title=source["title"], artist=source["artist"])
+    with ledger.stage("noteDetection"):
+        notes = detect(video, TUNING, 22, work)
+        events, dropped = map_guitar(notes, TUNING, 22)
+        if not events:
+            raise JobError("No playable guitar attacks were detected in the selected passage.")
+        limit_sustains(events)
+    # The exact media in the player supplies the detector clock and the review frames.
+    with ledger.stage("export"):
+        write_outputs(work, source["title"], source["artist"], source["source"], events, TUNING, 0, 22)
+        ascii_path = work / "tab.txt"
+        ascii_path.write_text(ascii_path.read_text().replace("from the start of the source",
+                                                            "from the start of this passage"))
+        settings = {"id": request["videoId"], "tuning_low_to_high": NAMES, "capo": 0, "physical_frets": 22}
+        save_json(work / "notes.json", {"source":source["source"], "sourceStartSeconds":request["startSeconds"],
+                                        "settings":settings, "events":events, "omitted_unplayable_detections":dropped})
+    return source, events
+
+
+def generation_cost(request_id):
+    cost = None
+    if os.environ.get("OPENROUTER_API_KEY"):
+        # Some provider responses omit usage. Query the existing receipt without running inference.
+        for attempt in range(3):
+            try:
+                response = requests.get("https://openrouter.ai/api/v1/generation",
+                                        headers={"Authorization":"Bearer " + os.environ["OPENROUTER_API_KEY"]},
+                                        params={"id":request_id}, timeout=(5, 10), allow_redirects=False)
+                if response.ok:
+                    data = response.json()["data"]
+                    if data.get("id") != request_id:
+                        return None
+                    cost = data["total_cost"]
+                    break
+                if response.status_code != 404:
+                    return None
+            except (requests.RequestException, KeyError, ValueError, TypeError):
+                return None
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    return usd(cost)
+
+
+def saved_reviews(work, events):
+    valid_times = {event["time"] for event in events}
+    rows = {}
+    for path in sorted((work / "decisions").glob("*.json")):
+        row = json.loads(path.read_text())
+        if row["time"] in valid_times:
+            rows[row["time"]] = row
+    if len({r["request_id"] for r in rows.values()}) != len(rows):
+        raise ValueError("Repeated Decisions request IDs")
+    return rows
+
+
+def diagnostic(exc):
+    # Publish only known enums and explicit numeric estimates. Provider text can contain credentials.
+    if isinstance(exc, requests.HTTPError) and exc.response is not None:
+        status = exc.response.status_code
+        kind = "provider_http"
+        details = {}
+        if status == 402:
+            kind = "payment_required"
+            try:
+                error = exc.response.json()["error"]
+                text = str(error["message"])[:2000].lower()
+                metadata = error.get("metadata") or {}
+                source = metadata.get("limit_source") if isinstance(metadata,dict) else None
+                if source in ("openrouter_key_limit","openrouter_credits","openrouter_in_flight_budget"):
+                    details["limitSource"] = source
+                match = re.search(r"estimated (?:request )?cost(?: of| is|:)?\s*\$([0-9]{1,8}(?:\.[0-9]{1,12})?)",text)
+                if match:
+                    details["estimatedRequestUsd"] = float(match.group(1))
+            except (ValueError, TypeError, KeyError):
+                text = ""
+            if any(s in text for s in ("estimated cost", "estimated request", "requires more credits",
+                                       "can only afford", "more credits or fewer", "requested up to")):
+                kind = "request_estimate"
+            elif any(s in text for s in ("key limit", "key credit limit", "key spending limit")):
+                kind = "key_limit"
+            elif any(s in text for s in ("never purchased credits", "account balance", "account has no credits")):
+                kind = "account_balance"
+            elif "insufficient credits" in text or "not enough credits" in text:
+                kind = "insufficient_credit_unspecified"
+        return {"httpStatus":status, "kind":kind, **details}
+    return {"kind":"provider_connection" if isinstance(exc, requests.RequestException) else "review_interrupted"}
+
+
+def notice_for(reason):
+    kind = reason.get("kind")
+    if kind == "request_estimate":
+        return "OpenRouter declined the estimated cost of the review request."
+    if kind == "key_limit":
+        return "OpenRouter reported a spending limit on the connected key."
+    if kind == "insufficient_credit_unspecified":
+        return "OpenRouter reported insufficient credit for the review request."
+    if kind == "account_balance":
+        return "OpenRouter reported insufficient account credit for the review."
+    return {401:"OpenRouter rejected the connected key. Reconnect to resume reviews.",
+            402:"OpenRouter declined the fingering review request (HTTP 402).",
+            429:"OpenRouter rate-limited the fingering review."}.get(reason.get("httpStatus"),
+            "The fingering review stopped before all attacks were reviewed.")
+
+
+class SupplementPaused(Exception):
+    def __init__(self, kind):
+        super().__init__(kind)
+        self.kind = kind
+
+
+def check_review_allowance(ledger, allowance):
+    spent = ledger.second_review_spend()
+    if spent is None:
+        raise SupplementPaused("missing_price")
+    # Reserve the highest measured GLM request from the 8-call pilot, rounded up.
+    # Requests are serial. Provider billing can still vary on an in-flight request.
+    if usd(allowance) is None or spent + usd(".02") > usd(allowance):
+        raise SupplementPaused("allowance")
+
+
+def full_review_slots(ledger, allowance):
+    spent = ledger.second_review_spend()
+    if spent is None:
+        raise SupplementPaused("missing_price")
+    remaining = usd(allowance) - spent
+    # Additional simultaneous calls require four times each call's pilot peak
+    # in headroom. Inside the last $0.16, checks run one at a time.
+    if remaining >= usd(".24"):
+        return 3
+    if remaining >= usd(".16"):
+        return 2
+    return 1
+
+
+def apply_supported_positions(events, primary, opinions):
+    """Change a string only when both visual reviews clearly support the same playable position."""
+    arranged = deepcopy(events)
+    by_time = {event["time"]:event for event in arranged}
+    sounding = {s:[] for s in range(1,7)}
+    for event in arranged:
+        for note in event["notes"]:
+            sounding[note["string"]].append(note)
+    adopted = set()
+    for reply in opinions:
+        onset, choice = reply["time"], reply["choice"]
+        vote = primary[onset]
+        if not reply.get("evidenceUsable") or choice == "unclear" or choice != vote["choice"] or choice == vote["baseline"]:
+            continue
+        probability = vote["probabilities"][choice]
+        if probability < .5 or probability - max(p for k,p in vote["probabilities"].items() if k != choice) < .10:
+            continue
+        notes = by_time[onset]["notes"]
+        shape = [(int(s),int(f)) for s,f in re.findall(r"string (\d+) fret (\d+)",vote["candidates"][choice])]
+        if (len(shape) != len(notes) or len({s for s,_ in shape}) != len(notes)
+                or any(not 1 <= s <= 6 or not 0 <= f <= 22 or TUNING[s-1]+f != n["pitch"]
+                       for n,(s,f) in zip(notes,shape))):
+            continue
+        # Preserve ringing notes before and after this attack, including any earlier correction.
+        members = {id(n) for n in notes}
+        if any(id(other) not in members and other["start"] < n["end"] and n["start"] < other["end"]
+               for n,(s,_) in zip(notes,shape) for other in sounding[s]):
+            continue
+        for n,(string,fret) in zip(notes,shape):
+            sounding[n["string"]].remove(n)
+            n.update(string=string,fret=fret)
+            sounding[string].append(n)
+        adopted.add(onset)
+    return arranged, adopted
+
+
+def publish(job, source, events, results, reason=None, ledger=None, disputes=None, dispute_reason=None, allowance=None, policy="full"):
+    work, assets = job / "work", job / "assets"
+    ledger = ledger or Ledger(job)
+    results = sorted(results, key=lambda row: row["time"])
+    complete = len(results) == len(events)
+    coverage = {"reviewed":len(results), "total":len(events)}
+    second_rows = disputes["results"] if disputes else []
+    secondary = None
+    if disputes:
+        secondary = {"model":second_opinion.MODEL, "eligible":disputes["eligible"], "reviewed":len(second_rows),
+                     "allowanceUsd":allowance, "disputed":disputes.get("disputed",disputes["eligible"]),
+                     "policy":policy}
+        paused = False
+        if disputes["unavailable"]:
+            kind = (dispute_reason or {}).get("kind")
+            if kind == "allowance":
+                paused = True
+                secondary["notice"] = "Second reviews stopped at the selected allowance." if allowance else "Second reviews were turned off."
+            elif kind == "missing_price":
+                paused = True
+                secondary["notice"] = "Second reviews paused because OpenRouter has not reported a previous charge."
+            else:
+                secondary["notice"] = "Second reviews paused. " + notice_for(dispute_reason or reason or {})
+            secondary["stopReason"] = kind or (reason or {}).get("kind", "interrupted")
+            secondary["providerDiagnostic"] = dispute_reason or reason or {}
+    by_time = {r["time"]:r for r in results}
+    arranged, adopted = apply_supported_positions(events, by_time, second_rows)
+    if secondary:
+        secondary["updated"] = len(adopted)
+    # A provider may have returned a billable receipt even when its vote failed validation.
+    # Reconcile every unique generation, including superseded responses from earlier attempts.
+    ledger.record_saved(results)
+    ledger.record_saved(second_rows)
+    ledger.record_saved(json.loads(path.read_text()) for path in (work / "decisions").glob("*.json"))
+    prices = ledger.prices()
+    unpriced = [key for key, price in prices.items() if price is None]
+    if unpriced and os.environ.get("OPENROUTER_API_KEY"):
+        with ledger.stage("visualReview"), ThreadPoolExecutor(max_workers=4) as pool:
+            found = dict(zip(unpriced, pool.map(generation_cost, unpriced)))
+        ledger.set_prices(found)
+        prices.update(found)
+    published_costs = [prices[row["request_id"]] for row in results]
+    published = float(sum(published_costs)) if published_costs and None not in published_costs else None
+    for row, charge in zip(results, published_costs):
+        row["cost_usd"] = float(charge) if charge is not None else None
+    for row in second_rows:
+        charge = prices[row["request_id"]]
+        by_time[row["time"]]["secondOpinion"] = {"choice":row["choice"], "model":row["model"],
+            "providerRequestId":row["request_id"], "costUsd":float(charge) if charge is not None else None,
+            "inputType":row.get("inputType"), "frameTimes":row.get("frameTimes",[]),
+            "evidenceUsable":row.get("evidenceUsable") is True, "primaryRequestId":by_time[row["time"]]["request_id"],
+            "applied":row["time"] in adopted}
+    notice = None if complete else notice_for(reason or {})
+    save_json(work / "decisions.json", {"model":MODEL, "complete":complete, "results":results,
+                                       "notice":notice, "secondReview":secondary, "cost":{"total_usd":published}})
+    note = "Times are relative to the start of this passage."
+    # The previous playable files stay readable throughout a resume, including open video byte ranges.
+    # Score event IDs and media never change. Replace completed metadata and exports atomically.
+    with tempfile.TemporaryDirectory(dir=job) as tmp:
+        stage = Path(tmp)
+        for name in ("performance.mp4", "poster.jpg"):
+            os.link(assets / name, stage / name)
+        with ledger.stage("export"):
+            input_dir = work
+            if adopted:
+                input_dir = stage / "arrangement"
+                input_dir.mkdir()
+                notes = json.loads((work/"notes.json").read_text())
+                save_json(input_dir/"notes.json", {**notes,"events":arranged})
+                os.link(work/"decisions.json", input_dir/"decisions.json")
+                write_outputs(input_dir, source["title"], source["artist"], source["source"], arranged, TUNING, 0, 22)
+                tab = input_dir/"tab.txt"
+                tab.write_text(tab.read_text().replace("from the start of the source", "from the start of this passage"))
+            song_import.export_player_files(input_dir, stage, source["title"], source["artist"], note,
+                                           include_receipts=True, allow_partial=True)
+        accounting = ledger.summary()
+        save_json(stage / "generation-cost.json", {
+            **accounting, "execution":{"runtime":os.environ.get("TAB_SESSION_RUNTIME", "local-runner"),
+                "engineRevision":os.environ.get("TAB_SESSION_ENGINE_REVISION"),
+                "system":platform.system(), "architecture":platform.machine(), "kernel":platform.release(),
+                "detector":"Basic Pitch", "basicPitchVersion":version("basic-pitch"), "onnxRuntimeVersion":version("onnxruntime")},
+            "usd":accounting["providerAccounting"]["totalUsd"] if complete and not (disputes and disputes["unavailable"]) else None, "publishedUsd":published,
+            "secondReview":secondary, "requests":len(results), "receiptCount":len(prices), "currency":"USD",
+            "attackCount":len(events), "noteCount":sum(len(event["notes"]) for event in events),
+            "basis":"Unique OpenRouter generation receipts. Timing covers active runner stages across attempts. "
+                    "Local compute and hosting have no per-job dollar measurement."})
+        for p in stage.iterdir():
+            if p.is_file() and p.name not in ("performance.mp4", "poster.jpg"):
+                p.replace(assets / p.name)
+    return {"status":"ready", "title":source["title"], "artist":source["artist"],
+            "reviewCoverage":coverage, "retryable":not complete or bool(disputes and disputes["unavailable"] and not paused)}
+
+
+def review_attacks(job, record, source, events):
+    work, video = job / "work", job / "assets/performance.mp4"
+    cache = work / "decisions"
+    cache.mkdir(exist_ok=True)
+    diagnostics_path = job / "review-diagnostics.json"
+    previous = diagnostics_path if diagnostics_path.exists() else work / diagnostics_path.name
+    history = json.loads(previous.read_text()) if previous.exists() else {}
+    def remaining():
+        saved = saved_reviews(work, events)
+        return [e for e in events if e["time"] not in saved]
+    def update(count):
+        progress(job, f"Gemini Decisions 1 · {count} of {len(events)} note groups",
+                 title=source["title"], artist=source["artist"])
+    def remember(method, exc):
+        history[method] = diagnostic(exc)
+        save_json(diagnostics_path, history)
+        return history[method]
+    left = remaining()
+    if not left:
+        return None
+    if history.get("video", {}).get("httpStatus") != 402:
+        try:
+            # Confirm the input/key combination with one actual request before concurrent video calls.
+            for batch in (left[:1], left[1:]):
+                if not batch:
+                    continue
+                already = len(events) - len(remaining())
+                review_events(batch, video, record["videoId"], cache, TUNING, 0, 22, 3,
+                              lambda rows: update(already + len(rows)))
+            return None
+        except Exception as exc:
+            reason = remember("video", exc)
+            if reason.get("httpStatus") != 402:
+                return reason
+    left = remaining()
+    if left:
+        try:
+            already = len(events) - len(left)
+            stills.review(left, video, duration(video), TUNING, cache, lambda count: update(already + count))
+        except Exception as exc:
+            return remember("three-frames", exc)
+    return None
+
+
+def generate(job, key):
+    record = json.loads((job / "job.json").read_text())
+    ledger = Ledger(job)
+    source, events = prepare_job(job, record, ledger)
+    os.environ["OPENROUTER_API_KEY"] = key
+    try:
+        with ledger.stage("visualReview"), record_posts(skill_review, ledger, "video"), record_posts(stills, ledger, "three-frames"):
+            reason = review_attacks(job, record, source, events)
+        primary = saved_reviews(job / "work", events)
+        policy = record.get("secondaryReviewMode","full")
+        disputes = second_opinion.saved_opinions(job / "work", events, primary, policy)
+        dispute_reason = None
+        allowance = record.get("secondaryBudgetUsd", 0)
+        if disputes["unavailable"] and not reason:
+            total = disputes["eligible"]
+            def checkpoint(count):
+                progress(job, f"GLM 5.3 Flash · {count} of {total} second reviews",
+                         title=source["title"], artist=source["artist"])
+            checkpoint(len(disputes["results"]))
+            try:
+                with ledger.stage("disputeReview"), record_posts(second_opinion, ledger, "fretboard-crops"):
+                    check_review_allowance(ledger, allowance)
+                    disputes = second_opinion.review_disputes(job / "work", job / "assets/performance.mp4",
+                        duration(job / "assets/performance.mp4"), events, primary, checkpoint,
+                        lambda: check_review_allowance(ledger, allowance), policy,
+                        (lambda: full_review_slots(ledger,allowance)) if record["mode"] == "full" else None)
+            except SupplementPaused as exc:
+                dispute_reason = {"kind":exc.kind}
+                disputes = second_opinion.saved_opinions(job / "work", events, primary, policy)
+            except Exception as exc:
+                dispute_reason = diagnostic(exc)
+                disputes = second_opinion.saved_opinions(job / "work", events, primary, policy)
+        progress(job, "Preparing the score and downloads", title=source["title"], artist=source["artist"])
+        return publish(job, source, events, primary.values(), reason, ledger, disputes, dispute_reason, allowance, policy)
+    finally:
+        os.environ.pop("OPENROUTER_API_KEY", None)
+
+
+def repair(job):
+    # Recover a terminal job from the earlier runner. The original response body was never retained.
+    os.environ.pop("OPENROUTER_API_KEY", None)
+    previous = json.loads((job / "result.json").read_text())
+    if previous != {"status":"failed", "error":"The connected OpenRouter key has insufficient credit."}:
+        raise ValueError("Expected a previously failed HTTP 402 job")
+    work = job / "work"
+    events = json.loads((work / "notes.json").read_text())["events"]
+    source = json.loads((work / "metadata.json").read_text())
+    reason = {"httpStatus":402, "kind":"payment_required"}
+    save_json(job / "review-diagnostics.json", {"video":reason})
+    result = publish(job, source, events, saved_reviews(work, events).values(), reason)
+    save_json(job / "result.json", result)
+    return result
+
+
+def watch_service():
+    # EOF means the parent service exited. Kill FFmpeg/review children as well so a
+    # restarted service can safely resume the same job using the completed-attack cache.
+    os.read(0, 1)
+    os.killpg(os.getpgrp(), signal.SIGKILL)
+
+
+def main():
+    os.umask(0o077)
+    if len(sys.argv) == 3 and sys.argv[1] == "--repair-id":
+        from service import ID
+        if not ID.fullmatch(sys.argv[2]):
+            raise SystemExit("Expected a job UUID")
+        root = Path(os.environ.get("TAB_SESSION_JOB_ROOT", Path.home() / ".local/share/yt-guitar-tabs/jobs"))
+        print(json.dumps(repair(root / sys.argv[2])))
+        return
+    job = Path(sys.argv[1])
+    key = os.environ.pop("OPENROUTER_API_KEY")
+    # Also covers FFmpeg downloads whose final size is unknown in the manifest.
+    max_file = 768 * 1024**2
+    resource.setrlimit(resource.RLIMIT_FSIZE, (max_file, max_file))
+    threading.Thread(target=watch_service, daemon=True).start()
+    try:
+        result = generate(job, key)
+    except JobError as exc:
+        result = {"status":"failed", "error":str(exc), "retryable":isinstance(exc, SourceUnavailable)}
+    except Exception:
+        result = {"status":"failed", "error":"The selected performance could not be transcribed."}
+    save_json(job / "result.json", result)
+
+
+if __name__ == "__main__":
+    main()

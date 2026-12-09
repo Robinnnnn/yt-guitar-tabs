@@ -1,0 +1,12 @@
+[
+  {
+    "id": "practice001",
+    "title": "String-crossing study",
+    "artist": "Synthesized exercise",
+    "data": "/data",
+    "video": "/media/performance.mp4",
+    "poster": "/media/poster.jpg",
+    "durationSeconds": 12,
+    "syntheticDemo": true
+  }
+]

@@ -1,0 +1,12 @@
+node_modules/
+.cache/
+.DS_Store
+.env*
+__pycache__/
+
+.wrangler/
+public/review-frames/
+.dev.vars*
+public/**/*.mp4.parts/
+
+worker/runner-release.generated.js

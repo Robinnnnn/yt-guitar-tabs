@@ -1,0 +1,90 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "yt-guitar-tabs",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "RUNNER_ORIGIN": "https://transcription.internal"
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/launch-runner.py"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "version_metadata": {
+    "binding": "WORKER_VERSION"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*",
+      "/auth/*",
+      "/*.mp4"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "LIBRARY",
+      "database_name": "yt-guitar-tabs-library",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ARTIFACTS",
+      "bucket_name": "yt-guitar-tabs-library"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "containers": [
+    {
+      "class_name": "TranscriptionRunner",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile"
+        }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SESSIONS",
+        "class_name": "TabSession"
+      },
+      {
+        "name": "RUNNERS",
+        "class_name": "TranscriptionRunner"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "TabSession"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "TranscriptionRunner"
+      ]
+    }
+  ]
+}

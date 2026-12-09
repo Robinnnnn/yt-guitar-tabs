@@ -1,0 +1,104 @@
+.score-page {
+  --string-gutter: 19px;
+  --string-gap: 15px;
+  --staff-line: #aea99a;
+  --bar-line: #969183;
+  --score-accent: #334cba;
+  margin: 0 var(--gutter, 16px);
+  color: var(--ink, #16273e);
+  overflow-anchor: none;
+}
+.score-system { position: relative; padding: 9px 0 10px; }
+/* Regular systems have a fixed six-string staff. Reserve that exact height so
+   the browser can skip offscreen notes without moving the scrollbar. */
+.score-system:not(:has(.score-harmonics)) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(6 * var(--string-gap) + 15px);
+}
+.score-staff {
+  position: relative;
+  display: flex;
+  padding-top: 15px;
+}
+.score-strings, .score-page .attack {
+  display: grid;
+  grid-template-rows: repeat(6, var(--string-gap));
+  justify-items: center;
+  align-items: center;
+}
+.score-strings {
+  flex: 0 0 var(--string-gutter);
+  justify-items: start;
+  color: var(--muted, #657084);
+  font: 400 10px/1 "Instrument Sans", sans-serif;
+}
+.score-bar {
+  position: relative;
+  display: flex;
+  padding: 0 3.5px;
+  min-width: 0;
+  flex-basis: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--string-gap) / 2 - .5px), var(--staff-line) calc(var(--string-gap) / 2 - .5px) calc(var(--string-gap) / 2 + .5px), transparent calc(var(--string-gap) / 2 + .5px) var(--string-gap));
+}
+.score-bar::before, .score-bar:last-child::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  inset: calc(var(--string-gap) / 2 - .5px) auto calc(var(--string-gap) / 2 - .5px) 0;
+  width: 1px;
+  background: var(--bar-line);
+}
+.score-bar:last-child::after { left: auto; right: 0; }
+.score-bar-number {
+  position: absolute;
+  left: 0;
+  top: -14px;
+  font: 400 10px/13px "Instrument Sans", sans-serif;
+  color: var(--muted, #657084);
+}
+.score-page .attack {
+  appearance: none;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.score-page .attack .fret {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  color: #39362f;
+  border-radius: 0;
+  font: 450 14px/1 "Instrument Sans", sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+.score-page[data-accent="cranberry"] { --score-accent: #a13446; }
+.score-page[data-accent="evergreen"] { --score-accent: #286548; }
+.score-page .attack.active::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+  pointer-events: none;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--score-accent) 13%, transparent);
+}
+.score-page .attack.active .fret { color: white; background: var(--score-accent); }
+@media (hover: hover) {
+  .score-page .attack:hover:not(.active) { background: color-mix(in srgb, var(--score-accent) 8%, transparent); }
+}
+.score-harmonics { margin: 6px 0 0 var(--string-gutter); font-size: 12px; line-height: 1.45; color: var(--muted, #657084); }
+
+.score-page .attack {
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+#sheet.scrubbing { overflow: hidden; }
+#sheet.scrubbing, #sheet.scrubbing .attack { cursor: grabbing; }
