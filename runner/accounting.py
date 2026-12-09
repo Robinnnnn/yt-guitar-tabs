@@ -108,6 +108,13 @@ class Ledger:
                        (request_id, response.status_code, row))
         return response
 
+    def previous_visual_attempts(self, input_type):
+        with self.db() as db:
+            stages = db.execute("SELECT COUNT(*) FROM stages WHERE stage='disputeReview'").fetchone()[0]
+            attempts = db.execute("""SELECT a.receipt, a.http_status, r.usd FROM attempts a
+                LEFT JOIN receipts r ON r.id=a.receipt WHERE a.input=? ORDER BY a.rowid""", (input_type,)).fetchall()
+        return stages, attempts
+
     def second_review_spend(self):
         """Return settled charges only if every earlier GLM attempt can be accounted for."""
         method = "fretboard-crops"

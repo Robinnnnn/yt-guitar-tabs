@@ -118,6 +118,13 @@ def review_plan(events, primary, policy):
     return items, sum(r["disputed"] for r in items)
 
 
+def summarize(plan, disputed, reviewed):
+    valid = [row for row in reviewed if not row.get("invalidOutput")]
+    invalid = [row for row in reviewed if row.get("invalidOutput")]
+    return {"eligible":len(plan), "disputed":disputed, "results":valid, "invalid":invalid,
+            "unavailable":len(plan) - len(reviewed)}
+
+
 def saved_opinions(work, events, primary, policy="full"):
     plan, disputed = review_plan(events, primary, policy)
     results = []
@@ -125,7 +132,7 @@ def saved_opinions(work, events, primary, policy="full"):
         path = cache_path(work, item)
         if path.exists():
             results.append(json.loads(path.read_text()))
-    return {"eligible":len(plan), "disputed":disputed, "results":results, "unavailable":len(plan) - len(results)}
+    return summarize(plan, disputed, results)
 
 
 def rgb_frame(video, at):
@@ -201,6 +208,16 @@ def evidence(video, seconds, at):
     return times, [jpeg_image(frames[1], 720), *(jpeg_image(pair, 1280) for pair in crops)]
 
 
+class RepeatedInvalidOpinions(ValueError):
+    pass
+
+
+class InvalidOpinion(ValueError):
+    def __init__(self, disposition):
+        super().__init__("Unusable second opinion")
+        self.disposition = disposition
+
+
 def ask(item, video, seconds):
     times, images = evidence(video, seconds, item["time"])
     prompt = (
@@ -221,16 +238,27 @@ def ask(item, video, seconds):
     response.raise_for_status()
     data = response.json()
     request_id = data["id"]
-    answer = json.loads(data["choices"][0]["message"]["content"])
-    choice, visible = answer["choice"], answer["visible_contact"]
-    if (not isinstance(request_id, str) or not 0 < len(request_id) <= 256
-            or not isinstance(visible, bool) or choice not in (*item["candidates"], "unclear")):
-        raise ValueError("Invalid second opinion")
-    return {"time":item["time"], "choice":choice if visible else "unclear",
-            "evidenceUsable":visible and choice != "unclear", "model":data.get("model") or MODEL,
-            "request_id":request_id, "inputType":IMAGE_TYPE, "cost_usd":(data.get("usage") or {}).get("cost"),
-            "baseline":item["baseline"], "primaryChoice":item["primaryChoice"], "primaryRequestId":item["primaryRequestId"],
-            "candidates":item["candidates"], "frameTimes":times}
+    if not isinstance(request_id, str) or not 0 < len(request_id) <= 256:
+        raise ValueError("Missing second-opinion receipt")
+    usage = data.get("usage")
+    row = {"time":item["time"], "model":data.get("model") or MODEL,
+           "request_id":request_id, "inputType":IMAGE_TYPE, "cost_usd":usage.get("cost") if isinstance(usage, dict) else None,
+           "baseline":item["baseline"], "primaryChoice":item["primaryChoice"], "primaryRequestId":item["primaryRequestId"],
+           "candidates":item["candidates"], "frameTimes":times}
+    try:
+        content = data["choices"][0]["message"]["content"].strip()
+        fence = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", content, re.I | re.S)
+        answer = json.loads(fence.group(1) if fence else content)
+        choice = answer["choice"].strip().upper()
+        choice = "unclear" if choice == "UNCLEAR" else choice
+        visible = answer["visible_contact"]
+        if not isinstance(visible, bool) or choice not in (*item["candidates"], "unclear"):
+            raise ValueError("Invalid visual selection")
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+        # The provider has billed this request. Preserve its receipt without turning
+        # an unusable response into an 'unclear' vote or repeating it on resume.
+        raise InvalidOpinion({**row, "invalidOutput":True}) from None
+    return {**row, "choice":choice if visible else "unclear", "evidenceUsable":visible and choice != "unclear"}
 
 
 def review_disputes(work, video, seconds, events, primary, checkpoint, before_request=None, policy="full", wave_size=None):
@@ -248,10 +276,14 @@ def review_disputes(work, video, seconds, events, primary, checkpoint, before_re
         else:
             pending.append(item)
     def review_one(item):
-        row = ask(item,video,seconds)
+        try:
+            row = ask(item,video,seconds)
+        except InvalidOpinion as exc:
+            row = exc.disposition
         save_json(cache_path(work,item),row)
         return row
     probed = False
+    invalid_streak = 0
     while pending:
         if before_request:
             before_request()
@@ -260,20 +292,28 @@ def review_disputes(work, video, seconds, events, primary, checkpoint, before_re
         slots = wave_size() if probed and wave_size else 1
         batch, pending = pending[:slots], pending[slots:]
         if len(batch) == 1:
-            results.append(review_one(batch[0]))
+            batch_rows = [review_one(batch[0])]
+            checkpoint(len(results) + 1)
+        else:
+            batch_rows = []
+            with ThreadPoolExecutor(max_workers=len(batch)) as pool:
+                futures = [pool.submit(review_one,item) for item in batch]
+                failure = None
+                for future in as_completed(futures):
+                    try:
+                        batch_rows.append(future.result())
+                        checkpoint(len(results) + len(batch_rows))
+                    except Exception as exc:
+                        failure = failure or exc
+                if failure:
+                    raise failure
+        results.extend(batch_rows)
+        if all(row.get("invalidOutput") for row in batch_rows):
+            invalid_streak += len(batch_rows)
+            if pending and invalid_streak >= 3:
+                raise RepeatedInvalidOpinions("Repeated unusable model replies")
+        else:
             probed = True
-            checkpoint(len(results))
-            continue
-        with ThreadPoolExecutor(max_workers=len(batch)) as pool:
-            futures = [pool.submit(review_one,item) for item in batch]
-            failure = None
-            for future in as_completed(futures):
-                try:
-                    results.append(future.result())
-                    checkpoint(len(results))
-                except Exception as exc:
-                    failure = failure or exc
-            if failure:
-                raise failure
+            invalid_streak = 0
     results.sort(key=lambda row:row["time"])
-    return {"eligible":len(plan), "disputed":disputed, "results":results, "unavailable":0}
+    return summarize(plan, disputed, results)

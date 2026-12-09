@@ -50,6 +50,28 @@ class ReviewsTests(unittest.TestCase):
         result = json.loads((self.job / "result.json").read_text())
         self.assertEqual(result, {"status":"failed","retryable":True,"error":str(generate.SourceUnavailable())})
 
+    def test_legacy_unusable_receipt_recovered_only_for_proven_slot(self):
+        plan=[{"time":n} for n in range(6)]
+        work=self.job/"work"
+        cache=work/"second-opinions"
+        cache.mkdir(parents=True,exist_ok=True)
+        old={"secondReview":{"stopReason":"review_interrupted","allowanceUsd":1}}
+        (self.assets/"generation-cost.json").write_text(json.dumps(old))
+        for i in (0,1,3):
+            generate.save_json(generate.second_opinion.cache_path(work,plan[i]),{"request_id":str(i),"time":i})
+        ledger=unittest.mock.Mock()
+        ledger.previous_visual_attempts.return_value=1,[(str(i),200,"0.005") for i in range(4)]
+        with patch.object(generate.second_opinion,"review_plan",return_value=(plan,6)):
+            self.assertTrue(generate.recover_charged_opinion(self.job,ledger,[],{},"full","full"))
+            path=generate.second_opinion.cache_path(work,plan[2])
+            row=json.loads(path.read_text())
+            self.assertEqual((row["invalidOutput"],row["request_id"]),(True,"2"))
+            self.assertTrue(generate.recover_charged_opinion(self.job,ledger,[],{},"full","full"))
+            path.unlink()
+            ledger.previous_visual_attempts.return_value=1,[(str(i),200,"0.005") for i in range(3)]
+            self.assertFalse(generate.recover_charged_opinion(self.job,ledger,[],{},"full","full"))
+            self.assertFalse(path.exists())
+
     def test_payment_fallback_then_partial(self):
         def partial(e, video, seconds, tuning, cache, checkpoint):
             self.assertEqual(len(e), 3)

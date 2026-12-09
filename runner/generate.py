@@ -138,6 +138,8 @@ def diagnostic(exc):
             elif "insufficient credits" in text or "not enough credits" in text:
                 kind = "insufficient_credit_unspecified"
         return {"httpStatus":status, "kind":kind, **details}
+    if isinstance(exc, second_opinion.RepeatedInvalidOpinions):
+        return {"kind":"invalid_model_output"}
     return {"kind":"provider_connection" if isinstance(exc, requests.RequestException) else "review_interrupted"}
 
 
@@ -147,6 +149,8 @@ def notice_for(reason):
         return "OpenRouter declined the estimated cost of the review request."
     if kind == "key_limit":
         return "OpenRouter reported a spending limit on the connected key."
+    if kind == "invalid_model_output":
+        return "The model repeatedly returned unusable fingering choices."
     if kind == "insufficient_credit_unspecified":
         return "OpenRouter reported insufficient credit for the review request."
     if kind == "account_balance":
@@ -177,7 +181,10 @@ def full_review_slots(ledger, allowance):
     spent = ledger.second_review_spend()
     if spent is None:
         raise SupplementPaused("missing_price")
-    remaining = usd(allowance) - spent
+    return review_slots_for_remaining(usd(allowance) - spent)
+
+
+def review_slots_for_remaining(remaining):
     # Additional simultaneous calls require four times each call's pilot peak
     # in headroom. Inside the last $0.16, checks run one at a time.
     if remaining >= usd(".24"):
@@ -185,6 +192,49 @@ def full_review_slots(ledger, allowance):
     if remaining >= usd(".16"):
         return 2
     return 1
+
+
+def recover_charged_opinion(job, ledger, events, primary, policy, mode):
+    """Match a legacy charged-but-uncached response only when the dispatch history proves its slot."""
+    report = job / "assets/generation-cost.json"
+    if not report.exists():
+        return True
+    old = json.loads(report.read_text()).get("secondReview") or {}
+    if old.get("stopReason") != "review_interrupted":
+        return True
+    stages, attempts = ledger.previous_visual_attempts(second_opinion.IMAGE_TYPE)
+    work = job / "work"
+    plan, _ = second_opinion.review_plan(events, primary, policy)
+    paths = [second_opinion.cache_path(work, item) for item in plan]
+    saved = {i:json.loads(path.read_text()).get("request_id") for i,path in enumerate(paths) if path.exists()}
+    unmatched = {row[0] for row in attempts if row[0]} - set(saved.values())
+    if not unmatched:
+        return True
+    if (len(set(saved.values())) != len(saved) or not set(saved.values()).issubset({r[0] for r in attempts})
+            or stages != 1 or len(unmatched) != 1 or len(attempts) > len(plan)
+            or len({r[0] for r in attempts}) != len(attempts)
+            or any(not r[0] or r[1] != 200 or usd(r[2]) is None for r in attempts)):
+        return False
+    # The first call was serial. Later complete waves were admitted by the
+    # pre-existing scheduler from the settled prices of preceding waves.
+    stop, spent = 0, usd(0)
+    limit = usd(old.get("allowanceUsd"))
+    if limit is None:
+        return False
+    while stop < len(attempts):
+        width = review_slots_for_remaining(limit-spent) if stop and mode == "full" else 1
+        end = min(stop + width, len(plan))
+        if end > len(attempts):
+            return False
+        spent += sum(usd(row[2]) for row in attempts[stop:end])
+        stop = end
+    missing = set(range(stop)) - set(saved)
+    if len(missing) != 1 or any(i >= stop for i in saved):
+        return False
+    i = missing.pop()
+    save_json(paths[i], {"time":plan[i]["time"], "request_id":unmatched.pop(), "invalidOutput":True,
+                         "model":second_opinion.MODEL, "inputType":second_opinion.IMAGE_TYPE})
+    return True
 
 
 def apply_supported_positions(events, primary, opinions):
@@ -236,11 +286,16 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
                      "allowanceUsd":allowance, "disputed":disputes.get("disputed",disputes["eligible"]),
                      "policy":policy}
         paused = False
+        invalid = len(disputes.get("invalid", []))
+        if invalid:
+            secondary["invalidOutputs"] = invalid
         if disputes["unavailable"]:
             kind = (dispute_reason or {}).get("kind")
             if kind == "allowance":
                 paused = True
                 secondary["notice"] = "Second reviews stopped at the selected allowance." if allowance else "Second reviews were turned off."
+            elif kind == "unmatched_charges":
+                secondary["notice"] = "Second reviews paused because earlier charges could not be matched to individual fingerings."
             elif kind == "missing_price":
                 paused = True
                 secondary["notice"] = "Second reviews paused because OpenRouter has not reported a previous charge."
@@ -248,6 +303,9 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
                 secondary["notice"] = "Second reviews paused. " + notice_for(dispute_reason or reason or {})
             secondary["stopReason"] = kind or (reason or {}).get("kind", "interrupted")
             secondary["providerDiagnostic"] = dispute_reason or reason or {}
+        if invalid:
+            count = "One model response produced" if invalid == 1 else f"{invalid} model responses produced"
+            secondary["notice"] = (secondary.get("notice", "") + f" {count} no usable fingering.").strip()
     by_time = {r["time"]:r for r in results}
     arranged, adopted = apply_supported_positions(events, by_time, second_rows)
     if secondary:
@@ -256,6 +314,7 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
     # Reconcile every unique generation, including superseded responses from earlier attempts.
     ledger.record_saved(results)
     ledger.record_saved(second_rows)
+    ledger.record_saved((disputes or {}).get("invalid", []))
     ledger.record_saved(json.loads(path.read_text()) for path in (work / "decisions").glob("*.json"))
     prices = ledger.prices()
     unpriced = [key for key, price in prices.items() if price is None]
@@ -370,15 +429,16 @@ def generate(job, key):
             reason = review_attacks(job, record, source, events)
         primary = saved_reviews(job / "work", events)
         policy = record.get("secondaryReviewMode","full")
+        recovered = recover_charged_opinion(job, ledger, events, primary, policy, record["mode"])
         disputes = second_opinion.saved_opinions(job / "work", events, primary, policy)
-        dispute_reason = None
+        dispute_reason = None if recovered else {"kind":"unmatched_charges"}
         allowance = record.get("secondaryBudgetUsd", 0)
-        if disputes["unavailable"] and not reason:
+        if disputes["unavailable"] and not reason and not dispute_reason:
             total = disputes["eligible"]
             def checkpoint(count):
                 progress(job, f"GLM 5.3 Flash · {count} of {total} second reviews",
                          title=source["title"], artist=source["artist"])
-            checkpoint(len(disputes["results"]))
+            checkpoint(total - disputes["unavailable"])
             try:
                 with ledger.stage("disputeReview"), record_posts(second_opinion, ledger, "fretboard-crops"):
                     check_review_allowance(ledger, allowance)

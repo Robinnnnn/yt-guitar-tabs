@@ -88,6 +88,31 @@ class IndependentReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 opinion.ask(item, "source", 1)
 
+    def test_paid_invalid_opinion_is_not_a_vote_and_is_never_rebilled(self):
+        bad = self.reply(choice="D",suffix="bad")
+        with patch.object(opinion,"evidence",return_value=self.frames), patch.dict(os.environ, {"OPENROUTER_API_KEY":"fixture"}), \
+                patch.object(opinion.requests,"post",side_effect=[self.reply(),bad,self.reply(suffix="last")]) as post:
+            result = opinion.review_disputes(self.work,"video",3,self.events,self.primary,lambda _:None)
+            self.assertEqual(result["unavailable"],0)
+            self.assertEqual([r["time"] for r in result["results"]],[.1,.3])
+            self.assertEqual([r["time"] for r in result["invalid"]],[.2])
+            self.assertNotIn("choice",result["invalid"][0])
+            self.assertEqual(result,opinion.review_disputes(self.work,"video",3,self.events,self.primary,lambda _:None))
+            self.assertEqual(post.call_count,3)
+
+    def test_repeated_malformed_replies_pause_and_survive_resume(self):
+        events = self.events + [{**self.events[1],"time":1.}]
+        primary = {**self.primary,1.:{**self.primary[.2],"time":1.,"request_id":"p-extra"}}
+        replies=[self.reply(choice="D",suffix=str(i)) for i in range(3)] + [self.reply()]
+        with patch.object(opinion,"evidence",return_value=self.frames), patch.dict(os.environ, {"OPENROUTER_API_KEY":"fixture"}), \
+                patch.object(opinion.requests,"post",side_effect=replies) as post:
+            with self.assertRaises(opinion.RepeatedInvalidOpinions):
+                opinion.review_disputes(self.work,"video",3,events,primary,lambda _:None)
+            self.assertEqual(post.call_count,3)
+            done=opinion.review_disputes(self.work,"video",3,events,primary,lambda _:None)
+            self.assertEqual((len(done["invalid"]),len(done["results"]),done["unavailable"]),(3,1,0))
+            self.assertEqual(post.call_count,4)
+
     def test_interrupted_batch_resumes_only_remaining_and_invalidates_changed_candidates(self):
         for index,event in enumerate(self.events,1):
             event["measure"] = index

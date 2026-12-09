@@ -127,6 +127,8 @@ export function mountCost() {
     if (cost?.secondReview?.eligible) {
       const review = cost.secondReview;
       byId('cost-coverage').textContent += ' · ' + count(review.reviewed) + '/' + count(review.eligible) + (review.policy === 'sampled' ? ' passage samples' : ' second reviews');
+      if (review.invalidOutputs > 0) byId('cost-coverage').textContent += ' · ' + count(review.invalidOutputs)
+        + (review.invalidOutputs === 1 ? ' unusable model response' : ' unusable model responses');
       if (Number.isInteger(review.disputed)) byId('cost-coverage').textContent += ' · ' + count(review.disputed) + ' disputed groups in total';
     }
     for (const group of cost?.unreceiptedBreakdown || []) {
