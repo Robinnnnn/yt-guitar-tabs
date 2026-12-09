@@ -318,8 +318,10 @@ async function load(songs, context) {
     seek(startAt);
   }
   if (song.job) byId('generation-announcement').textContent = 'Your tabs are ready to play.';
-  await loadReviews(song, signal, reviewFiles);
-  if (!signal.aborted && song.job?.retryable) mountReviewRetry(song.job, async () => {
+  const receipt = await loadReviews(song, signal, reviewFiles);
+  if (!signal.aborted && song.job?.retryable) mountReviewRetry({...song.job, segmentSeconds:score.duration,
+    receiptedSecondaryUsd:receipt?.providerBreakdown?.filter(row => row.inputType === 'fretboard-crops')
+      .reduce((sum,row) => sum + (Number.isFinite(row.knownUsd) ? row.knownUsd : 0), 0) ?? 0}, async () => {
     // A resumed pair of reviews can change a string assignment in the published score.
     await renderRoute();
   }, context);
@@ -392,6 +394,7 @@ async function loadReviews(song, signal, files) {
   if (signal.aborted) return;
   if (cost) updateCost(cost, score.events, valid ? decisions : null, votes?.model, song.transcriptionAgent);
   else byId('generation-cost').hidden = true;
+  return cost;
 }
 
 async function renderRoute() {

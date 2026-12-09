@@ -452,7 +452,7 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
         if (signal?.aborted) return;
         if (connected === null) throw new Error('Could not read your OpenRouter allowance.');
         byId('signin-estimate').hidden = true;
-        const grant = await chooseGrant({...job,secondaryBudgetUsd:job.secondaryBudgetUsd ?? 0},
+        const grant = await chooseGrant({...job,resumeReviews:true,secondaryBudgetUsd:job.secondaryBudgetUsd ?? 0},
           connected ? remainingCredit() ?? Infinity : null,signal,'/?job=' + job.id);
         if (grant !== 'existing') return;
         status.textContent = 'Requesting remaining video checks…';

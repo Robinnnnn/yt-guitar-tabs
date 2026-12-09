@@ -13,6 +13,7 @@ const fullLowRate = 1.17;
 const fullHighRate = 2.05;
 const dollars = value => '$' + value.toFixed(2);
 function secondsFor(input) {
+  if (Number.isFinite(input.segmentSeconds) && input.segmentSeconds > 0) return input.segmentSeconds;
   const duration = durations.get(input.videoId);
   return input.mode === 'preview' ? Math.min(15, duration ? Math.max(0,duration-input.startSeconds) : 15) : duration;
 }
@@ -51,8 +52,16 @@ function priceRange({low,high}, unit = '', precision) {
 
 export function allowanceFor(input) {
   const seconds = secondsFor(input);
-  const projected = seconds ? projection(seconds,input).high : null;
-  return {projected, requested:projected ? Math.max(.25, Math.ceil(projected * 4) / 4) : .25};
+  let projected;
+  if (input.resumeReviews) {
+    const {reviewed, total} = input.reviewCoverage || {};
+    const primaryLeft = Number.isInteger(reviewed) && total > 0 ? Math.max(0, 1 - reviewed / total) : 1;
+    const secondaryLeft = Math.max(0, (input.secondaryBudgetUsd || 0) - (input.receiptedSecondaryUsd || 0));
+    projected = (seconds ?? 60) * highRate * primaryLeft + secondaryLeft;
+  } else {
+    projected = seconds ? projection(seconds,input).high : (input.secondaryBudgetUsd || null);
+  }
+  return {projected, requested:Math.max(.25, Math.ceil((projected || 0) * 4) / 4)};
 }
 
 export function previewPastEnd(input) {
