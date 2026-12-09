@@ -39,6 +39,21 @@ The example Wrangler configuration uses Cloudflare Workers, Durable Objects, Con
 
 The remote runner uses yt-dlp to fetch the source video. Download availability varies by region, video and hosting provider. Charges shown during consent are estimates. The final breakdown reports known provider charges and identifies missing receipts.
 
+## Evaluate the audio transcription
+
+With the runner’s Python dependencies and FFmpeg installed, run `python scripts/benchmark-guitarset.py DATASET results.json` on locally extracted GuitarSet microphone recordings and JAMS annotations. Add `--track RECORDING_STEM` for each recording in a fixed test set. The report counts reference notes, generated notes, one-to-one pitch and onset matches within 60 ms, and matches with the correct string and fret. It also checks whether the video model was offered the annotated fingering among its three options. The benchmark runs offline. [GuitarSet recordings, annotations and license](https://zenodo.org/records/3371780).
+
+A six-player microphone sample had 959 annotated notes and 901 generated notes. Of the 781 pitch/onset matches, 508 landed on the annotated string and fret. At least one offered shape included that position for 769 notes. These counts cover the audio and candidate stages only. Reproduce the sample with these recording IDs.
+
+```text
+00_BN2-131-B_solo
+01_Funk1-114-Ab_comp
+02_Jazz2-110-Bb_solo
+03_Rock3-117-Bb_comp
+04_SS2-88-F_solo
+05_Jazz2-110-Bb_comp
+```
+
 ## Checks
 
 ```sh
