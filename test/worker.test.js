@@ -24,7 +24,7 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   let withheld = false;
   let revoked = false;
   const worker = new Miniflare(convertV4MiniflareOptions({
-    modules:await Promise.all(['index.js','../public/share.js','review.js','media.js','generation.js','library.js','runner.js','runner-release.generated.js','launch-runner.py'].map(async file => ({type:file.endsWith('.py') ? 'Text' : 'ESModule', path:'worker/' + file, contents:await readFile('worker/' + file, 'utf8')}))),
+    modules:await Promise.all(['index.js','../public/share.js','review.js','media.js','generation.js','library.js','runner.js','runner-release.generated.js','launch-runner.py','verify-runner-job.py'].map(async file => ({type:file.endsWith('.py') ? 'Text' : 'ESModule', path:'worker/' + file, contents:await readFile('worker/' + file, 'utf8')}))),
     modulesRoot:'.', compatibilityDate:'2026-12-09',
     bindings:{SESSION_ENCRYPTION_KEY:randomBytes(32).toString('base64'),RUNNER_ORIGIN:'https://runner.example',RUNNER_SECRET:'fixture-runner'},
     d1Databases:['LIBRARY'], r2Buckets:['ARTIFACTS'],

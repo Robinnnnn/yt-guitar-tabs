@@ -1,9 +1,10 @@
-"""Entrypoint supplied by the trusted Worker. Snapshots retain their original release."""
+"""Entrypoint supplied by the trusted Worker. Terminal job upgrades install code separately from the restored job filesystem."""
 import base64
 import hashlib
 import io
 import os
 from pathlib import Path
+import shutil
 import sys
 import zipfile
 
@@ -14,7 +15,9 @@ if "RUNNER_SHA256" in os.environ:
     data = base64.b64decode("".join(parts), validate=True)
     if hashlib.sha256(data).hexdigest() != digest:
         raise RuntimeError("Invalid runner release")
-    release.mkdir(exist_ok=True)
+    if release.exists():
+        shutil.rmtree(release)
+    release.mkdir()
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         archive.extractall(release)
     if not (release / "public").exists():

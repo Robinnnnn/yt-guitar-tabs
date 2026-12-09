@@ -87,6 +87,7 @@ export async function generation(request, {route, get, reserve, openKey, runnerO
   const options = {method:creating ? 'POST' : 'GET', headers, redirect:'manual'};
   if (creating) {
     headers['Content-Type'] = 'application/json';
+    if (resumeReviews && record.status === 'ready') headers['X-Runner-Expected-State'] = 'ready';
     options.body = JSON.stringify({id:runnerId, videoId, startSeconds, mode, secondaryBudgetUsd, secondaryReviewMode, ...(resumeReviews && {resumeReviews:true}), apiKey:await openKey()});
   } else if (route.file && request.headers.has('range')) {
     headers.Range = request.headers.get('range');
