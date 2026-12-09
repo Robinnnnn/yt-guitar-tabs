@@ -110,6 +110,21 @@ class Jobs:
         self.active = set()
         threading.Thread(target=self.work, daemon=True).start()
 
+    def recover(self, job):
+        work = job / "work"
+        if not (work / "notes.json").is_file() or not (work / "metadata.json").is_file():
+            return read(job / "published.json") if (job / "published.json").is_file() else INTERRUPTED
+        # This subprocess only reads saved detections/dispositions and exports the
+        # ledger, including any requests interrupted before they produced receipts.
+        env = {k:os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "LANG", "TAB_SESSION_RUNTIME",
+               "TAB_SESSION_ENGINE_REVISION", "PYTHONDONTWRITEBYTECODE", "OPENBLAS_NUM_THREADS") if k in os.environ}
+        command = [sys.executable, str(Path(__file__).with_name("generate.py")), "--publish-checkpoint", str(job)]
+        try:
+            subprocess.run(command, check=True, env=env, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return read(job / "result.json")
+        except (subprocess.SubprocessError, OSError):
+            return {**INTERRUPTED, "error":"The saved checkpoint could not be published. Earlier exports are preserved."}
+
     def status(self, job):
         with self.lock:
             if not (job / "job.json").is_file():
@@ -117,7 +132,7 @@ class Jobs:
             if (job / "result.json").is_file():
                 result = read(job / "result.json")
             elif job.name not in self.active:
-                result = read(job / "published.json") if (job / "published.json").is_file() else INTERRUPTED
+                result = self.recover(job)
             elif (job / "progress.json").is_file():
                 result = {"status":"processing", **read(job / "progress.json")}
             else:
@@ -209,15 +224,15 @@ class Jobs:
                 published = job / "published.json"
                 result = read(job / "result.json") if (job / "result.json").exists() else INTERRUPTED
                 if result["status"] == "failed" and published.exists():
-                    result = read(published)
+                    result = self.recover(job)
                 save(job / "result.json", result)
-                if result["status"] == "ready" and not result.get("retryable"):
+                if result["status"] == "ready" and not result.get("retryable") and not result.get("needsReceiptReconciliation"):
                     published.unlink(missing_ok=True)
                     shutil.rmtree(job / "work", ignore_errors=True)
             except Exception:
                 if not (job / "result.json").exists():
                     published = job / "published.json"
-                    save(job / "result.json", read(published) if published.exists() else INTERRUPTED)
+                    save(job / "result.json", self.recover(job) if published.exists() else INTERRUPTED)
             finally:
                 key = None
                 with self.lock:

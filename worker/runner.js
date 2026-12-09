@@ -5,6 +5,7 @@ import verifyJob from './verify-runner-job.py';
 
 const port = 4191;
 const minute = 60_000;
+const inactivity = 4 * minute;
 
 // A single job always returns to the same isolated filesystem. Metadata lookups share a separate instance.
 export function runnerFetch(env, fallback = fetch) {
@@ -23,6 +24,12 @@ export function runnerFetch(env, fallback = fetch) {
 }
 
 export class TranscriptionRunner extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    // A new Durable Object instance loses its inactivity timeout even when its VM survives a deployment.
+    if (ctx.container?.running) ctx.blockConcurrencyWhile(() => ctx.container.setInactivityTimeout(inactivity));
+  }
+
   // The container filesystem is per job. Serialize writes and checkpoints across
   // external awaits so a duplicate POST cannot race a terminal snapshot.
   #exclusive(operation) {
@@ -41,7 +48,7 @@ export class TranscriptionRunner extends DurableObject {
         env:{RUNNER_SECRET:this.env.RUNNER_SECRET, ...((!snapshot || upgrading) && runnerRelease)},
       });
     }
-    await container.setInactivityTimeout(4 * minute);
+    await container.setInactivityTimeout(inactivity);
     const upstream = container.getTcpPort(port);
     for (let attempt = 0; attempt < 80; attempt++) {
       try {
@@ -98,7 +105,7 @@ export class TranscriptionRunner extends DurableObject {
     }
     const snapshot = await container.snapshotContainer({name:'verified-review-upgrade'});
     await storage.transaction(async tx => {
-      await tx.put({snapshot, previousReleaseSnapshot:saved.snapshot});
+      await tx.put({snapshot, verifiedFingerprint:saved.fingerprint, previousReleaseSnapshot:saved.snapshot});
       await tx.delete('upgrade');
     });
     return upstream;
@@ -112,14 +119,24 @@ export class TranscriptionRunner extends DurableObject {
       if (!id) throw new Error('Unregistered runner');
       let upstream = await this.#ready();
       const before = await this.#jobStatus(id,upstream);
-      if (before.status !== 'ready' || !before.retryable) return {eligible:false,status:before.status};
-      upstream = await this.#prepareResume(id,upstream,true);
+      if (before.status !== 'ready') return {eligible:false,status:before.status};
+      if (before.retryable) {
+        upstream = await this.#prepareResume(id,upstream,true);
+      } else if (!await this.ctx.storage.get('verifiedFingerprint')) {
+        return {eligible:false,status:before.status};
+      }
       const after = await this.#jobStatus(id,upstream);
       const revision = await this.#guestText(['cat','/release/revision']);
-      if (after.status !== 'ready' || !after.retryable || revision !== runnerRelease.RUNNER_SHA256) {
+      if (after.status !== 'ready' || revision !== runnerRelease.RUNNER_SHA256) {
         throw new Error('Expected terminal runner was not restored');
       }
-      return {eligible:true, status:after.status, revision, fingerprint:await this.#guestText(['python','-c',verifyJob,id])};
+      const fingerprint = await this.#guestText(['python','-c',verifyJob,id]);
+      // The new service may have published cached reviews in response to its first status read.
+      if (fingerprint !== await this.ctx.storage.get('verifiedFingerprint')) {
+        const snapshot = await this.ctx.container.snapshotContainer({name:'verified-terminal-publication'});
+        await this.ctx.storage.put({snapshot, verifiedFingerprint:fingerprint});
+      }
+      return {eligible:true, status:after.status, revision, fingerprint, retryable:after.retryable};
     });
   }
 
@@ -162,6 +179,9 @@ export class TranscriptionRunner extends DurableObject {
     const id = await this.ctx.storage.get('job');
     if (!id || !this.ctx.container.running || await this.ctx.storage.get('upgrade')) return;
     const container = this.ctx.container;
+    // Renew the VM lease and schedule the next heartbeat before any fallible guest read or snapshot.
+    await this.ctx.storage.setAlarm(Date.now() + minute);
+    await container.setInactivityTimeout(inactivity);
     const response = await container.getTcpPort(port).fetch('http://container/jobs/' + id,{
       headers:{Authorization:'Bearer ' + this.env.RUNNER_SECRET},
     });
@@ -172,9 +192,6 @@ export class TranscriptionRunner extends DurableObject {
       const snapshot = await container.snapshotContainer({name:'tab-job-checkpoint'});
       await this.ctx.storage.put({snapshot,checkpoint});
     }
-    if (status === 'queued' || status === 'processing') {
-      await container.setInactivityTimeout(4 * minute);
-      await this.ctx.storage.setAlarm(Date.now() + minute);
-    }
+    if (status !== 'queued' && status !== 'processing') await this.ctx.storage.deleteAlarm();
   }
 }

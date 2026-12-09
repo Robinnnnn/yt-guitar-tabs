@@ -155,6 +155,27 @@ class ReviewsTests(unittest.TestCase):
         ledger.set_prices({"unpriced":.001})
         self.assertAlmostEqual(float(ledger.second_review_spend()), .007)
 
+    def test_orphaned_checkpoint_republishes_charges_without_a_provider_key(self):
+        generate.save_json(self.job/"job.json", {**self.record,"mode":"full","secondaryBudgetUsd":1})
+        generate.save_json(self.work/"metadata.json",self.source)
+        generate.save_json(self.assets/"generation-cost.json",{"knownSubtotalUsd":0.01})
+        ledger=generate.Ledger(self.job)
+        ledger.record_saved([{"request_id":"checkpoint-paid","model":"local-fixture","inputType":"fretboard-crops","cost_usd":.05}])
+        with ledger.db() as db:
+            db.execute("INSERT INTO attempts(input,model) VALUES ('fretboard-crops','local-fixture')")
+        unresolved={"eligible":1,"disputed":1,"unavailable":1,"invalid":[],"results":[]}
+        with patch("subprocess.check_output",return_value=b"3.0"), patch.object(generate.second_opinion,"saved_opinions",return_value=unresolved), \
+                patch.object(generate,"generation_cost",side_effect=AssertionError("unexpected network call")), \
+                patch.dict(generate.os.environ,{"OPENROUTER_API_KEY":"fixture"}):
+            result=generate.publish_checkpoint(self.job)
+            self.assertNotIn("OPENROUTER_API_KEY",generate.os.environ)
+        report=json.loads((self.assets/"generation-cost.json").read_text())
+        self.assertTrue(result["needsReceiptReconciliation"])
+        self.assertEqual(report["knownSubtotalUsd"],.05)
+        self.assertEqual(report["secondReview"]["stopReason"],"missing_price")
+        self.assertEqual(report["providerAccounting"]["recordedUnreceiptedAttempts"],1)
+        self.assertEqual(result,json.loads((self.job/"result.json").read_text()))
+
     def test_empty_partial_has_no_votes_or_cost(self):
         with patch("subprocess.check_output", return_value=b"3.0"):
             generate.publish(self.job, self.source, self.events, [], {"httpStatus":401})

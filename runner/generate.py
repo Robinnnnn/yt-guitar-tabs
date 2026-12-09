@@ -149,6 +149,8 @@ def notice_for(reason):
         return "OpenRouter declined the estimated cost of the review request."
     if kind == "key_limit":
         return "OpenRouter reported a spending limit on the connected key."
+    if kind == "runner_restart":
+        return "The runner stopped. Completed checks and their receipts were saved."
     if kind == "invalid_model_output":
         return "The model repeatedly returned unusable fingering choices."
     if kind == "insufficient_credit_unspecified":
@@ -371,8 +373,11 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
         for p in stage.iterdir():
             if p.is_file() and p.name not in ("performance.mp4", "poster.jpg"):
                 p.replace(assets / p.name)
-    return {"status":"ready", "title":source["title"], "artist":source["artist"],
-            "reviewCoverage":coverage, "retryable":not complete or bool(disputes and disputes["unavailable"] and not paused)}
+    result = {"status":"ready", "title":source["title"], "artist":source["artist"],
+              "reviewCoverage":coverage, "retryable":not complete or bool(disputes and disputes["unavailable"] and not paused)}
+    if (dispute_reason or {}).get("kind") == "missing_price":
+        result["needsReceiptReconciliation"] = True
+    return result
 
 
 def review_attacks(job, record, source, events):
@@ -458,6 +463,27 @@ def generate(job, key):
         os.environ.pop("OPENROUTER_API_KEY", None)
 
 
+def publish_checkpoint(job):
+    """Build a fresh, playable partial from this job's saved files without contacting a provider."""
+    os.environ.pop("OPENROUTER_API_KEY", None)
+    work = job / "work"
+    record = json.loads((job / "job.json").read_text())
+    source = json.loads((work / "metadata.json").read_text())
+    events = json.loads((work / "notes.json").read_text())["events"]
+    policy = record.get("secondaryReviewMode", "full")
+    allowance = record.get("secondaryBudgetUsd", 0)
+    primary = saved_reviews(work, events)
+    ledger = Ledger(job)
+    disputes = second_opinion.saved_opinions(work, events, primary, policy)
+    restart = {"kind":"runner_restart"}
+    secondary_stop = restart
+    if disputes["unavailable"] and ledger.second_review_spend() is None:
+        secondary_stop = {"kind":"missing_price"}
+    result = publish(job, source, events, primary.values(), restart, ledger, disputes, secondary_stop, allowance, policy)
+    save_json(job / "result.json", result)
+    return result
+
+
 def repair(job):
     # Recover a terminal job from the earlier runner. The original response body was never retained.
     os.environ.pop("OPENROUTER_API_KEY", None)
@@ -483,6 +509,9 @@ def watch_service():
 
 def main():
     os.umask(0o077)
+    if len(sys.argv) == 3 and sys.argv[1] == "--publish-checkpoint":
+        publish_checkpoint(Path(sys.argv[2]))
+        return
     if len(sys.argv) == 3 and sys.argv[1] == "--repair-id":
         from service import ID
         if not ID.fullmatch(sys.argv[2]):

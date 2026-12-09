@@ -9,7 +9,8 @@ job_id = sys.argv[1]
 if not re.fullmatch(r"[0-9a-f-]{36}", job_id):
     raise ValueError("Invalid job ID")
 root = Path("/jobs") / job_id
-if not (root / "job.json").is_file() or not (root / "result.json").is_file():
+orphaned_resume = (root / "published.json").is_file() and (root / "progress.json").is_file()
+if not (root / "job.json").is_file() or not ((root / "result.json").is_file() or orphaned_resume):
     raise ValueError("Terminal job is missing")
 digest = hashlib.sha256()
 for path in sorted(root.rglob("*")):
