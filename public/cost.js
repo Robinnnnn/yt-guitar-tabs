@@ -46,6 +46,10 @@ function showTiming(timing) {
 }
 
 function reviewLines(list, cost, reviewModel, provider) {
+  if (cost?.providerAccounting?.attempts === 0 && provider === 0) {
+    line(list, 'Model requests', '0');
+    return;
+  }
   const groups = cost?.providerBreakdown ?? [];
   if (groups.length) {
     for (const group of groups) {

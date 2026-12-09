@@ -19,7 +19,7 @@ Open [the local player](http://localhost:4188). Press play or drag across the sc
 Select **Transcribe your own** in the song picker and enter the YouTube URL of a solo guitar video.
 
 - **Transcribe locally** gives you the readable instructions to run with an agent on your computer. It needs Git, uv, FFmpeg and Deno. Video review uses an OpenRouter API key from your local environment. The instructions pin the transcription tools to an exact revision.
-- **Transcribe remote** uses a hosted runner. The app shows preview and full-track estimates, then redirects the user to OpenRouter to authorize spending. Spotify Basic Pitch detects notes. A fingering search maps pitches to strings and frets. Gemini compares playable alternatives against video clips. GLM reviews disputed fingerings using additional visual context. Visibility, polyphony and camera angle affect accuracy.
+- **Transcribe remote** uses a hosted runner. The app shows preview and full-track estimates, then redirects the user to OpenRouter to authorize spending. Spotify Basic Pitch detects notes. A fingering search maps pitches to strings and frets. Gemini compares playable alternatives against video clips. GLM reviews disputed fingerings using additional visual context. When every decoded frame in the passage is identical, the runner keeps the audio-derived tab and skips paid visual review. A fresh still-image job reports zero model requests and $0 in provider charges. Visibility, polyphony and camera angle affect accuracy.
 
 ## Self-host the remote workflow
 

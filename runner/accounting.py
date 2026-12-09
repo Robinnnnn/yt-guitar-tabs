@@ -253,7 +253,9 @@ class Ledger:
         known = [usd(cost) for _, _, cost in receipts if cost is not None]
         subtotal = float(sum(known)) if known else None
         partial_history = legacy or bool(untracked)
-        full_accounting = bool(receipts) and not partial_history and not missing and len(known) == len(receipts)
+        if not partial_history and attempts == 0 and not receipts:
+            subtotal = 0.0
+        full_accounting = subtotal is not None and not partial_history and not missing and len(known) == len(receipts)
         return {
             "timing":{"coverage":"complete" if timing_complete else "partial", "stageSeconds":stage_seconds,
                       "totalRecordedSeconds":sum(durations) if durations else None},

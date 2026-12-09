@@ -16,7 +16,7 @@ import threading
 import time
 
 from accounting import Ledger, record_posts, usd
-from media import JobError, SourceUnavailable, prepare, ROOT, duration
+from media import JobError, SourceUnavailable, prepare, ROOT, duration, still_picture
 
 sys.path.insert(0, str(Path(__file__).with_name("engine")))
 import requests
@@ -147,6 +147,8 @@ def diagnostic(exc):
 
 def notice_for(reason):
     kind = reason.get("kind")
+    if kind == "still_picture":
+        return "The video contains a still image. Fingerings are estimated from the audio."
     if kind == "request_estimate":
         return "OpenRouter declined the estimated cost of the review request."
     if kind == "key_limit":
@@ -338,6 +340,7 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             "inputType":row.get("inputType"), "frameTimes":row.get("frameTimes",[]),
             "evidenceUsable":row.get("evidenceUsable") is True, "primaryRequestId":by_time[row["time"]]["request_id"],
             "applied":row["time"] in adopted}
+    static = (reason or {}).get("kind") == "still_picture"
     notice = None if complete else notice_for(reason or {})
     save_json(work / "decisions.json", {"model":MODEL, "complete":complete, "results":results,
                                        "notice":notice, "secondReview":secondary, "cost":{"total_usd":published}})
@@ -367,7 +370,7 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
                 "engineRevision":os.environ.get("TAB_SESSION_ENGINE_REVISION"),
                 "system":platform.system(), "architecture":platform.machine(), "kernel":platform.release(),
                 "detector":"Basic Pitch", "basicPitchVersion":version("basic-pitch"), "onnxRuntimeVersion":version("onnxruntime")},
-            "usd":accounting["providerAccounting"]["totalUsd"] if complete and not (disputes and disputes["unavailable"]) else None, "publishedUsd":published,
+            "usd":accounting["providerAccounting"]["totalUsd"] if (complete or static) and not (disputes and disputes["unavailable"]) else None, "publishedUsd":published,
             "secondReview":secondary, "requests":len(results), "receiptCount":len(prices), "currency":"USD",
             "attackCount":len(events), "noteCount":sum(len(event["notes"]) for event in events),
             "basis":"Unique OpenRouter generation receipts. Timing covers active runner stages across attempts. "
@@ -376,7 +379,7 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             if p.is_file() and p.name not in ("performance.mp4", "poster.jpg"):
                 p.replace(assets / p.name)
     result = {"status":"ready", "title":source["title"], "artist":source["artist"],
-              "reviewCoverage":coverage, "retryable":not complete or bool(disputes and disputes["unavailable"] and not paused)}
+              "reviewCoverage":coverage, "retryable":(not complete and not static) or bool(disputes and disputes["unavailable"] and not paused)}
     if (dispute_reason or {}).get("kind") == "missing_price":
         result["needsReceiptReconciliation"] = True
     return result
@@ -433,7 +436,11 @@ def generate(job, key):
     os.environ["OPENROUTER_API_KEY"] = key
     try:
         with ledger.stage("visualReview"), record_posts(skill_review, ledger, "video"), record_posts(stills, ledger, "three-frames"):
-            reason = review_attacks(job, record, source, events)
+            already_reviewed = ledger.prices() or saved_reviews(job / "work", events)
+            if not already_reviewed and still_picture(job / "assets/performance.mp4"):
+                reason = {"kind":"still_picture"}
+            else:
+                reason = review_attacks(job, record, source, events)
         primary = saved_reviews(job / "work", events)
         policy = record.get("secondaryReviewMode","full")
         second_opinion.recover_tracked_receipts(job / "work", events, primary, policy, ledger)

@@ -39,6 +39,26 @@ def length_for(total, start, mode):
     return length
 
 
+def still_picture(video):
+    """Return true only after every decoded video frame has the same pixel hash."""
+    command = ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-threads", "1", "-i", str(video), "-map", "0:v:0",
+               "-an", "-fps_mode", "passthrough", "-threads", "1", "-f", "framemd5", "-"]
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True) as process:
+        first = None
+        try:
+            for line in process.stdout:
+                if line.startswith("#") or not line.strip():
+                    continue
+                digest = line.rsplit(",", 1)[-1].strip()
+                if not re.fullmatch(r"[0-9a-f]{32}", digest) or (first is not None and digest != first):
+                    return False
+                first = digest
+            return process.wait() == 0 and first is not None
+        finally:
+            if process.poll() is None:
+                process.terminate()
+
+
 def library_source(video_id):
     public = ROOT / "public"
     for song in json.loads((public / "data/songs.json").read_text()):

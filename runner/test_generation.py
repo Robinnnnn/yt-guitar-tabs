@@ -37,6 +37,42 @@ class ReviewsTests(unittest.TestCase):
         self.error.response.status_code = 402
         self.error.response._content = b'{"error":{"message":"This request requires more credits. Secret sk-test at https://invalid.example"}}'
 
+    def test_still_picture_returns_audio_tab_with_zero_paid_requests(self):
+        import subprocess
+        job = self.job / "fresh"
+        job.mkdir()
+        generate.save_json(job / "job.json", {**self.record, "mode": "preview", "startSeconds": 0})
+        video = self.job / "still.mp4"
+        # A struck A3 with harmonics, recorded under a static image.
+        sound = "aevalsrc=exp(-3*mod(t\\,1))*(0.45*sin(2*PI*220*t)+0.16*sin(2*PI*440*t)):d=3"
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=navy:s=64x64:r=5:d=3",
+                        "-f", "lavfi", "-i", sound, "-c:v", "libx264", "-c:a", "aac", str(video)], check=True)
+        with patch("media.library_source", return_value=(video, "Static fixture", "Test")), \
+                patch("requests.sessions.Session.request", side_effect=AssertionError("unexpected request")) as provider:
+            result = generate.generate(job, "unused-test-key")
+        provider.assert_not_called()
+        assets = job / "assets"
+        report = json.loads((assets / "generation-cost.json").read_text())
+        score = json.loads((assets / "score.json").read_text())
+        self.assertTrue(score["events"])
+        self.assertEqual(result["reviewCoverage"], {"reviewed": 0, "total": len(score["events"])})
+        self.assertFalse(result["retryable"])
+        self.assertEqual(report["execution"]["detector"], "Basic Pitch")
+        self.assertEqual(report["providerAccounting"]["coverage"], "complete")
+        self.assertEqual((report["usd"], report["providerAccounting"]["attempts"]), (0, 0))
+        self.assertIn("still image", json.loads((assets / "decisions.json").read_text())["notice"])
+        for name in ("tab.txt", "tab.gp5", "performance.mid"):
+            self.assertGreater((assets / name).stat().st_size, 0)
+
+    def test_late_motion_after_static_intro_keeps_visual_review(self):
+        import subprocess
+        video = self.assets / "performance.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=black:s=64x64:r=4:d=3",
+                        "-vf", "drawbox=w=4:h=4:color=white:t=fill:enable='gt(t,2.6)'",
+                        "-c:v", "libx264", str(video)], check=True)
+        self.assertFalse(generate.still_picture(video))
+        self.assertFalse(generate.still_picture(self.job / "missing.mp4"))
+
     def test_source_delivery_failure_is_retryable_before_any_provider_call(self):
         import subprocess
         generate.save_json(self.job / "job.json", {"videoId":"practice005","mode":"preview","startSeconds":0})
