@@ -96,6 +96,7 @@ class ReviewsTests(unittest.TestCase):
         for i in (0,1,3):
             generate.save_json(generate.second_opinion.cache_path(work,plan[i]),{"request_id":str(i),"time":i})
         ledger=unittest.mock.Mock()
+        ledger.has_tracked_review_items.return_value=False
         ledger.previous_visual_attempts.return_value=1,[(str(i),200,"0.005") for i in range(4)]
         with patch.object(generate.second_opinion,"review_plan",return_value=(plan,6)):
             self.assertTrue(generate.recover_charged_opinion(self.job,ledger,[],{},"full","full"))
@@ -104,6 +105,14 @@ class ReviewsTests(unittest.TestCase):
             self.assertEqual((row["invalidOutput"],row["request_id"]),(True,"2"))
             self.assertTrue(generate.recover_charged_opinion(self.job,ledger,[],{},"full","full"))
             path.unlink()
+            # An old serial preview can recover this proven gap. A modern job
+            # with hashes must recover the exact item before reaching this fallback.
+            self.assertTrue(generate.recover_charged_opinion(self.job,ledger,[],{},"full","preview"))
+            path.unlink()
+            ledger.has_tracked_review_items.return_value = True
+            self.assertFalse(generate.recover_charged_opinion(self.job,ledger,[],{},"full","preview"))
+            self.assertFalse(path.exists())
+            ledger.has_tracked_review_items.return_value = False
             ledger.previous_visual_attempts.return_value=1,[(str(i),200,"0.005") for i in range(3)]
             self.assertFalse(generate.recover_charged_opinion(self.job,ledger,[],{},"full","full"))
             self.assertFalse(path.exists())
@@ -179,6 +188,33 @@ class ReviewsTests(unittest.TestCase):
         _,adopted = generate.apply_supported_positions([previous,*events],{.3:vote},[second])
         self.assertFalse(adopted)
 
+    def test_preview_probes_then_pairs_and_returns_to_serial_as_charges_settle(self):
+        from concurrent.futures import ThreadPoolExecutor
+        plan = [{"time": i} for i in range(6)]
+        generate.save_json(self.job / "job.json", {**self.record, "mode": "preview", "secondaryBudgetUsd": .21})
+        ledger = generate.Ledger(self.job)
+        calls = []
+        def reply(item, *_):
+            i = item["time"]
+            calls.append(i)
+            row = {"time":i, "model":generate.second_opinion.MODEL, "inputType":"fretboard-crops",
+                   "request_id":f"test-{i}", "cost_usd":.02}
+            ledger.record_saved([row])
+            return row
+        with patch.object(generate, "prepare_job", return_value=(self.source,self.events)), \
+             patch.object(generate, "review_attacks", return_value=None), \
+             patch.object(generate, "saved_reviews", return_value={0:{}}), \
+             patch.object(generate, "duration", return_value=15), patch.object(generate, "publish") as publish, \
+             patch.object(generate.second_opinion, "review_plan", return_value=(plan,len(plan))), \
+             patch.object(generate.second_opinion, "ask", side_effect=reply), \
+             patch.object(generate.second_opinion, "ThreadPoolExecutor", wraps=ThreadPoolExecutor) as pool:
+            generate.generate(self.job, "test")
+        self.assertEqual(calls[0],0)
+        self.assertCountEqual(calls[1:3],[1,2])
+        self.assertEqual(calls[3:],[3,4,5])
+        pool.assert_called_once_with(max_workers=2)
+        self.assertEqual(len(publish.call_args.args[6]["results"]),len(plan))
+
     def test_serial_allowance_pauses_and_accounts_for_unknown_charges(self):
         from unittest.mock import Mock
         from accounting import CHAT
@@ -188,7 +224,9 @@ class ReviewsTests(unittest.TestCase):
             response.json.return_value = reply
             ledger.post(lambda *a,**k:response, "fretboard-crops", CHAT, json={"model":generate.second_opinion.MODEL})
         generate.check_review_allowance(ledger,.02)
-        self.assertEqual([generate.full_review_slots(ledger,x) for x in (.10,.16,.20,.24,1)], [1,2,2,3,3])
+        thresholds = (.10, .16, .20, .24, 1)
+        self.assertEqual([generate.review_slots(ledger,x,"full") for x in thresholds], [1,2,2,3,3])
+        self.assertEqual([generate.review_slots(ledger,x,"preview") for x in thresholds], [1,2,2,2,2])
         post({"id":"one","usage":{"cost":.006}})
         with self.assertRaisesRegex(generate.SupplementPaused,"allowance"):
             generate.check_review_allowance(ledger,.02)

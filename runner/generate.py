@@ -183,11 +183,12 @@ def check_review_allowance(ledger, allowance):
         raise SupplementPaused("allowance")
 
 
-def full_review_slots(ledger, allowance):
+def review_slots(ledger, allowance, mode):
     spent = ledger.second_review_spend()
     if spent is None:
         raise SupplementPaused("missing_price")
-    return review_slots_for_remaining(usd(allowance) - spent)
+    slots = review_slots_for_remaining(usd(allowance) - spent)
+    return min(slots, 2) if mode == "preview" else slots
 
 
 def review_slots_for_remaining(remaining):
@@ -216,6 +217,10 @@ def recover_charged_opinion(job, ledger, events, primary, policy, mode):
     unmatched = {row[0] for row in attempts if row[0]} - set(saved.values())
     if not unmatched:
         return True
+    # These jobs bind each dispatch to its exact plan item. A missing match
+    # after hash-based recovery cannot safely be inferred from dispatch order.
+    if ledger.has_tracked_review_items():
+        return False
     if (len(set(saved.values())) != len(saved) or not set(saved.values()).issubset({r[0] for r in attempts})
             or stages != 1 or len(unmatched) != 1 or len(attempts) > len(plan)
             or len({r[0] for r in attempts}) != len(attempts)
@@ -460,7 +465,7 @@ def generate(job, key):
                     disputes = second_opinion.review_disputes(job / "work", job / "assets/performance.mp4",
                         duration(job / "assets/performance.mp4"), events, primary, checkpoint,
                         lambda: check_review_allowance(ledger, allowance), policy,
-                        (lambda: full_review_slots(ledger,allowance)) if record["mode"] == "full" else None)
+                        lambda: review_slots(ledger, allowance, record["mode"]))
             except SupplementPaused as exc:
                 dispute_reason = {"kind":exc.kind}
                 disputes = second_opinion.saved_opinions(job / "work", events, primary, policy)

@@ -141,6 +141,10 @@ class Ledger:
                            (time.time_ns() // 1_000_000,row))
         return response
 
+    def has_tracked_review_items(self):
+        with self.db() as db:
+            return db.execute("SELECT 1 FROM review_attempt_items LIMIT 1").fetchone() is not None
+
     def tracked_review_receipts(self):
         with self.db() as db:
             rows = db.execute("""SELECT k.item_hash, r.id, r.model, r.usd
