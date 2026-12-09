@@ -64,7 +64,6 @@ new ResizeObserver(() => {
 }).observe(emptySheet);
 
 export function showGenerationPage(title, {navigate = navigatePage} = {}) {
-  document.title = title + ' · YT Guitar Tabs';
   byId('title').textContent = title;
   byId('generation-announcement').textContent = '';
   byId('artist').textContent = '';
