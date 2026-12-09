@@ -325,15 +325,35 @@ async function load(songs, context) {
   }, context);
 }
 
+async function reviewFile(song, name, signal) {
+  const path = song.data + '/' + name + '.json';
+  // The score can be playable while a newly archived receipt is still in transit.
+  // Keep the score live and retry transient private-file reads in the background.
+  const waits = song.job ? [0, 1000, 3000, 7000, 15000] : [0];
+  for (const delay of waits) {
+    if (delay) await new Promise(resolve => {
+      const done = () => {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', done);
+        resolve();
+      };
+      const timer = setTimeout(done, delay);
+      if (signal.aborted) done();
+      else signal.addEventListener('abort', done, {once:true});
+    });
+    if (signal.aborted) break;
+    try { return await json(path, signal, !song.job); }
+    catch { /* Retry only while this song owns the player. */ }
+  }
+  return null;
+}
+
 function fetchReviewFiles(song, signal) {
-  return Promise.all([
-    json(song.data + '/decisions.json', signal, !song.job).catch(() => null),
-    json(song.data + '/generation-cost.json', signal, !song.job).catch(() => null),
-  ]);
+  return {votes:reviewFile(song, 'decisions', signal), cost:reviewFile(song, 'generation-cost', signal)};
 }
 
 async function loadReviews(song, signal, files) {
-  const [votes, cost] = await files;
+  const votes = await files.votes;
   if (signal.aborted) return;
   const valid = Array.isArray(votes?.results);
   if (!valid && decisions) throw new Error('Could not reload the video checks. Check again.');
@@ -366,9 +386,12 @@ async function loadReviews(song, signal, files) {
       model.textContent = votes.model;
     }
   }
-  updateCost(cost, score.events, valid ? decisions : null, votes?.model, song.transcriptionAgent);
   reviewedEvent = null;
   update();
+  const cost = await files.cost;
+  if (signal.aborted) return;
+  if (cost) updateCost(cost, score.events, valid ? decisions : null, votes?.model, song.transcriptionAgent);
+  else byId('generation-cost').hidden = true;
 }
 
 async function renderRoute() {
