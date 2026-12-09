@@ -434,6 +434,7 @@ def generate(job, key):
             reason = review_attacks(job, record, source, events)
         primary = saved_reviews(job / "work", events)
         policy = record.get("secondaryReviewMode","full")
+        second_opinion.recover_tracked_receipts(job / "work", events, primary, policy, ledger)
         recovered = recover_charged_opinion(job, ledger, events, primary, policy, record["mode"])
         disputes = second_opinion.saved_opinions(job / "work", events, primary, policy)
         dispute_reason = None if recovered else {"kind":"unmatched_charges"}
@@ -474,6 +475,7 @@ def publish_checkpoint(job):
     allowance = record.get("secondaryBudgetUsd", 0)
     primary = saved_reviews(work, events)
     ledger = Ledger(job)
+    second_opinion.recover_tracked_receipts(work, events, primary, policy, ledger)
     disputes = second_opinion.saved_opinions(work, events, primary, policy)
     restart = {"kind":"runner_restart"}
     secondary_stop = restart

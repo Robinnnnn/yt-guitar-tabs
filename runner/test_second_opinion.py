@@ -100,6 +100,32 @@ class IndependentReviewTests(unittest.TestCase):
             self.assertEqual(result,opinion.review_disputes(self.work,"video",3,self.events,self.primary,lambda _:None))
             self.assertEqual(post.call_count,3)
 
+    def test_invoice_survives_a_lost_choice_and_unknown_attempt_keeps_its_group(self):
+        from accounting import Ledger, record_posts
+        ledger = Ledger(self.work)
+        plan, _ = opinion.review_plan(self.events,self.primary,"full")
+        billed = self.reply(suffix="saved")
+        billed.status_code = 200
+        with patch.object(opinion,"evidence",return_value=self.frames), patch.dict(os.environ,{"OPENROUTER_API_KEY":"fixture"}), \
+                patch.object(opinion.requests,"post",side_effect=[billed,requests.ConnectionError()]) as send, \
+                record_posts(opinion,ledger,opinion.IMAGE_TYPE):
+            with self.assertRaises(requests.ConnectionError):
+                opinion.review_disputes(self.work,"video",3,self.events,self.primary,lambda _:None)
+            self.assertEqual(send.call_count,2)
+        first,second=[opinion.cache_path(self.work,p) for p in plan[:2]]
+        first.unlink()  # Snapshot caught the first receipt before its vote file was written.
+        opinion.recover_tracked_receipts(self.work,self.events,self.primary,"full",ledger)
+        lost=json.loads(first.read_text())
+        self.assertTrue(lost["invalidOutput"])
+        self.assertEqual(lost["request_id"],billed.json()["id"])
+        self.assertFalse(second.exists())
+        with ledger.db() as db:
+            tracked=list(db.execute("SELECT item_hash,sent_ms,received_ms FROM review_attempt_items ORDER BY attempt"))
+        self.assertEqual([r[0] for r in tracked],[first.stem,second.stem])
+        self.assertGreaterEqual(tracked[0][2],tracked[0][1])
+        self.assertIsNone(tracked[1][2])
+        self.assertIsNone(ledger.second_review_spend())
+
     def test_repeated_malformed_replies_pause_and_survive_resume(self):
         events = self.events + [{**self.events[1],"time":1.}]
         primary = {**self.primary,1.:{**self.primary[.2],"time":1.,"request_id":"p-extra"}}

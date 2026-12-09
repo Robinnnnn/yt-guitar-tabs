@@ -1,6 +1,7 @@
 """Private per-job stage timing and provider request accounting. No request bodies or keys are stored."""
 from collections import defaultdict
 from contextlib import closing, contextmanager
+from contextvars import ContextVar
 from decimal import Decimal, InvalidOperation
 import sqlite3
 import threading
@@ -9,6 +10,19 @@ import time
 STAGES = ("mediaPreparation", "noteDetection", "visualReview", "export")
 DECISIONS = "https://openrouter.ai/api/alpha/decisions"
 CHAT = "https://openrouter.ai/api/v1/chat/completions"
+
+
+_review_item = ContextVar("review_item", default=None)
+
+
+@contextmanager
+def track_review_item(item_hash):
+    """Identify an in-flight fingering in this thread without storing its prompt or credentials."""
+    token = _review_item.set(item_hash)
+    try:
+        yield
+    finally:
+        _review_item.reset(token)
 
 
 def usd(value):
@@ -30,6 +44,9 @@ class Ledger:
                 CREATE TABLE IF NOT EXISTS attempts (input TEXT, model TEXT, receipt TEXT, http_status INTEGER);
                 CREATE TABLE IF NOT EXISTS unreceipted_charges (attempt INTEGER PRIMARY KEY, usd TEXT NOT NULL);
                 CREATE INDEX IF NOT EXISTS attempts_receipt ON attempts(receipt);
+                CREATE TABLE IF NOT EXISTS review_attempt_items (
+                    attempt INTEGER PRIMARY KEY, item_hash TEXT NOT NULL, sent_ms INTEGER NOT NULL, received_ms INTEGER
+                );
                 CREATE TABLE IF NOT EXISTS receipts (id TEXT PRIMARY KEY, input TEXT, model TEXT, usd TEXT);
             """)
             db.execute("INSERT OR IGNORE INTO origin VALUES (1,?)", (legacy,))
@@ -85,6 +102,10 @@ class Ledger:
         model = kwargs["json"]["model"]
         with self.db() as db:
             row = db.execute("INSERT INTO attempts(input,model) VALUES (?,?)", (input_type, model)).lastrowid
+            item_hash = _review_item.get()
+            if item_hash and input_type == "fretboard-crops":
+                db.execute("INSERT INTO review_attempt_items(attempt,item_hash,sent_ms) VALUES (?,?,?)",
+                           (row,item_hash,time.time_ns() // 1_000_000))
         # A transport exception or process interruption leaves an explicit unreceipted attempt.
         response = send(url, **kwargs)
         try:
@@ -106,7 +127,17 @@ class Ledger:
                 db.execute("INSERT INTO unreceipted_charges VALUES (?,?)", (row, str(price)))
             db.execute("UPDATE attempts SET receipt=?,http_status=? WHERE rowid=?",
                        (request_id, response.status_code, row))
+            if item_hash and input_type == "fretboard-crops":
+                db.execute("UPDATE review_attempt_items SET received_ms=? WHERE attempt=?",
+                           (time.time_ns() // 1_000_000,row))
         return response
+
+    def tracked_review_receipts(self):
+        with self.db() as db:
+            rows = db.execute("""SELECT k.item_hash, r.id, r.model, r.usd
+                FROM review_attempt_items k JOIN attempts a ON a.rowid=k.attempt
+                JOIN receipts r ON r.id=a.receipt WHERE a.http_status=200 ORDER BY a.rowid""")
+            return {key:(receipt,model,cost) for key,receipt,model,cost in rows}
 
     def previous_visual_attempts(self, input_type):
         with self.db() as db:

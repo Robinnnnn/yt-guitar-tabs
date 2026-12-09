@@ -13,6 +13,7 @@ from statistics import median
 import numpy as np
 import requests
 
+from accounting import track_review_item
 from review import save_json
 
 
@@ -123,6 +124,22 @@ def summarize(plan, disputed, reviewed):
     invalid = [row for row in reviewed if row.get("invalidOutput")]
     return {"eligible":len(plan), "disputed":disputed, "results":valid, "invalid":invalid,
             "unavailable":len(plan) - len(reviewed)}
+
+
+def recover_tracked_receipts(work, events, primary, policy, ledger):
+    tracked = ledger.tracked_review_receipts()
+    if not tracked:
+        return
+    for item in review_plan(events,primary,policy)[0]:
+        path = cache_path(work,item)
+        if path.exists() or path.stem not in tracked:
+            continue
+        # The provider charged this exact group before its validated choice reached disk.
+        # A missing choice is never interpreted as a vote and must never be billed again.
+        receipt,model,price = tracked[path.stem]
+        path.parent.mkdir(exist_ok=True)
+        save_json(path,{"time":item["time"], "invalidOutput":True, "request_id":receipt,
+                        "inputType":IMAGE_TYPE, "model":model, "cost_usd":price})
 
 
 def saved_opinions(work, events, primary, policy="full"):
@@ -276,11 +293,13 @@ def review_disputes(work, video, seconds, events, primary, checkpoint, before_re
         else:
             pending.append(item)
     def review_one(item):
-        try:
-            row = ask(item,video,seconds)
-        except InvalidOpinion as exc:
-            row = exc.disposition
-        save_json(cache_path(work,item),row)
+        path = cache_path(work,item)
+        with track_review_item(path.stem):
+            try:
+                row = ask(item,video,seconds)
+            except InvalidOpinion as exc:
+                row = exc.disposition
+        save_json(path,row)
         return row
     probed = False
     invalid_streak = 0
