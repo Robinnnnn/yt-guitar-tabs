@@ -42,6 +42,26 @@ For a small test with known positions, we used the first nine consecutive attack
 
 We then added thin, unnumbered fret-wire lines to the same input images and kept the Decisions prompt fixed. A fret wrap hid the nut, so the detector withheld absolute fret numbers. Decisions matched 5/9 with the lines and 8/9 on the original frames. The additional nine responses cost $0.004113. All 27 research receipt IDs from this exercise matched independent provider generation records, totaling $0.030932726. On another recording the prototype mistook a clothing pattern for fret wires. We kept this overlay experimental.
 
+## Numbered rulers and string motion
+
+We sampled 34 frames at fixed intervals across three recordings. The automatic detector issued absolute fret numbers in one of 12 Nocturne frames, two of 11 Lágrima frames and zero of 11 Sor frames. At 0:09 in Lágrima, a wire count from the nut puts fret 12 at the neck-body joint. The detector labeled that wire 13 despite locating the nut. This is the coverage of the frame-by-frame detector. Tracking a verified ruler across a shot would be a separate test.
+
+On the nine known Carvin attacks, we isolated the effect of a correctly initialized ruler. We counted 15 visible wires by hand, checked the count against inlays, and tracked them across the review images. Both arms received identical prompts, candidates and source pixels, with a 42-pixel margin above each view. We left it blank in the control and drew only numbered ticks there in the treatment.
+
+| Exact string and fret across nine attacks | Blank margin | Numbered margin |
+| --- | ---: | ---: |
+| Gemini Decisions 1 first choice | 5 | 7 |
+| GLM 5.3 Flash visually supported choice | 2 | 5 |
+| Final tab after the released agreement and ringing rules | 3 | 3 |
+
+At 1.15 seconds both marked reviewers picked the played position (second string, fret 7). Decisions assigned it about 41%, below the release’s 50% minimum, so the tab retained its original placement. In a separate earlier run on the original unpadded images Decisions scored 8/9. This matched experiment used one response per condition on one repeated exercise. The 36 calls reported $0.11370 in model charges.
+
+We also tried detecting which electric-guitar string moved at each of nine attacks in the Carvin exercise. Two manually registered strips of the neck provided separate measurements. We measured changes in each string’s apparent width and sideways position around onset, subtracted shared movement, and allowed an answer only when the two regions agreed and exceeded their quiet-frame noise thresholds. It abstained on all nine at the original 1080p resolution. After downsampling to 720 pixels wide, it gave one answer, which was wrong. This sample has one performer, a fixed angle and a repeated phrase.
+
+![One of the actual electric-guitar review inputs, with fret-wire numbers confined to the added top margin](electric-margin-ruler.png)
+
+Image adapted from the Carvin alternate-picking take in the MagCIL guitar style dataset. Antonia Petrogianni, Theodoros Giannakopoulos, Christos Nikou and ellievak. Cropped views and a numbered margin were added. [Source release](https://zenodo.org/records/10075352) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ## Can the sound distinguish the string?
 
 A local model learned string timbre from GuitarSet microphone recordings. A fixed split kept the test guitarists and progression families out of each fold’s training set. On 120 held-out recordings from six players, the audio mapper matched 9,014 of 15,147 onset-and-pitch matches on the correct string and fret. A pitch-only prior with the same ringing check matched 10,061. Adding timbre matched 11,140. Compared with the mapper, it gained 2,385 reference matches and lost 259. Correct open-string identifications fell from 1,015 to 976 of 1,048, while false open-string assignments fell from 994 to 453.
