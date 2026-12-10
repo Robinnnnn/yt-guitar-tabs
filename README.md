@@ -54,6 +54,8 @@ A six-player microphone sample had 959 annotated notes and 901 generated notes. 
 05_Jazz2-110-Bb_comp
 ```
 
+[Visual fingering experiments and measured costs](research/fingering-review.md) compare hand crops, full frames and the effect of requiring two models to agree.
+
 ## Checks
 
 ```sh
