@@ -1,7 +1,7 @@
-import { generationRequestSignal, stepStates } from './generation-steps.js';
-import { plannedInput, reviewSelection } from './generation-plan.js';
+import { canRetryJob, generationRequestSignal, reviewProgress, stepStates } from './generation-steps.js';
+import { plannedInput, reviewSelection, samePlannedRequest } from './generation-plan.js';
 import { hasLibraryAccount, observeConnection, refreshConnection, remainingCredit } from './connection.js';
-import { chooseGrant, mountEstimate, recommendedAllowance, previewPastEnd, signInForLibrary } from './generation-consent.js';
+import { chooseGrant, mountEstimate, previewPastEnd, signInForLibrary } from './generation-consent.js';
 
 const byId = id => document.getElementById(id);
 const draftKey = 'yt-guitar-tabs/generation-draft';
@@ -133,23 +133,15 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, draft.requestId);
     } catch { /* Submission checks that the draft can be saved before proceeding. */ }
   }
-  const primary = byId('plan-primary'), secondary = byId('plan-secondary');
+  const primary = byId('plan-primary');
   let previous;
   try { previous = JSON.parse(draft.signature); } catch { /* A fresh form has no saved request. */ }
-  const stored = draft.reviewSelection || (previous ? reviewSelection(previous) :
-    {primary:true, secondary:true});
-  primary.checked = stored.primary;
-  secondary.checked = stored.secondary;
+  primary.checked = (draft.reviewSelection || reviewSelection(previous || {})).primary;
   function selection() {
-    return {primary:primary.checked, secondary:secondary.checked};
+    return {primary:primary.checked};
   }
-  function syncOptions() {
-    if (!primary.checked) secondary.checked = false;
-    secondary.disabled = !primary.checked;
-  }
-  syncOptions();
   function readInput(kind) {
-    return plannedInput(youtubeInput(url.value, kind), selection(), draft, recommendedAllowance);
+    return plannedInput(youtubeInput(url.value, kind), selection());
   }
   const callback = new URL(location.href);
   const requestedMode = callback.searchParams.get('action');
@@ -204,7 +196,7 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     let resume = false;
     if (draft.resume) {
       try {
-        resume = draft.signature === JSON.stringify(readInput(draft.mode));
+        resume = samePlannedRequest(draft.signature, readInput(draft.mode));
       } catch { /* The link is still being edited. */ }
     }
     preview.querySelector('span').textContent = resume && draft.mode === 'preview' ? 'Resume preview' : '15 sec preview';
@@ -219,12 +211,7 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     refreshEstimate();
   }
   url.addEventListener('input', edited, {signal});
-  for (const control of [primary, secondary]) {
-    control.addEventListener('change', () => {
-      syncOptions();
-      edited();
-    }, {signal});
-  }
+  primary.addEventListener('change', edited, {signal});
   updateActions();
   refreshEstimate();
 
@@ -262,10 +249,25 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     const pendingKey = pendingPrefix + signature;
     try {
       if (draft.signature !== signature || !uuid.test(draft.requestId)) {
-        const pending = sessionStorage.getItem(pendingKey);
+        // A previous version may have sent this request before losing its response.
+        // Reuse its ID while sending only the terms shown on the current form.
+        let pending = sessionStorage.getItem(pendingKey);
+        if (!uuid.test(pending) && samePlannedRequest(draft.signature, input)) pending = draft.requestId;
+        if (!uuid.test(pending)) {
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const key = sessionStorage.key(i);
+            if (key?.startsWith(pendingPrefix) && samePlannedRequest(key.slice(pendingPrefix.length), input)) {
+              pending = sessionStorage.getItem(key);
+              if (uuid.test(pending)) break;
+            }
+          }
+        }
+        const resume = Boolean(draft.resume && pending === draft.requestId);
+        if (resume && JSON.parse(draft.signature).secondaryBudgetUsd !== 0) {
+          sessionStorage.setItem(pendingPrefix + draft.signature, pending);
+        }
+        draft.resume = resume;
         draft.signature = signature;
-        draft.signatureSelection = selection();
-        draft.resume = false;
         draft.requestId = uuid.test(pending) ? pending : crypto.randomUUID();
       }
       save();
@@ -280,6 +282,33 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       const connected = await refreshConnection();
       if (signal?.aborted) return;
       if (connected === null) throw new Error('Could not check your OpenRouter connection. Please try again.');
+      // An older paid submission may already have been accepted. Check its ID
+      // before asking for a new grant, including after returning from sign-in.
+      let olderSubmission = false;
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const key = sessionStorage.key(i);
+        if (!key?.startsWith(pendingPrefix) || key === pendingKey || sessionStorage.getItem(key) !== draft.requestId) continue;
+        const oldSignature = key.slice(pendingPrefix.length);
+        if (samePlannedRequest(oldSignature, input) && JSON.parse(oldSignature).secondaryBudgetUsd !== 0) olderSubmission = true;
+      }
+      if (olderSubmission) {
+        if (!connected && !hasLibraryAccount()) {
+          navigating = await signInForLibrary('/?add=1&action=' + mode, signal);
+          return;
+        }
+        const existing = await fetch('/api/generations/' + draft.requestId, {cache:'no-store', signal});
+        if (existing.ok) {
+          const job = await existing.json();
+          if (job.id !== draft.requestId || !samePlannedRequest(JSON.stringify(job), input)) {
+            throw new Error('Could not confirm the previous transcription.');
+          }
+          rememberJob(job);
+          navigating = true;
+          navigate('/?job=' + job.id);
+          return;
+        }
+        if (existing.status !== 404) throw new Error(generationError(existing.status));
+      }
       const audioOnly = input.primaryReviewEnabled === false;
       if (audioOnly) {
         if (!connected && !hasLibraryAccount()) {
@@ -300,10 +329,18 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       sessionStorage.setItem(pendingKey, requestId);
       // A paid submission can succeed after the user switches songs. Save its job
       // in this tab's picker, while the route signal protects the current screen.
-      const res = await fetch('/api/generations', {
+      let res = await fetch('/api/generations', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({...input, requestId}),
       });
+      if (res.status === 409) {
+        // A job accepted under older terms already exists. Recover it without resubmitting.
+        const existing = await fetch('/api/generations/' + requestId, {cache:'no-store'});
+        if (existing.ok) {
+          const job = await existing.clone().json();
+          if (job.id === requestId && samePlannedRequest(JSON.stringify(job), input)) res = existing;
+        }
+      }
       if (res.status !== 401) {
         if (!res.ok) {
           const problem = await res.json().catch(() => ({}));
@@ -312,7 +349,10 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
         const job = await res.json();
         if (!uuid.test(job.id)) throw new Error('Could not confirm the transcription. Try again to check this request.');
         rememberJob({...input, ...job});
-        if (sessionStorage.getItem(pendingKey) === requestId) sessionStorage.removeItem(pendingKey);
+        for (let i = sessionStorage.length - 1; i >= 0; i--) {
+          const key = sessionStorage.key(i);
+          if (key?.startsWith(pendingPrefix) && sessionStorage.getItem(key) === requestId) sessionStorage.removeItem(key);
+        }
         if (signal?.aborted) return;
         navigating = true;
         navigate('/?job=' + job.id);
@@ -361,10 +401,9 @@ function generationError(status, error) {
 
 function renderJobProgress(job, unchangedMs = 0) {
   const stage = String(job.stage || '');
-  const vote = /^(Gemini Decisions? 1|GLM[ -]5\.3 Flash) · (\d+) of (\d+) (?:note groups|second reviews)$/.exec(stage);
-  const metered = vote && Number(vote[3]) > 0 && Number(vote[2]) <= Number(vote[3]);
-  const primary = vote?.[1].startsWith('Gemini');
-  const phase = vote ? (primary ? 'Checking fingerings' : 'Reviewing disputed fingerings')
+  const review = reviewProgress(stage);
+  const metered = review?.metered;
+  const phase = review ? review.phase
     : stage.startsWith('Detecting guitar notes') ? 'Listening for notes'
     : stage.includes('score and downloads') ? 'Preparing your tabs'
     : stage.includes('performance video') ? 'Preparing video'
@@ -377,11 +416,11 @@ function renderJobProgress(job, unchangedMs = 0) {
   meter.hidden = !metered;
   byId('job-count').parentElement.hidden = !metered;
   if (metered) {
-    byId('job-step').textContent = primary ? 'Gemini Decisions 1' : 'GLM 5.3 Flash';
-    byId('job-count').textContent = vote[2] + ' of ' + vote[3] + (primary ? ' note groups' : ' reviews');
-    meter.setAttribute('aria-label',phase);
-    meter.max = Number(vote[3]);
-    meter.value = Number(vote[2]);
+    byId('job-step').textContent = review.label;
+    byId('job-count').textContent = review.count;
+    meter.setAttribute('aria-label', phase);
+    meter.max = review.total;
+    meter.value = review.done;
   }
   byId('job-hint').textContent = job.status === 'ready' ? ''
     : metered && unchangedMs >= 60_000 ? 'Waiting for the next progress update.'
@@ -522,11 +561,16 @@ export async function waitForJob(id, {signal, navigate = navigatePage, requestDr
       byId('job-progress').hidden = true;
       message.textContent = typeof job.error === 'string' && job.error.trim() ? job.error.replaceAll('_', ' ') : 'Transcription failed.';
       edit.hidden = false;
-      if (job.retryable) edit.textContent = 'Return to link to resume';
+      if (job.retryable && !canRetryJob(job)) {
+        edit.hidden = true;
+        edit.onclick = null;
+        return;
+      }
+      if (canRetryJob(job)) edit.textContent = 'Return to link to resume';
       edit.onclick = () => {
         const url = 'https://youtu.be/' + job.videoId + (job.startSeconds ? '?t=' + job.startSeconds : '');
         const draft = {url, mode:job.mode, allowance:job.secondaryBudgetUsd ?? '',reviewMode:job.secondaryReviewMode || 'full'};
-        if (job.retryable) {
+        if (canRetryJob(job)) {
           const input = youtubeInput(url, job.mode);
           if (job.primaryReviewEnabled !== undefined) input.primaryReviewEnabled = job.primaryReviewEnabled;
           if (job.secondaryBudgetUsd !== undefined && job.secondaryBudgetUsd !== null) {
@@ -560,6 +604,10 @@ export function generatedSong(job) {
 
 export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
   const box = byId('retry-reviews');
+  if (!canRetryJob(job) || job.primaryReviewEnabled === false) {
+    box.hidden = true;
+    return;
+  }
   const button = byId('retry-reviews-button');
   const status = byId('retry-reviews-status');
   const billing = 'Remaining checks use your OpenRouter credits.';
@@ -577,7 +625,7 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
         if (signal?.aborted) return;
         if (connected === null) throw new Error('Could not read your OpenRouter allowance.');
         byId('signin-estimate').hidden = true;
-        const grant = await chooseGrant({...job,resumeReviews:true,secondaryBudgetUsd:job.secondaryBudgetUsd ?? 0},
+        const grant = await chooseGrant({...job,resumeReviews:true},
           connected ? remainingCredit() ?? Infinity : null,signal,'/?job=' + job.id);
         if (grant !== 'existing') return;
         status.textContent = 'Requesting remaining video checks…';
@@ -603,7 +651,7 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
           await reloadReviews();
           if (signal?.aborted) return;
           checking = false;
-          box.hidden = !current.retryable;
+          box.hidden = !canRetryJob(current) || current.primaryReviewEnabled === false;
           status.textContent = billing;
           break;
         }
@@ -612,7 +660,9 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
           throw new Error(current.error || 'The video checks could not finish.');
         }
         if (current.status !== 'queued' && current.status !== 'processing') throw new Error('Could not confirm the job status.');
-        status.textContent = current.stage || 'Checking the remaining fingerings…';
+        const review = reviewProgress(current.stage);
+        status.textContent = review ? review.phase + (review.metered ? ' · ' + review.count : '')
+          : current.stage || 'Checking the remaining fingerings…';
         await pollDelay(3000, signal);
       }
     } catch (error) {

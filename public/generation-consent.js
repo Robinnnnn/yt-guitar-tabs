@@ -7,11 +7,6 @@ const byId = id => document.getElementById(id);
 const lowRate = .00009;
 const highRate = .00090;
 const durations = new Map();
-const glmMean = .006;
-const reserve = .02;
-const observedDisputes = new Map();
-const fullLowRate = 1.17;
-const fullHighRate = 2.05;
 const dollars = value => '$' + value.toFixed(2);
 function secondsFor(input) {
   if (Number.isFinite(input.segmentSeconds) && input.segmentSeconds > 0) return input.segmentSeconds;
@@ -19,22 +14,8 @@ function secondsFor(input) {
   return input.mode === 'preview' ? Math.min(15, duration ? Math.max(0,duration-input.startSeconds) : 15) : duration;
 }
 
-export function recommendedAllowance(input) {
-  const seconds = secondsFor(input) ?? 60;
-  const observed = input.mode === 'full' ? observedDisputes.get(input.videoId) : undefined;
-  const count = input.secondaryReviewMode === 'sampled' ? Math.ceil(seconds/8) : observed ?? Math.ceil(fullHighRate*seconds);
-  return Math.ceil((reserve + Math.max(0,count-1)*glmMean)*100)/100;
-}
-
 function projection(seconds, input) {
-  const {secondaryReviewMode,secondaryBudgetUsd=0} = input;
-  const max = secondaryBudgetUsd >= reserve ? secondaryBudgetUsd : 0;
-  const lowGroups = secondaryReviewMode === 'sampled' ? 0 : seconds * fullLowRate;
-  const highGroups = secondaryReviewMode === 'sampled' ? Math.ceil(seconds/8) : seconds * fullHighRate;
-  // Outward-round each stage. Displayed totals should equal the displayed line items.
-  const gemini = input.primaryReviewEnabled === false ? {low:0,high:0} : roundedRange(lowRate * seconds, highRate * seconds);
-  const glm = input.primaryReviewEnabled === false ? {low:0,high:0} : roundedRange(Math.min(max,lowGroups * glmMean), Math.min(max,highGroups * glmMean));
-  return {gemini, glm, low:gemini.low + glm.low, high:gemini.high + glm.high};
+  return input.primaryReviewEnabled === false ? {low:0,high:0} : roundedRange(lowRate * seconds, highRate * seconds);
 }
 
 function roundedRange(low, high) {
@@ -58,10 +39,9 @@ export function allowanceFor(input) {
   if (input.resumeReviews) {
     const {reviewed, total} = input.reviewCoverage || {};
     const primaryLeft = Number.isInteger(reviewed) && total > 0 ? Math.max(0, 1 - reviewed / total) : 1;
-    const secondaryLeft = Math.max(0, (input.secondaryBudgetUsd || 0) - (input.receiptedSecondaryUsd || 0));
-    projected = (seconds ?? 60) * highRate * primaryLeft + secondaryLeft;
+    projected = (seconds ?? 60) * highRate * primaryLeft;
   } else {
-    projected = seconds ? projection(seconds,input).high : (input.secondaryBudgetUsd || null);
+    projected = seconds ? projection(seconds,input).high : null;
   }
   return {projected, requested:Math.max(.25, Math.ceil((projected || 0) * 4) / 4)};
 }
@@ -92,39 +72,33 @@ export function mountEstimate(signal, readInput, selectedMode, songs = []) {
     const previewCost = length > 0 && projection(length, preview);
     const fullEstimate = fullCost ? priceRange(fullCost, unit) : '';
     const previewEstimate = previewCost ? priceRange(previewCost,'',3) : '';
-    const localInput = full && {...full, primaryReviewEnabled:true, secondaryReviewMode:'full'};
-    const localCost = full && projection(seconds || 60, {...localInput, secondaryBudgetUsd:recommendedAllowance(localInput)});
-    const costs = localCost ? {videoId:full.videoId, gemini:priceRange(localCost.gemini,unit),
-      glm:priceRange(localCost.glm,unit), total:priceRange(localCost,unit), local:priceRange({low:localCost.gemini.low,high:localCost.high},unit),
+    const localCost = full && projection(seconds || 60, {...full, primaryReviewEnabled:true});
+    const costs = localCost ? {videoId:full.videoId, gemini:priceRange(localCost,unit),
       period:seconds ? 'Full track' : 'Per minute'} : {};
     document.dispatchEvent(new CustomEvent('tab-estimates', {detail:costs}));
-    byId('local-estimate').textContent = costs.local ? 'Est. ' + costs.local : '';
+    byId('local-estimate').textContent = costs.gemini ? 'Est. ' + costs.gemini : '';
     byId('remote-estimate').textContent = fullEstimate ? 'Est. ' + fullEstimate : '';
     // The step rows show what the user could add. The two buttons sum only
     // the selected steps, so their difference remains visible after a toggle.
     for (const [mode, input, lengthSeconds] of [['preview', preview, length], ['full', full, seconds]]) {
       const primaryOn = byId('plan-primary').checked;
-      const secondaryOn = byId('plan-secondary').checked;
       const priced = input && {...input, primaryReviewEnabled:true};
-      if (priced && (!primaryOn || !secondaryOn)) priced.secondaryBudgetUsd = recommendedAllowance(priced);
       const perMinute = mode === 'full' && !lengthSeconds;
       const bill = priced && (lengthSeconds > 0 || perMinute) ? projection(lengthSeconds || 60, priced) : null;
       const catalog = songs.some(song => song.id === input?.videoId);
       if (mode === 'full') byId('download-timing-note').hidden = !input || catalog || !lengthSeconds;
       const times = bill && lengthSeconds > 0 ? stageTimes({
         seconds:lengthSeconds, preview:mode === 'preview', catalog,
-        budget:priced.secondaryBudgetUsd ?? 0, sampled:priced.secondaryReviewMode === 'sampled',
-        disputedGroups:mode === 'full' ? observedDisputes.get(input.videoId) : undefined,
       }) : null;
-      for (const step of ['prepare','detect','gemini','glm']) {
+      for (const step of ['prepare','detect','gemini']) {
         const value = times?.[step];
         byId(step + '-' + mode + '-time').textContent = value ? formatTime(value)
           : perMinute && bill ? 'Length unknown' : '—';
-        byId(step + '-' + mode + '-cost').textContent = !bill ? '' : bill[step]
-          ? priceRange(bill[step], perMinute ? '/min' : '') : '$0';
+        byId(step + '-' + mode + '-cost').textContent = !bill ? '' : step === 'gemini'
+          ? priceRange(bill, perMinute ? '/min' : '') : '$0';
       }
       byId('total-' + mode + '-time').textContent = times
-        ? formatTime(totalTime(times, primaryOn, secondaryOn)) : '';
+        ? formatTime(totalTime(times, primaryOn)) : '';
     }
     const renewal = [];
     for (const [id,input,estimate] of [['preview',preview,previewEstimate], ['full',full,fullEstimate]]) {
@@ -185,8 +159,7 @@ function grantDecision(input, remaining) {
   const validity = full ? '24 hours' : 'one hour';
   // Include serial visual calls and primary detection in the lifetime check.
   const seconds = secondsFor(input) ?? 60;
-  const checks = Math.min(seconds * fullHighRate, (input.secondaryBudgetUsd || 0) / glmMean);
-  const needed = full ? Math.min(23 * 3600, Math.max(900, 2 * seconds + 40 * checks)) : 180;
+  const needed = full ? Math.min(23 * 3600, Math.max(900, 2 * seconds)) : 180;
   const until = grantExpiry();
   const short = Number.isFinite(until) && until - Date.now() < needed * 1000;
   return {renewal, short, requested, expiration, validity, fits:renewal && remaining >= (projected ?? requested) && !short};
@@ -200,9 +173,7 @@ export async function chooseGrant(input, remaining, signal, returnTo) {
   if (renewal) title.textContent = 'OpenRouter allowance';
   const detail = byId('signin-grant');
   detail.hidden = false;
-  const usage = (input.secondaryBudgetUsd ?? 0) < reserve ? 'Only Gemini Decisions 1 reviews the video. The exported fingering stays as mapped.' : input.secondaryReviewMode === 'sampled'
-    ? 'Gemini Decisions 1 checks each note group. GLM 5.3 Flash samples one fingering per pair of passages when evidence is available.'
-    : 'Gemini Decisions 1 checks each note group. GLM 5.3 Flash reviews disputed positions and the opening fingering when evidence is available.';
+  const usage = 'Gemini Decisions 1 checks the video against the mapped fingerings.';
   detail.textContent = renewal
     ? (Number.isFinite(remaining) ? dollars(remaining) + ' remaining. ' : '') + (short ? 'The current grant may expire mid-track. ' : '') + 'Continue with it or approve ' + dollars(requested) + ' for ' + validity + ' on OpenRouter. ' + usage
     : 'You’ll approve a ' + dollars(requested) + ' spending limit for ' + validity + ' on OpenRouter. ' + usage;

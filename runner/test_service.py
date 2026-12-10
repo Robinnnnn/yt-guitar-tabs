@@ -48,7 +48,7 @@ class RunnerTests(unittest.TestCase):
         self.assertTrue(all(record["status"] == "queued" for record in records))
         self.assertEqual(self.jobs.pending.qsize(), 1)
         job = self.root / spec["id"]
-        self.assertEqual(json.loads((job / "job.json").read_text()), {"secondaryReviewMode":"full", **spec})
+        self.assertEqual(json.loads((job / "job.json").read_text()), {"secondaryReviewMode":"full", "secondaryBudgetUsd":0, **spec})
         self.assertNotIn(key, (job / "job.json").read_text())
         with self.assertRaises(Problem) as conflict:
             self.jobs.submit({**spec, "startSeconds":6}, key)
@@ -75,6 +75,22 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaises(Problem) as conflict:
             restarted.submit({**self.spec, "secondaryBudgetUsd":0.01}, key, resume_reviews=True)
         self.assertEqual(conflict.exception.status, 409)
+
+    def test_paid_legacy_requests_can_only_read_existing_results(self):
+        legacy = {**self.spec, "secondaryBudgetUsd":1, "secondaryReviewMode":"full"}
+        with self.assertRaises(Problem) as denied:
+            self.jobs.submit(legacy, "key")
+        self.assertEqual(denied.exception.status, 409)
+        self.assertTrue(self.jobs.pending.empty())
+        job = self.root / legacy["id"]
+        job.mkdir()
+        save(job / "job.json", legacy)
+        save(job / "result.json", {"status":"ready", "retryable":True})
+        self.assertEqual(self.jobs.submit(legacy, "key")["status"], "ready")
+        self.assertTrue(self.jobs.pending.empty())
+        self.assertEqual(self.jobs.submit(legacy, "key", resume_reviews=True)["status"], "ready")
+        self.assertTrue(self.jobs.pending.empty())
+        self.assertEqual(json.loads((job / "job.json").read_text()), legacy)
 
     def test_review_mode_defaults_and_resume_uses_original_choice(self):
         legacy_job = self.root / self.spec["id"]
@@ -140,7 +156,7 @@ class RunnerTests(unittest.TestCase):
         self.addCleanup(server.shutdown)
         job = self.root / self.spec["id"]
         (job / "assets").mkdir(parents=True)
-        save(job / "job.json", self.spec)
+        save(job / "job.json", {**self.spec, "secondaryBudgetUsd":0})
         save(job / "result.json", {"status":"ready"})
         (job / "assets/performance.mp4").write_bytes(b"12345678")
         path = "/jobs/" + job.name + "/performance.mp4"
@@ -184,7 +200,7 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(request("GET", path, Range="bytes=3-4")[2], b"45")
         self.assertEqual(request("GET", path, Range="bytes=8-")[0], 416)
         self.assertEqual(request("HEAD", path)[2], b"")
-        partial = {"status":"ready", "retryable":True, "reviewCoverage":{"reviewed":0, "total":40}, "secondaryReviewMode":"full"}
+        partial = {"status":"ready", "retryable":True, "secondaryBudgetUsd":0, "reviewCoverage":{"reviewed":0, "total":40}, "secondaryReviewMode":"full"}
         save(job / "result.json", partial)
         self.assertEqual(self.jobs.submit(self.spec, "test-key"), partial)
         self.assertEqual(self.jobs.pending.qsize(), 0)

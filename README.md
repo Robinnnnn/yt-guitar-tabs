@@ -21,7 +21,7 @@ Open [localhost:4188](http://localhost:4188) to play the bundled 12-second study
 Choose **Transcribe your own** in the song menu and paste a YouTube link.
 
 - **Transcribe locally** gives you [instructions for your coding agent](.agents/skills/yt-guitar-tabs/SKILL.md). You’ll need Git, uv, FFmpeg and Deno on your machine. Note detection runs locally. Video fingering checks use your OpenRouter credits.
-- **Transcribe remote** runs on a hosted instance. Choose a 15-second preview or the full track and review the estimate before authorizing OpenRouter spending.
+- **Transcribe remote** runs on a hosted instance. Choose a 15-second preview or the full track. The audio pass produces the tab. Optional Gemini Decisions 1 checks add fingering suggestions to Analysis.
 
 [Accuracy experiments and benchmarks](research/fingering-review.md) · [Test workflow](.github/workflows/check.yml) · [License](LICENSE) · [Third-party notices](THIRD_PARTY.md)
 

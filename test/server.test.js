@@ -179,7 +179,7 @@ test('generated media belongs to the session that submitted the YouTube clip', a
       if (url.pathname === '/jobs') {
         const data = JSON.parse(options.body);
         assert.equal(data.apiKey,'listener-fixture');
-        assert.equal(data.secondaryBudgetUsd,0.015);
+        assert.equal(data.secondaryBudgetUsd,0);
         assert.equal(data.secondaryReviewMode,'sampled');
         runner.set(data.id,data.videoId);
         return Response.json({status:'queued'});
@@ -205,7 +205,7 @@ test('generated media belongs to the session that submitted the YouTube clip', a
   assert.equal((await app.request('/api/generations',first,{...submit,body:JSON.stringify({...input,secondaryReviewMode:'full'})})).status,409);
   const conflicting = {...input,secondaryBudgetUsd:0.02,resumeReviews:true};
   assert.equal((await app.request('/api/generations',first,{...submit,body:JSON.stringify(conflicting)})).status,409);
-  assert.equal((await (await app.request('/api/library',first)).json()).jobs[0].secondaryBudgetUsd,0.015);
+  assert.equal((await (await app.request('/api/library',first)).json()).jobs[0].secondaryBudgetUsd,0);
   assert.equal(runner.size,1);
   assert.equal((await app.request(path + '/performance.mp4',second)).status,404);
   assert.equal((await app.request(path + '/score.json')).status,401);

@@ -184,11 +184,15 @@ class Jobs:
                 if original != spec:
                     raise Problem(409, "Job ID already used with different input")
                 state = self.status(job)
-                if (job.name in self.active or not state.get("retryable")
+                if (original.get("secondaryBudgetUsd") != 0 or job.name in self.active or not state.get("retryable")
                         or (state["status"] == "ready" and not resume_reviews)):
                     return state
             elif resume_reviews:
                 raise Problem(404, "Unknown job")
+            elif spec.get("secondaryBudgetUsd", 0) != 0:
+                raise Problem(409, "Second reviews are unavailable for new jobs")
+            else:
+                spec = {**spec, "secondaryBudgetUsd":0}
             if self.pending.full() or not self.capacity(resuming=job):
                 raise Problem(429, "Runner is busy")
             job.mkdir(mode=0o700, exist_ok=True)

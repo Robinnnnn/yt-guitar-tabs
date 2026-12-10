@@ -10,12 +10,11 @@ let estimates;
 let source;
 const urlInput = byId('youtube-url');
 function renderEstimate() {
-  const prices = estimates?.gemini && source.endsWith('/' + estimates.videoId) ? estimates : {gemini:'$0.005–$0.05/min', glm:'Depends on allowance', total:'Depends on allowance', period:'Per minute'};
+  const prices = estimates?.gemini && source.endsWith('/' + estimates.videoId) ? estimates : {gemini:'$0.005–$0.05/min', period:'Per minute'};
   byId('local-cost-decisions').textContent = prices.gemini;
-  byId('local-cost-glm').textContent = prices.glm;
   if (template) {
     const videoId = new URL(source).pathname.slice(1);
-    const markdown = template.replaceAll('VIDEO_ID', videoId).replace('## Estimate the cost', '## Estimate the cost\n\n' + prices.period + ' estimate: Gemini Decisions 1 ' + prices.gemini + ', optional GLM 5.3 Flash ' + prices.glm + ', combined OpenRouter model costs ' + prices.total + '.');
+    const markdown = template.replaceAll('VIDEO_ID', videoId).replace('## Estimate the cost', '## Estimate the cost\n\n' + prices.period + ' estimate: Gemini Decisions 1 ' + prices.gemini + '.');
     const parts = markdown.split(/(^```[^\n]*\n[\s\S]*?^```[ \t]*$)/gm);
     instructions.replaceChildren(...parts.map((part, index) => {
       if (index % 2 === 0) return document.createTextNode(part);

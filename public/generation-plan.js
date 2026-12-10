@@ -1,21 +1,16 @@
-// Keep saved request terms intact across sign-in and lost submission responses.
 export function reviewSelection(input = {}) {
-  return {
-    primary:input.primaryReviewEnabled !== false,
-    secondary:input.primaryReviewEnabled !== false && (input.secondaryBudgetUsd ?? 0) > 0,
-  };
+  return {primary:input.primaryReviewEnabled !== false};
 }
 
-export function plannedInput(source, selection, draft, recommend) {
-  let previous;
-  try { previous = JSON.parse(draft.signature); } catch { /* No previous submission. */ }
-  if (previous && previous.videoId === source.videoId && previous.mode === source.mode &&
-      previous.startSeconds === source.startSeconds) {
-    const saved = draft.signatureSelection || reviewSelection(previous);
-    if (saved.primary === selection.primary && (!saved.primary || saved.secondary === selection.secondary)) {
-      return previous;
-    }
-  }
-  const input = {...source, primaryReviewEnabled:selection.primary, secondaryReviewMode:'full'};
-  return {...input, secondaryBudgetUsd:selection.primary && selection.secondary ? recommend(input) : 0};
+export function plannedInput({videoId, startSeconds, mode}, selection) {
+  // Explicitly disable second reviews even when a saved draft came from an older form.
+  return {videoId, startSeconds, mode, primaryReviewEnabled:selection.primary, secondaryReviewMode:'full', secondaryBudgetUsd:0};
+}
+
+export function samePlannedRequest(signature, input) {
+  try {
+    const saved = JSON.parse(signature);
+    return saved.videoId === input.videoId && saved.mode === input.mode && saved.startSeconds === input.startSeconds &&
+      reviewSelection(saved).primary === input.primaryReviewEnabled;
+  } catch { return false; }
 }

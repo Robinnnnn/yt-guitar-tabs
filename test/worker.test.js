@@ -204,7 +204,12 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
     return cookieOf(response);
   }
   const member = await login('member-first');
-  assert.equal((await create(member,budgeted)).status,202);
+  const staleBudget = {...input, secondaryBudgetUsd:0.08};
+  const freshMemberJob = await create(member,staleBudget);
+  assert.equal(freshMemberJob.status,202);
+  assert.equal((await freshMemberJob.json()).secondaryBudgetUsd,0);
+  assert.equal((await create(member,staleBudget)).status,202);
+  assert.equal((await create(member,{...budgeted,resumeReviews:true})).status,202);
   assert.equal((await create(member,input)).status,202);
   assert.equal((await create(member,{...input,secondaryBudgetUsd:0.02})).status,409);
   assert.equal((await (await request(jobPath,member)).json()).status,'ready');

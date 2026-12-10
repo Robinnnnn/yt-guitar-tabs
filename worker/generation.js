@@ -60,17 +60,21 @@ export async function generation(request, {route, get, reserve, openKey, runnerO
     const input = await request.json().catch(() => null);
     if (!valid(input)) return reply({error:'invalid_generation'}, 400);
     const {requestId, videoId, mode, startSeconds, secondaryBudgetUsd, secondaryReviewMode, primaryReviewEnabled} = input;
-    // An expired grant can still identify the owner of an audio-only generation.
-    if (!canSpend && primaryReviewEnabled !== false) return reply({error:'not_connected'}, 401);
+    // Expired grants can still identify the owner of a read-only legacy replay.
+    if (!canSpend && primaryReviewEnabled !== false) {
+      record = await get(requestId);
+      if (!record || record.secondaryBudgetUsd === 0) return reply({error:'not_connected'}, 401);
+    }
     id = requestId;
     resumeReviews = input.resumeReviews === true;
-    record = resumeReviews ? await get(id) : await reserve(id, {
-      runnerId:crypto.randomUUID(), videoId, mode, startSeconds, secondaryBudgetUsd, secondaryReviewMode:secondaryReviewMode ?? 'full', primaryReviewEnabled:primaryReviewEnabled ?? true,
+    record ??= resumeReviews ? await get(id) : await reserve(id, {
+      runnerId:crypto.randomUUID(), videoId, mode, startSeconds, secondaryBudgetUsd:0,
+      requestedSecondaryBudgetUsd:secondaryBudgetUsd ?? 0, secondaryReviewMode:secondaryReviewMode ?? 'full', primaryReviewEnabled:primaryReviewEnabled ?? true,
     });
     if (!record) return reply({error:'job_not_found'}, 404);
     if (record.videoId !== videoId || record.mode !== mode || record.startSeconds !== startSeconds ||
         (primaryReviewEnabled !== undefined && primaryReviewEnabled !== (record.primaryReviewEnabled ?? true)) ||
-        (secondaryBudgetUsd !== undefined && record.secondaryBudgetUsd !== secondaryBudgetUsd) ||
+        (secondaryBudgetUsd !== undefined && record.secondaryBudgetUsd !== secondaryBudgetUsd && record.requestedSecondaryBudgetUsd !== secondaryBudgetUsd) ||
         (secondaryReviewMode !== undefined && secondaryReviewMode !== (record.secondaryReviewMode ?? 'full'))) {
       return reply({error:'conflicting_request'}, 409);
     }
@@ -78,19 +82,19 @@ export async function generation(request, {route, get, reserve, openKey, runnerO
     record = await get(id);
     if (!record) return reply({error:'job_not_found'}, 404);
   }
-  // A repeated submission can outlive the runner that originally accepted it.
-  // Return the durable publication before opening a spending key or contacting the runner.
-  const repeatPublication = creating && !resumeReviews && record.archivePrefix && ['ready','failed'].includes(record.status);
+  // Only zero-budget jobs may start or resume. A legacy replay reads the pinned runner or its archive.
+  const submitToRunner = creating && record.secondaryBudgetUsd === 0 && (resumeReviews || record.requestedSecondaryBudgetUsd !== undefined);
+  const repeatPublication = creating && (!resumeReviews || !submitToRunner) && record.archivePrefix && ['ready','failed'].includes(record.status);
   if (archived && (!creating || repeatPublication)) {
     const saved = await archived(record, creating ? new Request(request.url) : request, route);
     if (saved) return creating ? new Response(saved.body, {status:202, headers:saved.headers}) : saved;
   }
   if (!runnerOrigin || !runnerSecret) return reply({error:'generation_unavailable'}, 503);
   const {runnerId,videoId,mode,startSeconds,secondaryBudgetUsd,secondaryReviewMode='full',primaryReviewEnabled=true} = record;
-  const path = creating ? '/jobs' : '/jobs/' + runnerId + (route.file ? '/' + route.file : '');
+  const path = submitToRunner ? '/jobs' : '/jobs/' + runnerId + (route.file ? '/' + route.file : '');
   const headers = {Authorization:'Bearer ' + runnerSecret};
-  const options = {method:creating ? 'POST' : 'GET', headers, redirect:'manual'};
-  if (creating) {
+  const options = {method:submitToRunner ? 'POST' : 'GET', headers, redirect:'manual'};
+  if (submitToRunner) {
     headers['Content-Type'] = 'application/json';
     if (resumeReviews && record.status === 'ready') headers['X-Runner-Expected-State'] = 'ready';
     options.body = JSON.stringify({id:runnerId, videoId, startSeconds, mode, secondaryBudgetUsd, secondaryReviewMode, ...(resumeReviews && {resumeReviews:true}), ...(primaryReviewEnabled ? {apiKey:await openKey()} : {primaryReviewEnabled:false})});
@@ -123,6 +127,6 @@ export async function generation(request, {route, get, reserve, openKey, runnerO
     artist:data.artist,reviewCoverage:data.reviewCoverage,retryable:data.retryable === true};
   const restarted = creating && record.status === 'failed' && record.retryable &&
     ['queued','processing','ready'].includes(summary.status);
-  if (observe) await observe(record, summary, resumeReviews || restarted);
+  if (observe) await observe(record, summary, submitToRunner && (resumeReviews || restarted));
   return reply(summary, creating ? 202 : 200);
 }

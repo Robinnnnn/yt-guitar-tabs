@@ -391,13 +391,8 @@ async function load(songs, context) {
   if (draftPlaying) void video.play().catch(() => {});
   if (song.job) byId('generation-announcement').textContent = song.job.retryable
     ? 'Your tabs are available. Some video checks are incomplete.' : 'Your tabs are ready to play.';
-  const receipt = await loadReviews(song, signal, reviewFiles);
-  if (!signal.aborted && song.job?.retryable) mountReviewRetry({...song.job, segmentSeconds:score.duration,
-    receiptedSecondaryUsd:receipt?.providerBreakdown?.filter(row => row.inputType === 'fretboard-crops')
-      .reduce((sum,row) => sum + (Number.isFinite(row.knownUsd) ? row.knownUsd : 0), 0) ?? 0}, async () => {
-    // A resumed pair of reviews can change a string assignment in the published score.
-    await renderRoute();
-  }, context);
+  await loadReviews(song, signal, reviewFiles);
+  if (!signal.aborted && song.job) mountReviewRetry({...song.job, segmentSeconds:score.duration}, renderRoute, context);
 }
 
 async function reviewFile(song, name, signal) {
@@ -439,7 +434,7 @@ async function loadReviews(song, signal, files) {
   reviewNotice = '';
   if (!valid) reviewNotice = 'The review data could not be loaded.';
   else if (decisions.size < total && typeof votes.notice === 'string') reviewNotice = votes.notice.trim();
-  if (votes?.secondReview?.notice) reviewNotice = [reviewNotice, votes.secondReview.notice].filter(Boolean).join(' ');
+  if (votes?.secondReview?.notice && !votes.secondReview.skipped) reviewNotice = [reviewNotice, votes.secondReview.notice].filter(Boolean).join(' ');
   const count = byId('request-count');
   const someFrames = rows.some(row => row.inputType === 'three-frames');
   const subject = someFrames ? ['fingering checked', 'fingerings checked'] : ['clip reviewed', 'clips reviewed'];

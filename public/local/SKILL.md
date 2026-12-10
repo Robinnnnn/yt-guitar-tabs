@@ -23,11 +23,11 @@ The free check detects notes from generated audio and writes ASCII, MIDI, GP5 an
 
 Local note detection and mapping are free. Based on measured solo-guitar runs, budget about $0.01–$0.06 per minute for Gemini Decisions 1. Actual charges depend on note density, provider pricing and retries. For a known duration, scale the estimate to the full performance.
 
-If Claude or Codex reviews the outputs under an existing subscription, the additional model spend is the Gemini Decisions 1 charge, subject to the subscription’s own limits. Configure a separate OpenRouter key for Gemini Decisions 1. A subscription does not provide OpenRouter API credit. Optional GLM 5.3 Flash visual review is a separately metered stage available on the hosted site. The local launcher runs Gemini Decisions 1 only. A hosted combined model estimate is a comparison for using both models, excluding any additional agent token charges. For an agent running entirely on metered OpenRouter, add its token charges to the Gemini Decisions 1 estimate. Model choice, reasoning length and retries determine that amount. Use a separate limited key or provider budget if a firm spending ceiling is needed.
+If Claude or Codex reviews the outputs under an existing subscription, the additional model spend is the Gemini Decisions 1 charge, subject to the subscription’s own limits. Configure a separate OpenRouter key for Gemini Decisions 1. A subscription does not provide OpenRouter API credit. For an agent running entirely on metered OpenRouter, add its token charges to the Gemini Decisions 1 estimate. Model choice, reasoning length and retries determine that amount. Use a separate limited key or provider budget if a firm spending ceiling is needed.
 
 ## Transcribe
 
-Use OPENROUTER_API_KEY from the user's local environment. If missing, ask the user to configure it privately. Never ask for its value in chat, print it or put it in a file. Run the next command only when the user authorizes paid video review. Detection and guitar mapping run locally. For each attack, a short performance clip and candidate fingerings go to Gemini Decisions 1 (`google/gemini-decision-1`) on OpenRouter. The hosted workflow also offers GLM 5.3 Flash review.
+Use OPENROUTER_API_KEY from the user's local environment. If missing, ask the user to configure it privately. Never ask for its value in chat, print it or put it in a file. Run the next command only when the user authorizes paid video review. Detection and guitar mapping run locally. For each attack, a short performance clip and candidate fingerings go to Gemini Decisions 1 (`google/gemini-decision-1`) on OpenRouter.
 
 ```sh
 skill-source/skills/yt-guitar-tabs/scripts/transcribe 'https://youtu.be/VIDEO_ID'

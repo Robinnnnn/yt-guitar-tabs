@@ -121,7 +121,8 @@ test('private library survives a closed browser, runner loss and partial archive
   // A fresh request that reserved a library entry but never reached the runner
   // eventually reports an explicit failure rather than remaining queued.
   const orphan = crypto.randomUUID();
-  await call('reserve',{id:orphan,spec});
+  const staleBudget = {...spec,secondaryBudgetUsd:0,requestedSecondaryBudgetUsd:0.5};
+  await call('reserve',{id:orphan,spec:staleBudget});
   running = false;
   await db.prepare('UPDATE library_jobs SET created_at=0,next_check=0 WHERE id=?').bind(orphan).run();
   await call('cron');
@@ -131,4 +132,34 @@ test('private library survives a closed browser, runner loss and partial archive
   const recovered = (await (await call('list')).json()).find(job=>job.id===orphan);
   assert.equal(recovered.status,'queued');
   assert.equal(recovered.error,undefined);
+  assert.equal(recovered.requestedSecondaryBudgetUsd,undefined);
+  assert.equal((await (await call('reserve',{id:orphan,spec})).json()).requestedSecondaryBudgetUsd,0.5);
+  running = true;
+  await call('cron');
+  assert.equal((await (await call('reserve',{id:orphan,spec})).json()).requestedSecondaryBudgetUsd,0.5);
+});
+
+test('legacy allowance replays read runner status without opening a grant or starting reviews', async () => {
+  const source = {requestId:crypto.randomUUID(), videoId:'jNQXAC9IVRw', mode:'full', startSeconds:0};
+  for (const allowance of [undefined,0.5]) {
+    const record = {...source, runnerId:crypto.randomUUID(), secondaryBudgetUsd:allowance};
+    for (const resumeReviews of [undefined,true]) {
+      const response = await generation(new Request('https://site.example/api/generations', {
+        method:'POST', body:JSON.stringify({...source,secondaryBudgetUsd:allowance,resumeReviews}),
+      }), {
+        route:{method:'POST'}, canSpend:false, get:async () => record,
+        openKey:() => assert.fail('read-only replay opened a key'),
+        runnerOrigin:'https://runner.example', runnerSecret:'fixture',
+        fetchImpl:async (address,options) => {
+          assert.equal(address,'https://runner.example/jobs/' + record.runnerId);
+          assert.equal(options.method,'GET');
+          assert.equal(options.body,undefined);
+          return Response.json({status:'processing'});
+        },
+        observe:(_record,_status,restarting) => assert.equal(restarting,false),
+      });
+      assert.equal(response.status,202);
+      assert.equal((await response.json()).status,'processing');
+    }
+  }
 });

@@ -18,7 +18,5 @@
 .local-cost p {margin:4px 0 0}
 
 .local-cost dl{align-items:baseline}
-.local-cost sup{line-height:0}
 #local-instructions .command-block{display:inline-block;width:100%;vertical-align:top;overflow-x:auto;white-space:pre;overflow-wrap:normal}
 #local-cost-title{margin:0 0 5px;color:var(--ink);font:600 13px/1.4 "Instrument Sans",sans-serif}
-.local-cost #local-glm-note{max-width:55ch;color:var(--muted);margin-top:7px}

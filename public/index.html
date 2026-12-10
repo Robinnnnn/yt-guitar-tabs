@@ -59,7 +59,7 @@
               </div>
             </form>
             <ol id="job-steps" aria-label="Transcription steps" hidden>
-              <li>Video</li><li>Notes</li><li>Fingerings</li><li>Second review</li><li>Finish</li>
+              <li>Video</li><li>Notes</li><li>Fingerings</li><li>Finish</li>
             </ol>
             <div id="job-progress" hidden>
               <p id="job-phase" role="status"></p>
@@ -155,24 +155,15 @@
       </li>
       <li id="plan-gemini">
         <label><input id="plan-primary" type="checkbox" checked>Check fingerings on video</label><small class="skip-label">Skipped</small>
-        <p>Gemini Decisions 1 flags alternate fingerings in the video.</p>
+        <p>Gemini Decisions 1 compares playable fingerings with the video. Its votes appear in Analysis.</p>
         <dl class="step-estimates">
           <div><dt>15 sec preview</dt><dd><b id="gemini-preview-time">—</b><span id="gemini-preview-cost">—</span></dd></div>
           <div><dt>Full track</dt><dd><b id="gemini-full-time">—</b><span id="gemini-full-cost">—</span></dd></div>
-          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>+0 percentage points alone · suggestions only</dd></div>
-        </dl>
-      </li>
-      <li id="plan-glm">
-        <label><input id="plan-secondary" type="checkbox" checked>Resolve disputed frets</label><small class="skip-label">Skipped</small>
-        <p>GLM 5.3 Flash can apply a correction when both reviewers agree.</p>
-        <dl class="step-estimates">
-          <div><dt>15 sec preview</dt><dd><b id="glm-preview-time">—</b><span id="glm-preview-cost">—</span></dd></div>
-          <div><dt>Full track</dt><dd><b id="glm-full-time">—</b><span id="glm-full-cost">—</span></dd></div>
-          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>+0 percentage points observed · 62/93 before and after</dd></div>
+          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>+0 percentage points in the exported tab</dd></div>
         </dl>
       </li>
     </ol>
-    <p class="charge-note">Accuracy compares string and fret against two performers’ scores on 93 aligned notes. The gain for a new video is unknown. Time and cost vary with note density and model queues.</p>
+    <p class="charge-note">Accuracy compares string and fret against two performers’ scores on 93 aligned notes. Time and cost vary with note density and model queues.</p>
     <p id="remote-limit-note" hidden></p>
     <div class="remote-actions">
       <button id="generate-preview" form="generation-form" type="submit" value="preview" aria-describedby="total-preview-time estimate-preview"><span>15 sec preview</span><small><b id="total-preview-time">—</b><span id="estimate-preview">—</span></small></button>
@@ -207,8 +198,7 @@
     <header><h2 id="local-title">Video to tabs</h2><button type="button" id="local-close" aria-label="Close instructions">×</button></header>
     <div class="local-cost">
       <h3 id="local-cost-title">Cost Estimate</h3>
-      <dl><dt>Gemini Decisions 1</dt><dd id="local-cost-decisions">—</dd><dt aria-describedby="local-glm-note">Metered GLM 5.3 Flash<sup aria-hidden="true">*</sup></dt><dd id="local-cost-glm">—</dd></dl>
-      <p id="local-glm-note"><span aria-hidden="true">*</span> GLM 5.3 Flash review is optional and billed through OpenRouter. If your Claude or Codex subscription covers the review, you pay OpenRouter only for Gemini Decisions 1.</p>
+      <dl><dt>Gemini Decisions 1</dt><dd id="local-cost-decisions">—</dd></dl>
     </div>
     <pre tabindex="0" id="local-instructions"></pre>
     <footer><a href="/local/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a><button type="button" id="local-copy"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M5.5 5.5h8v9h-8zM4 11H2.5V2H10v1.5"/></svg><span>Copy instructions</span></button></footer>
