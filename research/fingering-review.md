@@ -17,7 +17,19 @@ We replayed three completed transcriptions without additional inference. First w
 
 For the 222 notes played on open strings in the reference arrangement, the released rule agreed on 207 and the replay on 192. Notes were matched one-to-one by MIDI pitch and onset within 60 ms. These comparisons measure agreement with a previously published tab. Independent verification of the performed strings would be needed to measure accuracy.
 
-An exploratory replay used only Gemini Decisions 1 across all attacks, retained the released 50% probability and 10-point lead thresholds, and enforced the same physical constraints. Agreement was 181/266, 388/553 and 785/968 in the table’s recording order. This gained six reference matches overall (1,354 versus 1,348) while losing 11 on the Nocturne. The three recordings give mixed evidence for simplifying the review pipeline.
+## What happens when the second review is removed?
+
+We compared three exports of the same detected notes against the app’s previously published tabs. The Gemini-only replay let Gemini Decisions 1 change a fingering with at least 50% of the vote, a lead of at least 10 percentage points, and the same pitch and ringing-string checks used by the two-reviewer rule. The current suggestion-only flow exports the audio mapper’s fingerings.
+
+| Matching string and fret | Audio mapper | Gemini + GLM agreement | Gemini can apply a change |
+| --- | ---: | ---: | ---: |
+| I’ll Be Home for Christmas (266 aligned notes) | 167 | 170 | 181 |
+| Have Yourself a Merry Little Christmas (553) | 383 | 382 | 388 |
+| Nocturne (968) | 792 | 796 | 785 |
+| **Total (1,787)** | **1,342** | **1,348** | **1,354** |
+
+Requiring both reviewers added six matches over the audio mapper across the three songs. Letting Gemini apply changes added twelve over the mapper, but lost seven matches on Nocturne relative to the mapper. These counts measure agreement with the existing tab. All three exports used the same detected pitches and therefore shared any missing notes or octave errors.
+
 
 ## Cropping around the hand
 
