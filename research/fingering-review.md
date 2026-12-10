@@ -2,6 +2,8 @@
 
 A microphone can capture the same pitch from several strings. These experiments start with a fixed list of playable fingerings per attack. They measure the effect of changing what the visual reviewer sees or how much authority its answer has.
 
+For measured costs and accuracy from a prospective paid run, see [When does another video review improve the tab?](selective-review.md)
+
 ## Letting one reviewer change the tab
 
 We replayed three completed transcriptions without additional inference. First we reconstructed the audio mapper's choices and replayed the released two-reviewer rule. This reproduced every shipped string and fret. We then allowed each available, usable GLM 5.3 Flash opinion to change the fingering without Gemini Decisions 1 approving it. Both runs used the same notes, offered shapes, GLM receipts, chronological processing, pitch validation and ringing-string check. Attacks with no GLM opinion kept the audio mapping. The release had already selected which attacks GLM reviewed, so this replay tests removing the approval step on those attacks. GLM coverage across an entire performance would require a separate trial.

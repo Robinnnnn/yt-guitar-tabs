@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="878" viewBox="0 0 820 878" role="img"><title>How guitar tab generation works</title><rect width="820" height="878" fill="#faf7ef"/>
+<text x="44" y="66" font-family="Georgia, serif" font-weight="400" font-size="38" fill="#232a28">From performance to playable tab</text>
+<text x="44" y="112" font-family="Arial, sans-serif" font-weight="600" font-size="15" fill="#5f6c65">CURRENT RELEASE</text>
+<path d="M59 162 L59 450" fill="none" stroke="#80948a" stroke-width="2"/>
+<circle cx="59" cy="162" r="5" fill="#468468"/>
+<text x="82" y="169" font-family="Arial, sans-serif" font-weight="400" font-size="24" fill="#232a28">Detect notes</text>
+<text x="82" y="196" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#4e5851">Spotify Basic Pitch estimates pitches and timing from the audio.</text>
+<circle cx="59" cy="234" r="5" fill="#468468"/>
+<text x="82" y="241" font-family="Arial, sans-serif" font-weight="400" font-size="24" fill="#232a28">Find playable fingerings</text>
+<text x="82" y="268" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#4e5851">The mapper proposes string and fret combinations for each note group.</text>
+<circle cx="59" cy="306" r="5" fill="#468468"/>
+<text x="82" y="313" font-family="Arial, sans-serif" font-weight="400" font-size="24" fill="#232a28">Check the footage</text>
+<text x="82" y="340" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#4e5851">Gemini Decisions 1 compares the choices. Still images skip this step.</text>
+<circle cx="59" cy="378" r="5" fill="#468468"/>
+<text x="82" y="385" font-family="Arial, sans-serif" font-weight="400" font-size="24" fill="#232a28">Review disputed fingerings</text>
+<text x="82" y="412" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#4e5851">GLM 5.3 Flash checks selected disputes and the opening.</text>
+<circle cx="59" cy="450" r="5" fill="#468468"/>
+<text x="82" y="457" font-family="Arial, sans-serif" font-weight="400" font-size="24" fill="#232a28">Export the tab</text>
+<text x="82" y="484" font-family="Arial, sans-serif" font-weight="400" font-size="17" fill="#4e5851">Keep the mapped shape unless both reviewers and ringing checks allow a change.</text>
+<path d="M44 527 L776 527" fill="none" stroke="#cecfc3" stroke-width="2"/>
+<text x="44" y="573" font-family="Arial, sans-serif" font-weight="600" font-size="15" fill="#656079">EXPERIMENTS</text>
+<text x="44" y="623" font-family="Georgia, serif" font-weight="400" font-size="26" fill="#232a28">Fret ruler · interactive alpha</text>
+<text x="44" y="657" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">Find the nut and wires in multiple frames. Track only within a camera shot.</text>
+<text x="44" y="685" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">38/38 displayed fret labels matched; a ruler appeared in 10/68 sampled frames.</text>
+<text x="44" y="750" font-family="Georgia, serif" font-weight="400" font-size="26" fill="#232a28">Selective second reviews · paid test</text>
+<text x="44" y="784" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">Send disputes that can change the tab, plus passage spot checks.</text>
+<text x="44" y="812" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">5 vs 48 second reviews. Same export, $0.02149 vs $0.18963 on one clip.</text>
+</svg>
