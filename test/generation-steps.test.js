@@ -24,6 +24,14 @@ test('remembers a completed review and leaves an unconfirmed second review open'
     ['complete','complete','complete','unconfirmed','current']);
 });
 
+test('marks explicitly disabled reviews skipped from admission through export', () => {
+  for (const status of ['queued','processing','ready','failed']) {
+    const job = {status,stage:'Preparing the score and downloads'};
+    assert.deepEqual(stepStates({...job,primaryReviewEnabled:false}, new Set()).slice(2,4), ['skipped','skipped']);
+    assert.deepEqual(stepStates({...job,secondaryBudgetUsd:0}, new Set()).slice(2,4), ['unconfirmed','skipped']);
+  }
+});
+
 test('a fresh visit during second review confirms the primary pass', () => {
   assert.deepEqual(stepStates({status:'processing',stage:'GLM 5.3 Flash · 0 of 5 second reviews'}, new Set()),
     ['complete','complete','complete','current','unconfirmed']);

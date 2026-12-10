@@ -27,6 +27,7 @@ let stringLabels;
 let score, staff, previousMeasure, reviewedEvent, frame;
 let decisions;
 let reviewNotice = '';
+let reviewsDisabled = false;
 let selectRecheck;
 
 function element(tag, className, text) {
@@ -85,7 +86,7 @@ function showReview(event) {
     byId('review').dataset.level = 'unreviewed';
     byId('votes').replaceChildren();
     byId('distribution').replaceChildren();
-    const text = ['No video check for this fingering.', reviewNotice].filter(Boolean).join(' ');
+    const text = reviewsDisabled ? reviewNotice : ['No video check for this fingering.', reviewNotice].filter(Boolean).join(' ');
     if (message.textContent !== text) message.textContent = text;
     return;
   }
@@ -179,6 +180,7 @@ function navigate(href) {
 function clearPlayer() {
   staff = decisions = selectRecheck = score = undefined;
   reviewedEvent = previousMeasure = null;
+  reviewsDisabled = false;
   reviewNotice = '';
   cancelAnimationFrame(frame);
   video.pause();
@@ -433,6 +435,7 @@ async function loadReviews(song, signal, files) {
   const rows = valid ? votes.results : [];
   decisions = new Map(rows.map(row => [row.id, row]));
   const total = score.events.length;
+  reviewsDisabled = valid && votes.primaryReviewEnabled === false;
   reviewNotice = '';
   if (!valid) reviewNotice = 'The review data could not be loaded.';
   else if (decisions.size < total && typeof votes.notice === 'string') reviewNotice = votes.notice.trim();

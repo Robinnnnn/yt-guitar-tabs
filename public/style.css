@@ -290,11 +290,21 @@ video:-webkit-full-screen{object-fit:contain;background:#171614}
 #remote-dialog header,.remote-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #remote-title{font:400 25px/1.2 var(--serif)}
 #remote-close{flex:none;width:40px;height:40px;margin-right:-8px;border:0;background:transparent;font-size:24px;color:var(--muted);cursor:pointer}
-#remote-dialog table{width:100%;margin-block:16px 12px;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-#remote-dialog :is(td,th){padding:5px 0 5px 6px;text-align:right;vertical-align:top;font-weight:400}
-#remote-dialog tr>:first-child{text-align:left;padding-left:0}
-#remote-dialog thead th{color:var(--muted);font-size:12px}
-#remote-dialog tfoot :is(td,th){border-top:1px solid var(--rule);font-weight:600;padding-top:8px}
+#remote-dialog .review-plan{list-style:decimal;padding-left:1.65rem;margin:12px 0 0}
+.review-plan li{border-top:1px solid var(--rule);padding:9px 0 10px 4px}
+.review-plan li::marker{font:500 13px var(--mono);color:var(--muted)}
+.review-plan strong,.review-plan li>label{font-size:15px;font-weight:650}
+.review-plan li>label{display:inline-flex;gap:9px;align-items:center;cursor:pointer}
+.review-plan input[type=checkbox]{width:16px;height:16px;accent-color:var(--ink);margin:0}
+.review-plan p,#plan-timing{font-size:13px;line-height:1.4;margin:3px 0}
+.review-plan small,.plan-required{font-size:12px;color:var(--muted)}
+.review-plan small b{font-weight:550;color:var(--ink);white-space:nowrap}
+.plan-required{float:right;margin-left:6px}
+#secondary-options{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;margin-top:8px}
+#secondary-options label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+#secondary-options :is(select,input){width:100%;min-width:0;min-height:32px;border:1px solid var(--rule);padding:4px 6px;background:transparent;color:var(--ink);font:inherit}
+#plan-timing{margin:3px 0 6px}
+.remote-actions small{display:block;font-size:12px;font-weight:400;line-height:1.5}
 #remote-limit-note{font-size:12px;color:var(--muted);margin:0 0 8px}
 .remote-actions{justify-content:flex-end;margin-top:18px}
 .remote-actions button{font:500 14px/1.2 "Instrument Sans",sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
@@ -328,6 +338,8 @@ video:-webkit-full-screen{object-fit:contain;background:#171614}
 #job-steps li{position:relative;flex:1;min-width:0;color:var(--muted);text-align:center;font:500 11px/1.25 "Instrument Sans",sans-serif}
 #job-steps li::before{position:relative;z-index:1;display:block;width:9px;height:9px;margin:3px auto 6px;box-sizing:border-box;border:1px solid var(--step-line);border-radius:50%;background:#111;content:""}
 #job-steps li:not(:last-child)::after{position:absolute;left:50%;right:-50%;top:7px;height:1px;background:var(--step-line);content:""}
+#job-steps li small{display:block;font-size:10px;font-weight:400}
+#job-steps li[data-state=skipped]::before{border-style:dashed}
 #job-steps li[data-state=complete]::before{background:var(--step-ink);border-color:var(--step-ink)}
 #job-steps li[aria-current=step]{color:var(--step-ink);font-weight:700}
 #job-steps li[aria-current=step]::before{background:var(--step-ink);border-color:var(--step-ink);outline:1px solid var(--step-ink);outline-offset:2px}

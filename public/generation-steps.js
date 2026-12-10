@@ -18,7 +18,11 @@ export function stepStates(job, completed) {
   if (index >= 2) completed.add(1);
   if (index === 3) completed.add(2); // The runner starts second opinions only after primary review succeeds.
   if (complete) completed.add(index);
-  return Array.from({length:5}, (_, i) => i === index ? 'current' : completed.has(i) ? 'complete' : 'unconfirmed');
+  return Array.from({length:5}, (_, i) => {
+    if (i === 2 && job.primaryReviewEnabled === false) return 'skipped';
+    if (i === 3 && (job.primaryReviewEnabled === false || job.secondaryBudgetUsd === 0)) return 'skipped';
+    return i === index ? 'current' : completed.has(i) ? 'complete' : 'unconfirmed';
+  });
 }
 
 // The same deadline covers response headers and body consumption.

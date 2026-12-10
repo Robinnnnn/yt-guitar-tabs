@@ -31,8 +31,8 @@ function projection(seconds, input) {
   const lowGroups = secondaryReviewMode === 'sampled' ? 0 : seconds * fullLowRate;
   const highGroups = secondaryReviewMode === 'sampled' ? Math.ceil(seconds/8) : seconds * fullHighRate;
   // Outward-round each stage. Displayed totals should equal the displayed line items.
-  const gemini = roundedRange(lowRate * seconds, highRate * seconds);
-  const glm = roundedRange(Math.min(max,lowGroups * glmMean), Math.min(max,highGroups * glmMean));
+  const gemini = input.primaryReviewEnabled === false ? {low:0,high:0} : roundedRange(lowRate * seconds, highRate * seconds);
+  const glm = input.primaryReviewEnabled === false ? {low:0,high:0} : roundedRange(Math.min(max,lowGroups * glmMean), Math.min(max,highGroups * glmMean));
   return {gemini, glm, low:gemini.low + glm.low, high:gemini.high + glm.high};
 }
 
@@ -45,6 +45,7 @@ function roundedRange(low, high) {
 }
 
 function priceRange({low,high}, unit = '', precision) {
+  if (low === 0 && high === 0) return '$0.00';
   const format = value => value.toFixed(precision ?? (Math.round(value * 1000) % 10 ? 3 : 2));
   const from = format(low), to = format(high);
   return '$' + (from === to ? from : from + '–$' + to) + unit;
@@ -90,20 +91,33 @@ export function mountEstimate(signal, readInput, selectedMode, songs = []) {
     const previewCost = length > 0 && projection(length, preview);
     const fullEstimate = fullCost ? priceRange(fullCost, unit) : '';
     const previewEstimate = previewCost ? priceRange(previewCost,'',3) : '';
-    const costs = fullCost ? {videoId:full.videoId, gemini:priceRange(fullCost.gemini,unit),
-      glm:priceRange(fullCost.glm,unit), total:fullEstimate, local:priceRange({low:fullCost.gemini.low,high:fullCost.high},unit),
+    const localInput = full && {...full, primaryReviewEnabled:true, secondaryReviewMode:'full'};
+    const localCost = full && projection(seconds || 60, {...localInput, secondaryBudgetUsd:recommendedAllowance(localInput)});
+    const costs = localCost ? {videoId:full.videoId, gemini:priceRange(localCost.gemini,unit),
+      glm:priceRange(localCost.glm,unit), total:priceRange(localCost,unit), local:priceRange({low:localCost.gemini.low,high:localCost.high},unit),
       period:seconds ? 'Full track' : 'Per minute'} : {};
     document.dispatchEvent(new CustomEvent('tab-estimates', {detail:costs}));
     byId('local-estimate').textContent = costs.local ? 'Est. ' + costs.local : '';
     byId('remote-estimate').textContent = fullEstimate ? 'Est. ' + fullEstimate : '';
     for (const [suffix, cost, rate] of [['full',fullCost,unit],['preview',previewCost,'']]) {
-      byId('gemini-' + suffix).textContent = cost ? priceRange(cost.gemini,rate,suffix === 'preview' ? 3 : undefined).replaceAll('$','') : '—';
-      byId('glm-' + suffix).textContent = cost ? priceRange(cost.glm,rate,suffix === 'preview' ? 3 : undefined).replaceAll('$','') : '—';
+      byId('gemini-' + suffix).textContent = cost ? priceRange(cost.gemini,rate,suffix === 'preview' ? 3 : undefined) : '—';
+      byId('glm-' + suffix).textContent = cost ? priceRange(cost.glm,rate,suffix === 'preview' ? 3 : undefined) : '—';
+    }
+    const timing = byId('plan-timing');
+    if (full?.primaryReviewEnabled === false) timing.textContent = 'Fastest option. Only video preparation and note detection run.';
+    else if (full && byId('plan-secondary').checked && (full.secondaryBudgetUsd ?? 0) < reserve) timing.textContent = 'GLM will skip all checks with this allowance. At least $0.02 must remain to start one.';
+    else if (!full?.secondaryBudgetUsd) timing.textContent = 'Primary review adds one video check per attack. Runtime depends on note density and provider response times.';
+    else timing.textContent = full.secondaryReviewMode === 'sampled'
+      ? 'Checks at most one eligible position per two passages. Fewer second opinions usually finish sooner.'
+      : 'Checks the opening fingering and disputed positions until the allowance runs out. More checks take longer.';
+    if (!byId('plan-cap').value && full && preview) {
+      byId('plan-cap').placeholder = 'Auto · $' + (full.secondaryBudgetUsd ?? 0).toFixed(2) + ' full';
+      byId('plan-cap').title = 'Automatic caps: ' + dollars(preview.secondaryBudgetUsd ?? 0) + ' for preview, ' + dollars(full.secondaryBudgetUsd ?? 0) + ' for full track.';
     }
     const renewal = [];
     for (const [id,input,estimate] of [['preview',preview,previewEstimate], ['full',full,fullEstimate]]) {
-      byId('estimate-' + id).textContent = estimate.replaceAll('$','') || '—';
-      if (connected && estimate && !grantDecision(input,remainingCredit() ?? Infinity).fits) {
+      byId('estimate-' + id).textContent = estimate || '—';
+      if (connected && estimate && input.primaryReviewEnabled !== false && !grantDecision(input,remainingCredit() ?? Infinity).fits) {
         renewal.push(id === 'full' ? 'full track' : 'preview');
       }
     }
@@ -174,7 +188,7 @@ export async function chooseGrant(input, remaining, signal, returnTo) {
   if (renewal) title.textContent = 'OpenRouter allowance';
   const detail = byId('signin-grant');
   detail.hidden = false;
-  const usage = input.secondaryReviewMode === 'sampled'
+  const usage = (input.secondaryBudgetUsd ?? 0) < reserve ? 'Only Gemini Decisions 1 reviews the video. The exported fingering stays as mapped.' : input.secondaryReviewMode === 'sampled'
     ? 'Gemini Decisions 1 checks each note group. GLM 5.3 Flash samples one fingering per pair of passages when evidence is available.'
     : 'Gemini Decisions 1 checks each note group. GLM 5.3 Flash reviews disputed positions and the opening fingering when evidence is available.';
   detail.textContent = renewal
@@ -219,14 +233,14 @@ export function confirmOpenRouter(signal) {
   });
 }
 
-export async function signInForLibrary(returnTo, signal = new AbortController().signal) {
+export async function signInForLibrary(returnTo, signal = new AbortController().signal, audioOnly = false) {
   const dialog = byId('signin-dialog');
   if (dialog.open) return;
   const description = byId('signin-description');
   const oldText = description.textContent;
   const estimate = byId('signin-estimate');
   const hidden = estimate.hidden;
-  description.textContent = 'You’ll be redirected to OpenRouter to open the tabs saved to your account.';
+  description.textContent = audioOnly ? 'Sign in to save this transcription to your library. Your selected steps make no paid model calls.' : 'You’ll be redirected to OpenRouter to open the tabs saved to your account.';
   estimate.hidden = true;
   byId('accuracy-note').hidden = true;
   const confirmed = await confirmOpenRouter(signal);
@@ -234,4 +248,5 @@ export async function signInForLibrary(returnTo, signal = new AbortController().
   estimate.hidden = hidden;
   byId('accuracy-note').hidden = false;
   if (confirmed) location.assign('/auth/openrouter/start?' + new URLSearchParams({returnTo}));
+  return confirmed;
 }

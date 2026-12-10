@@ -3,6 +3,8 @@ const disconnect = document.getElementById('disconnect');
 const message = document.getElementById('connection-message');
 const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 let connected = false;
+let accountSignedIn = false;
+export function hasLibraryAccount() { return accountSignedIn; }
 let remaining = null;
 let expiryMs = null;
 export function grantExpiry() { return expiryMs; }
@@ -28,10 +30,12 @@ function notice(text) {
 }
 
 function render(connection) {
+  const previousAccount = accountSignedIn;
+  accountSignedIn = connection.signedIn === true;
   const previousExpiry = expiryMs, previousRemaining = remaining;
   expiryMs = connection.expiresAt ? Date.parse(connection.expiresAt) : null;
   remaining = Number.isFinite(connection.remaining) ? connection.remaining : null;
-  setConnected(connection.connected === true, expiryMs !== previousExpiry || remaining !== previousRemaining);
+  setConnected(connection.connected === true, accountSignedIn !== previousAccount || expiryMs !== previousExpiry || remaining !== previousRemaining);
   account.hidden = !connection.connected && !connection.signedIn;
   account.querySelector('summary').textContent = connection.connected ? (remaining === null ? 'OpenRouter connected' : 'OpenRouter · ' + dollars.format(remaining) + ' left') : 'Your account';
   if (!connection.connected) {

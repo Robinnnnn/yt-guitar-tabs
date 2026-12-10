@@ -1,5 +1,6 @@
 import { generationRequestSignal, stepStates } from './generation-steps.js';
-import { observeConnection, refreshConnection, remainingCredit } from './connection.js';
+import { plannedInput, reviewSelection } from './generation-plan.js';
+import { hasLibraryAccount, observeConnection, refreshConnection, remainingCredit } from './connection.js';
 import { chooseGrant, mountEstimate, recommendedAllowance, previewPastEnd, signInForLibrary } from './generation-consent.js';
 
 const byId = id => document.getElementById(id);
@@ -132,15 +133,28 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, draft.requestId);
     } catch { /* Submission checks that the draft can be saved before proceeding. */ }
   }
+  const primary = byId('plan-primary'), secondary = byId('plan-secondary');
+  const coverage = byId('plan-coverage'), cap = byId('plan-cap');
+  let previous;
+  try { previous = JSON.parse(draft.signature); } catch { /* A fresh form has no saved request. */ }
+  const stored = draft.reviewSelection || (previous ? reviewSelection(previous) :
+    {primary:true, secondary:true, mode:'full', cap:''});
+  primary.checked = stored.primary;
+  secondary.checked = stored.secondary;
+  coverage.value = stored.mode;
+  cap.value = stored.cap;
+  function selection() {
+    return {primary:primary.checked, secondary:secondary.checked, mode:coverage.value, cap:cap.value};
+  }
+  function syncOptions() {
+    if (!primary.checked) secondary.checked = false;
+    secondary.disabled = !primary.checked;
+    byId('secondary-options').hidden = !secondary.checked;
+    cap.disabled = coverage.disabled = !secondary.checked;
+  }
+  syncOptions();
   function readInput(kind) {
-    const input = {...youtubeInput(url.value, kind),secondaryReviewMode:'full'};
-    // A retry must keep the original spending terms and request ID, including older drafts.
-    if (draft.signature && (draft.resume || sessionStorage.getItem(pendingPrefix + draft.signature))) {
-      let previous;
-      try { previous = JSON.parse(draft.signature); } catch { /* Start a fresh request. */ }
-      if (previous?.videoId === input.videoId && previous.mode === kind && previous.startSeconds === input.startSeconds) return previous;
-    }
-    return {...input,secondaryBudgetUsd:recommendedAllowance(input)};
+    return plannedInput(youtubeInput(url.value, kind), selection(), draft, recommendedAllowance);
   }
   const callback = new URL(location.href);
   const requestedMode = callback.searchParams.get('action');
@@ -149,7 +163,7 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     history.replaceState(history.state, '', callback);
     let announced = false;
     observeConnection(connected => {
-      if (!connected || announced) return;
+      if ((!connected && !hasLibraryAccount()) || announced) return;
       announced = true;
       byId('generation-announcement').textContent = 'OpenRouter connected. Choose a generation to start.';
       requestAnimationFrame(() => {
@@ -188,6 +202,7 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     draft.version = 2;
     draft.url = url.value;
     draft.mode = mode;
+    draft.reviewSelection = selection();
     sessionStorage.setItem(draftKey, JSON.stringify(draft));
   }
   function updateActions() {
@@ -197,8 +212,8 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
         resume = draft.signature === JSON.stringify(readInput(draft.mode));
       } catch { /* The link is still being edited. */ }
     }
-    preview.textContent = resume && draft.mode === 'preview' ? 'Resume preview' : '15 sec preview';
-    full.textContent = resume && draft.mode === 'full' ? 'Resume full track' : 'Full track';
+    preview.querySelector('span').textContent = resume && draft.mode === 'preview' ? 'Resume preview' : '15 sec preview';
+    full.querySelector('span').textContent = resume && draft.mode === 'full' ? 'Resume full track' : 'Full track';
   }
   const refreshEstimate = mountEstimate(signal, readInput, () => mode, songs);
   function edited() {
@@ -209,6 +224,12 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     refreshEstimate();
   }
   url.addEventListener('input', edited, {signal});
+  for (const control of [primary, secondary, coverage, cap]) {
+    control.addEventListener(control === cap ? 'input' : 'change', () => {
+      syncOptions();
+      edited();
+    }, {signal});
+  }
   updateActions();
   refreshEstimate();
 
@@ -227,6 +248,7 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       }
       return;
     }
+    if (!cap.disabled && !cap.reportValidity()) return;
     const button = event.submitter;
     mode = button.value;
     refreshEstimate();
@@ -248,6 +270,7 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       if (draft.signature !== signature || !uuid.test(draft.requestId)) {
         const pending = sessionStorage.getItem(pendingKey);
         draft.signature = signature;
+        draft.signatureSelection = selection();
         draft.resume = false;
         draft.requestId = uuid.test(pending) ? pending : crypto.randomUUID();
       }
@@ -263,40 +286,50 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       const connected = await refreshConnection();
       if (signal?.aborted) return;
       if (connected === null) throw new Error('Could not check your OpenRouter connection. Please try again.');
-      const approved = await chooseGrant(input, connected ? remainingCredit() ?? Infinity : null, signal, '/?add=1&action=' + mode);
-      if (approved !== 'existing') {
-        navigating = approved === 'redirect';
-        return;
-      }
-      if (connected) {
-        message.textContent = 'Starting transcription…';
-        // The result can be lost even after the server accepts the job. Keep the ID
-        // for this exact input across draft edits until a response confirms the job.
-        const requestId = draft.requestId;
-        sessionStorage.setItem(pendingKey, requestId);
-        // A paid submission can succeed after the user switches songs. Save its job
-        // in this tab's picker, while the route signal protects the current screen.
-        const res = await fetch('/api/generations', {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({...input, requestId}),
-        });
-        if (res.status !== 401) {
-          if (!res.ok) {
-            const problem = await res.json().catch(() => ({}));
-            throw new Error(generationError(res.status, problem.error));
-          }
-          const job = await res.json();
-          if (!uuid.test(job.id)) throw new Error('Could not confirm the transcription. Try again to check this request.');
-          rememberJob({...input, ...job});
-          if (sessionStorage.getItem(pendingKey) === requestId) sessionStorage.removeItem(pendingKey);
-          if (signal?.aborted) return;
-          navigating = true;
-          navigate('/?job=' + job.id);
+      const audioOnly = input.primaryReviewEnabled === false;
+      if (audioOnly) {
+        if (!connected && !hasLibraryAccount()) {
+          navigating = await signInForLibrary('/?add=1&action=' + mode, signal, true);
+          return;
+        }
+      } else {
+        const approved = await chooseGrant(input, connected ? remainingCredit() ?? Infinity : null, signal, '/?add=1&action=' + mode);
+        if (approved !== 'existing') {
+          navigating = approved === 'redirect';
           return;
         }
       }
+      message.textContent = 'Starting transcription…';
+      // The result can be lost even after the server accepts the job. Keep the ID
+      // for this exact input across draft edits until a response confirms the job.
+      const requestId = draft.requestId;
+      sessionStorage.setItem(pendingKey, requestId);
+      // A paid submission can succeed after the user switches songs. Save its job
+      // in this tab's picker, while the route signal protects the current screen.
+      const res = await fetch('/api/generations', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...input, requestId}),
+      });
+      if (res.status !== 401) {
+        if (!res.ok) {
+          const problem = await res.json().catch(() => ({}));
+          throw new Error(generationError(res.status, problem.error));
+        }
+        const job = await res.json();
+        if (!uuid.test(job.id)) throw new Error('Could not confirm the transcription. Try again to check this request.');
+        rememberJob({...input, ...job});
+        if (sessionStorage.getItem(pendingKey) === requestId) sessionStorage.removeItem(pendingKey);
+        if (signal?.aborted) return;
+        navigating = true;
+        navigate('/?job=' + job.id);
+        return;
+      }
       if (signal?.aborted) return;
       message.textContent = '';
+      if (audioOnly) {
+        navigating = await signInForLibrary('/?add=1&action=' + mode, signal, true);
+        return;
+      }
       const grant = await chooseGrant(input, null, signal, '/?add=1&action=' + mode);
       navigating = grant === 'redirect';
       focusGenerate = !navigating && !signal.aborted;
@@ -437,7 +470,10 @@ export async function waitForJob(id, {signal, navigate = navigatePage, requestDr
     stepStates(job, completed).forEach((state, i) => {
       const step = steps.children[i];
       step.dataset.state = state;
-      step.setAttribute('aria-label', step.textContent + (state === 'complete' ? ', complete' : ''));
+      const label = step.firstChild.textContent;
+      if (!step.lastElementChild) step.append(document.createElement('small'));
+      step.lastElementChild.textContent = state === 'skipped' ? 'Skipped' : '';
+      step.setAttribute('aria-label', label + (['complete','skipped'].includes(state) ? ', ' + state : ''));
       if (state === 'current') step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');
     });
@@ -467,7 +503,7 @@ export async function waitForJob(id, {signal, navigate = navigatePage, requestDr
         byId('job-phase').textContent = 'Last reported progress';
         byId('job-hint').textContent = '';
       } else byId('job-progress').hidden = true;
-      showSteps({});
+      showSteps({...lastJob, status:'unknown'});
       message.textContent = 'Could not reach the status service. Checking again automatically.';
       check.hidden = false;
       await pollDelay(Math.min(30_000, 3000 * 2 ** failures++), signal, check);
@@ -498,6 +534,7 @@ export async function waitForJob(id, {signal, navigate = navigatePage, requestDr
         const draft = {url, mode:job.mode, allowance:job.secondaryBudgetUsd ?? '',reviewMode:job.secondaryReviewMode || 'full'};
         if (job.retryable) {
           const input = youtubeInput(url, job.mode);
+          if (job.primaryReviewEnabled !== undefined) input.primaryReviewEnabled = job.primaryReviewEnabled;
           if (job.secondaryBudgetUsd !== undefined && job.secondaryBudgetUsd !== null) {
             Object.assign(input,{secondaryReviewMode:draft.reviewMode,secondaryBudgetUsd:job.secondaryBudgetUsd});
           }
