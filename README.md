@@ -1,5 +1,7 @@
 # YouTube to Guitar Tabs
 
+![Ilona Skowrońska playing Chopin’s Nocturne, Op. 9 No. 2, above the synchronized guitar tab](docs/images/nocturne-preview.jpg)
+
 Turn a YouTube guitar performance into tablature. Play the video in sync with the score, drag across the notes to seek, or export ASCII, Guitar Pro and MIDI.
 
 ## Try the local demo
