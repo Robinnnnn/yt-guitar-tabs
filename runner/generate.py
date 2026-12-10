@@ -27,6 +27,7 @@ from review import MODEL, review_events, save_json
 from transcribe import detect
 import stills
 import second_opinion
+from draft import draft_score
 
 spec = importlib.util.spec_from_file_location("song_import", ROOT / "scripts/import-song.py")
 song_import = importlib.util.module_from_spec(spec)
@@ -438,6 +439,15 @@ def generate(job, key):
     record = json.loads((job / "job.json").read_text())
     ledger = Ledger(job)
     source, events = prepare_job(job, record, ledger)
+    draft_path = job / "assets/draft.json"
+    if not draft_path.is_file():
+        try:
+            draft = draft_score(job, ROOT / "scripts/import-song.py")
+            if draft:
+                save_json(draft_path, {**draft, "playbackAvailable":True})
+        except Exception as exc:
+            # The optional early export must not stop the normal review and final publication.
+            print(f"Audio draft unavailable ({type(exc).__name__})", file=sys.stderr)
     os.environ["OPENROUTER_API_KEY"] = key
     try:
         with ledger.stage("visualReview"), record_posts(skill_review, ledger, "video"), record_posts(stills, ledger, "three-frames"):

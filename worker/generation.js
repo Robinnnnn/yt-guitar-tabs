@@ -1,6 +1,6 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 export const files = new Map([
-  ['score.json','application/json'], ['decisions.json','application/json'], ['generation-cost.json','application/json'],
+  ['draft.json','application/json'], ['score.json','application/json'], ['decisions.json','application/json'], ['generation-cost.json','application/json'],
   ['performance.mp4','video/mp4'], ['poster.jpg','image/jpeg'], ['tab.txt','text/plain; charset=utf-8'],
   ['tab.gp5','application/octet-stream'], ['performance.mid','audio/midi'],
 ]);

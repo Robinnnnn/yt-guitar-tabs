@@ -13,13 +13,29 @@ export default {async fetch(request) {
   const events = [];
   const container = {
     running:true, setInactivityTimeout() {}, images:{base:'base'},
-    getTcpPort() {return {fetch:async () => new Response('OK')};},
-    async exec() {return {output:async () => ({stdout:new TextEncoder().encode(actual),exitCode:0})};},
+    getTcpPort() {return {fetch:async address => {
+      if (String(address).endsWith('/draft.json')) return new Response(null,{status:404});
+      return new Response('OK');
+    }};},
+    async exec(args) {
+      if (args[0] === 'python') {
+        events.push('read-saved-draft');
+        const data = {duration:1,events:[{id:0,time:0,notes:[{string:1,fret:0,pitch:64}]}],playbackAvailable:false};
+        return {output:async () => ({stdout:new TextEncoder().encode(JSON.stringify(guest === 'pending' ? null : data)),exitCode:0})};
+      }
+      return {output:async () => ({stdout:new TextEncoder().encode(actual),exitCode:0})};
+    },
     async destroy() {events.push('destroy');this.running=false;},
     start({env}) {events.push('start');this.running=true;actual=env.RUNNER_SHA256;},
   };
   const storage = {get:async key => ({job:registered && 'same-job',snapshot})[key]};
   const actor = new TranscriptionRunner({container,storage,blockConcurrencyWhile:fn=>fn()},{});
+  if (kind === 'inspect-draft') {
+    if (guest === 'stopped') container.running=false;
+    const [first,second] = await Promise.all([actor.inspectRunningDraft(),actor.inspectRunningDraft()]);
+    await actor.inspectRunningDraft();
+    return Response.json({first,second,events});
+  }
   const stub = {
     confirmFreshRelease:oldActor ? undefined : actor.confirmFreshRelease.bind(actor),
     fetch:async () => {events.push('forward');return new Response('served');},
@@ -34,7 +50,7 @@ export default {async fetch(request) {
 `;
 
 test('release admission repairs metadata and protects paid or already-running jobs', async t => {
-  const files = ['runner.js','runner-release.generated.js','launch-runner.py','verify-runner-job.py'];
+  const files = ['runner.js','runner-release.generated.js','launch-runner.py','verify-runner-job.py','../runner/draft.py'];
   const worker = new Miniflare(convertV4MiniflareOptions({
     modulesRoot:'.', compatibilityDate:'2026-12-09',
     modules:[
@@ -62,4 +78,13 @@ test('release admission repairs metadata and protects paid or already-running jo
   await check({kind:'new',guest:'old',registered:true},200,['forward'],false);
   await check({kind:'status',guest:'old',registered:true},200,['forward'],false);
   await check({kind:'resume',guest:'old',registered:true},200,['forward'],false);
+  for (const [guest,expected,events] of [
+    ['old',{available:true,running:true,groups:1,notes:1,valid:true,playbackAvailable:false},['read-saved-draft']],
+    ['stopped',{available:false,running:false},[]],
+    ['pending',{available:false,running:true,status:404},['read-saved-draft']],
+  ]) {
+    const response = await worker.dispatchFetch('https://test.example/',{method:'POST',
+      body:JSON.stringify({kind:'inspect-draft',registered:true,guest})});
+    assert.deepEqual(await response.json(),{first:expected,second:expected,events});
+  }
 });

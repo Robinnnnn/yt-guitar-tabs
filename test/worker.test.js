@@ -24,7 +24,7 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   let withheld = false;
   let revoked = false;
   const worker = new Miniflare(convertV4MiniflareOptions({
-    modules:await Promise.all(['index.js','../public/share.js','review.js','media.js','generation.js','library.js','runner.js','runner-release.generated.js','launch-runner.py','verify-runner-job.py'].map(async file => ({type:file.endsWith('.py') ? 'Text' : 'ESModule', path:'worker/' + file, contents:await readFile('worker/' + file, 'utf8')}))),
+    modules:await Promise.all(['index.js','../public/share.js','review.js','media.js','generation.js','library.js','runner.js','runner-release.generated.js','launch-runner.py','verify-runner-job.py','../runner/draft.py'].map(async file => ({type:file.endsWith('.py') ? 'Text' : 'ESModule', path:'worker/' + file, contents:await readFile('worker/' + file, 'utf8')}))),
     modulesRoot:'.', compatibilityDate:'2026-12-09',
     bindings:{SESSION_ENCRYPTION_KEY:randomBytes(32).toString('base64'),RUNNER_ORIGIN:'https://runner.example',RUNNER_SECRET:'fixture-runner'},
     d1Databases:['LIBRARY'], r2Buckets:['ARTIFACTS'],
@@ -54,6 +54,7 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
         assert.equal(group, 'jobs');
         assert.ok(generationJobs.has(id));
         if (!file) return json({status:'ready', title:'Test clip'});
+        if (file === 'draft.json') return json({events:[{id:0}], playbackAvailable:true});
         assert.equal(req.headers.get('range'), 'bytes=0-1');
         return new Response(new Uint8Array([8,7]), {status:206,headers:{'content-range':'bytes 0-1/25'}});
       }
@@ -164,6 +165,11 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   assert.equal((await create(alice,{...input,startSeconds:22})).status,409);
   const jobPath = '/api/generations/' + newId;
   assert.equal((await request(jobPath + '/performance.mp4')).status,401);
+  assert.equal((await request(jobPath + '/draft.json')).status,401);
+  assert.equal((await request('/api/generations/' + crypto.randomUUID() + '/draft.json',alice)).status,404);
+  const draft = await request(jobPath + '/draft.json',alice);
+  assert.equal(draft.headers.get('cache-control'),'private, no-store');
+  assert.equal((await draft.json()).playbackAvailable,true);
   assert.equal((await request('/api/generations/' + crypto.randomUUID(),alice)).status,404);
   const status = await (await request(jobPath,alice)).json();
   assert.equal(status.title,'Test clip');

@@ -54,6 +54,10 @@ class ReviewsTests(unittest.TestCase):
         assets = job / "assets"
         report = json.loads((assets / "generation-cost.json").read_text())
         score = json.loads((assets / "score.json").read_text())
+        draft = json.loads((assets / "draft.json").read_text())
+        self.assertTrue(draft["playbackAvailable"])
+        self.assertEqual(draft["events"], score["events"])
+        self.assertEqual(draft["sourceStartSeconds"], score["sourceStartSeconds"])
         self.assertTrue(score["events"])
         self.assertEqual(result["reviewCoverage"], {"reviewed": 0, "total": len(score["events"])})
         self.assertFalse(result["retryable"])
@@ -202,6 +206,7 @@ class ReviewsTests(unittest.TestCase):
             ledger.record_saved([row])
             return row
         with patch.object(generate, "prepare_job", return_value=(self.source,self.events)), \
+             patch.object(generate, "draft_score", side_effect=OSError("fixture draft failed")), \
              patch.object(generate, "review_attacks", return_value=None), \
              patch.object(generate, "saved_reviews", return_value={0:{}}), \
              patch.object(generate, "duration", return_value=15), patch.object(generate, "publish") as publish, \

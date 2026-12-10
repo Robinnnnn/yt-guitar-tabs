@@ -2,6 +2,7 @@ import { DurableObject } from 'cloudflare:workers';
 import runnerRelease from './runner-release.generated.js';
 import launchRunner from './launch-runner.py';
 import verifyJob from './verify-runner-job.py';
+import renderDraft from '../runner/draft.py';
 
 const port = 4191;
 const minute = 60_000;
@@ -170,6 +171,27 @@ export class TranscriptionRunner extends DurableObject {
     });
   }
 
+  // Binding-only diagnostic: inspect the already-running job's draft without
+  // returning any of its notes, opening a grant, or waking a stopped guest.
+  async inspectRunningDraft() {
+    await this.writing;
+    const id = await this.ctx.storage.get('job');
+    if (!id || !this.ctx.container.running) return {available:false, running:false};
+    const auth = {Authorization:'Bearer ' + this.env.RUNNER_SECRET};
+    const draft = await this.#forward(new Request('https://runner/jobs/' + id + '/draft.json', {headers:auth}));
+    if (!draft.ok) { await draft.body?.cancel(); return {available:false, running:true, status:draft.status}; }
+    const score = await draft.json();
+    const groups = score.events;
+    const notes = groups.flatMap(event => event.notes);
+    const tuning = [64,59,55,50,45,40];
+    const valid = groups.length > 0 && notes.length > 0 && groups.every((event,i) =>
+      event.id === i && Number.isFinite(event.time) && event.time >= 0 && event.time < score.duration) &&
+      notes.every(n => Number.isInteger(n.string) && n.string >= 1 && n.string <= 6 &&
+        Number.isInteger(n.fret) && n.fret >= 0 && n.fret <= 22 && tuning[n.string-1] + n.fret === n.pitch);
+    return {available:true, running:true, groups:groups.length, notes:notes.length, valid,
+      playbackAvailable:score.playbackAvailable === true};
+  }
+
   async fetch(request) {
     if (request.method === 'POST') return this.#exclusive(() => this.#forward(request));
     await this.writing;
@@ -196,6 +218,24 @@ export class TranscriptionRunner extends DurableObject {
     const result = await upstream.fetch('http://container' + path, {
       method:request.method, headers, body, redirect:'manual',
     });
+    // A paid job stays on its pinned guest. Read only its committed audio mapping
+    // when that guest predates the draft endpoint; never restart it to obtain a draft.
+    if (result.status === 404 && !result.headers.has('X-Runner-Draft') && existing && path === '/jobs/' + existing + '/draft.json' &&
+        (request.method === 'GET' || request.method === 'HEAD') &&
+        request.headers.get('authorization') === 'Bearer ' + this.env.RUNNER_SECRET) {
+      await result.body?.cancel();
+      if (!this.legacyDraft && !(Date.now() < this.retryDraftAfter)) {
+        this.readingDraft ??= this.#guestText(['python','-c',renderDraft,existing]).then(text => {
+          if (text === 'null') this.retryDraftAfter = Date.now() + 10_000;
+          else this.legacyDraft = text;
+        }).finally(() => { this.readingDraft = null; });
+        await this.readingDraft;
+      }
+      if (!this.legacyDraft) return new Response(null, {status:404});
+      return new Response(request.method === 'HEAD' ? null : this.legacyDraft, {
+        headers:{'Content-Type':'application/json', 'Cache-Control':'private, no-store'},
+      });
+    }
     if (creating && result.ok) {
       await this.ctx.storage.put('job', JSON.parse(body).id);
       await this.ctx.storage.setAlarm(Date.now() + 5000);

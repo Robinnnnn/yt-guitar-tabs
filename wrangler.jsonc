@@ -16,7 +16,7 @@
       "type": "Text",
       "globs": [
         "**/launch-runner.py",
-        "**/verify-runner-job.py"
+        "**/verify-runner-job.py", "**/runner/draft.py"
       ],
       "fallthrough": true
     }

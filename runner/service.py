@@ -326,6 +326,18 @@ class Handler(BaseHTTPRequestHandler):
             if len(parts) not in (3, 4) or parts[:2] != ["", "jobs"] or not ID.fullmatch(parts[2]):
                 raise Problem(404, "Unknown endpoint")
             job = self.server.jobs.root / parts[2]
+            if len(parts) == 4 and (job / "job.json").is_file():
+                name = parts[3]
+                draft = job / "assets/draft.json"
+                if name == "draft.json":
+                    if draft.is_file():
+                        self.serve_asset(draft, "application/json")
+                    else:
+                        self.reply(404, {"error":"Draft unavailable"}, **{"X-Runner-Draft":"pending"})
+                    return
+                if name in ("performance.mp4", "poster.jpg") and draft.is_file():
+                    self.serve_asset(job / "assets" / name, ASSETS[name])
+                    return
             status = self.server.jobs.status(job)
             if len(parts) == 3:
                 self.reply(200, status)
