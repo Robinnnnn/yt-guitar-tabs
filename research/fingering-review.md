@@ -67,3 +67,18 @@ Image adapted from the Carvin alternate-picking take in the MagCIL guitar style 
 A local model learned string timbre from GuitarSet microphone recordings. A fixed split kept the test guitarists and progression families out of each fold’s training set. On 120 held-out recordings from six players, the audio mapper matched 9,014 of 15,147 onset-and-pitch matches on the correct string and fret. A pitch-only prior with the same ringing check matched 10,061. Adding timbre matched 11,140. Compared with the mapper, it gained 2,385 reference matches and lost 259. Correct open-string identifications fell from 1,015 to 976 of 1,048, while false open-string assignments fell from 994 to 453.
 
 The improvement transferred unevenly. Applying the frozen ensemble to the three showcase recordings increased agreement with two published arrangements and decreased it on the Nocturne. In aggregate it matched 15 fewer positions than the released tab. The electric exercise also favored its pitch-only prior (9/9) over the timbre model (6/9). The release continues to use the existing mapper while this cue is evaluated across recording setups.
+
+## Reproduce the six-recording audio benchmark
+
+With the [runner’s Python dependencies](../runner/requirements.txt) and FFmpeg installed, run `python3 scripts/benchmark-guitarset.py DATASET results.json` on locally extracted GuitarSet microphone recordings and JAMS annotations. Add `--track RECORDING_STEM` for each recording in a fixed test set. The report counts reference notes, generated notes, one-to-one pitch and onset matches within 60 ms, and matches with the correct string and fret. It also checks whether the video model was offered the annotated fingering among its three options. The benchmark runs offline. [GuitarSet recordings, annotations and license](https://zenodo.org/records/3371780).
+
+A six-player microphone sample had 959 annotated notes and 901 generated notes. Of the 781 pitch/onset matches, 508 landed on the annotated string and fret. At least one offered shape included that position for 769 notes. These counts cover the audio and candidate stages only. Reproduce the sample with these recording IDs.
+
+```text
+00_BN2-131-B_solo
+01_Funk1-114-Ab_comp
+02_Jazz2-110-Bb_solo
+03_Rock3-117-Bb_comp
+04_SS2-88-F_solo
+05_Jazz2-110-Bb_comp
+```
