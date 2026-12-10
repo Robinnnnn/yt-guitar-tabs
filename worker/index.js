@@ -342,14 +342,14 @@ export class TabSession extends DurableObject {
       if (session?.owner) return json({scope:'account', jobs:await listJobs(this.env, session.owner)});
       if (!canSpend) return json({scope:'signed-out', jobs:[]});
       const jobs = await this.storage.list({prefix:'job:'});
-      return json({scope:'session', jobs:[...jobs].map(([key,r]) => ({id:key.slice(4),mode:r.mode,title:r.title,status:r.status,secondaryBudgetUsd:r.secondaryBudgetUsd, secondaryReviewMode:r.secondaryReviewMode ?? 'full',updated:r.updated}))
+      return json({scope:'session', jobs:[...jobs].map(([key,r]) => ({id:key.slice(4),mode:r.mode,title:r.title,status:r.status,secondaryBudgetUsd:r.secondaryBudgetUsd, secondaryReviewMode:r.secondaryReviewMode ?? 'full',primaryReviewEnabled:r.primaryReviewEnabled ?? true,updated:r.updated}))
         .sort((a,b) => (b.updated || 0) - (a.updated || 0))});
     }
-    if (!session || (!canSpend && !(session.owner && request.method !== 'POST'))) return json({error:'not_connected'}, 401);
     const job = generationRoute(url.pathname);
+    if (!session || (!canSpend && !(session.owner && job))) return json({error:'not_connected'}, 401);
     if (job) {
       return generation(request, {
-        route:job,
+        route:job, canSpend,
         get:id => session.owner ? getJob(this.env, session.owner, id) : this.storage.get('job:' + id),
         reserve:(id, candidate) => session.owner ? reserveJob(this.env, session.owner, id, candidate) : this.storage.transaction(async tx => {
           const key = 'job:' + id;

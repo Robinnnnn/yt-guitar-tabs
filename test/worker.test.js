@@ -42,7 +42,8 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
         if (url.pathname === '/video-duration/' + songId) return json({durationSeconds:95.759});
         if (req.method === 'POST') {
           const input = await req.json();
-          assert.equal(input.apiKey, 'test-grant-alice');
+          if (input.primaryReviewEnabled === false) assert.equal(Object.hasOwn(input,'apiKey'), false);
+          else assert.equal(input.apiKey, 'test-grant-alice');
           assert.equal(url.pathname, '/jobs');
           assert.equal(input.secondaryBudgetUsd, 0);
           assert.equal(input.secondaryReviewMode, 'full');
@@ -217,6 +218,16 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   assert.equal((await (await request('/api/connection',recovered)).json()).connected,false);
   assert.equal((await request(jobPath,recovered)).status,200);
   assert.equal((await create(recovered,{...input,requestId:crypto.randomUUID()})).status,401);
+  const audioOnly = {...input, requestId:crypto.randomUUID(), primaryReviewEnabled:false, secondaryBudgetUsd:0};
+  assert.equal((await create(recovered,{...audioOnly,secondaryBudgetUsd:0.1})).status,400);
+  assert.equal((await create(recovered,{...audioOnly,primaryReviewEnabled:'no'})).status,400);
+  assert.equal((await create(recovered,audioOnly)).status,202);
+  const audioJob = (await (await request('/api/library',recovered)).json()).jobs.find(j => j.id === audioOnly.requestId);
+  assert.equal(audioJob.primaryReviewEnabled,false);
+  assert.equal((await create(recovered,audioOnly)).status,202);
+  assert.equal((await create(recovered,{...audioOnly,primaryReviewEnabled:true})).status,401);
+  assert.equal((await create(member,{...audioOnly,primaryReviewEnabled:true})).status,409);
+  assert.equal((await request('/api/generations/'+audioOnly.requestId,other)).status,404);
   const ended = await request('/auth/disconnect', alice, {method:'POST', headers:{Origin:origin}});
   assert.equal(ended.status, 200);
   assert.equal((await post(alice, event)).status, 401);

@@ -136,7 +136,7 @@ export function createTabServer({
 
     if (pathname === '/api/library' && req.method === 'GET') {
       if (!session?.key) return json(res, 200, {scope:'signed-out', jobs:[]});
-      const jobs = [...(session.jobs || [])].reverse().map(([id, job]) => ({id, mode:job.mode, title:job.title, status:job.status, secondaryBudgetUsd:job.secondaryBudgetUsd, secondaryReviewMode:job.secondaryReviewMode ?? 'full'}));
+      const jobs = [...(session.jobs || [])].reverse().map(([id, job]) => ({id, mode:job.mode, title:job.title, status:job.status, secondaryBudgetUsd:job.secondaryBudgetUsd, secondaryReviewMode:job.secondaryReviewMode ?? 'full', primaryReviewEnabled:job.primaryReviewEnabled ?? true}));
       return json(res, 200, {scope:'session', jobs});
     }
     const job = generationRoute(pathname);

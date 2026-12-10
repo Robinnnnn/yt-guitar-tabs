@@ -95,6 +95,8 @@ def export_player_files(run, folder, title, artist, note, billed_usd=None, bille
     decisions = dict(model=votes["model"], results=results)
     if include_receipts:
         decisions.update(complete=votes["complete"], coverage={"reviewed":len(results), "total":len(raw)})
+        if votes.get("primaryReviewEnabled") is False:
+            decisions["primaryReviewEnabled"] = False
         if votes.get("secondReview"):
             decisions["secondReview"] = votes["secondReview"]
         if votes.get("notice"):

@@ -23,6 +23,24 @@ class RunnerTests(unittest.TestCase):
             self.jobs = Jobs(self.root)
         self.spec = {"id":str(uuid.uuid4()), "videoId":"practice001", "startSeconds":5, "mode":"preview"}
 
+    def test_audio_only_admission_reposts_and_immutable_authorization(self):
+        free = {**self.spec, "primaryReviewEnabled":False, "secondaryBudgetUsd":0}
+        spec, key = submission(free)
+        self.assertIsNone(key)
+        self.assertFalse(self.jobs.submit(spec, key)["primaryReviewEnabled"])
+        queued, queued_key = self.jobs.pending.get_nowait()
+        self.assertIsNone(queued_key)
+        self.assertFalse(json.loads((queued / "job.json").read_text())["primaryReviewEnabled"])
+        self.assertEqual(self.jobs.submit(*submission(free))["status"],"queued")
+        with self.assertRaises(Problem) as upgraded:
+            self.jobs.submit(*submission({**self.spec,"apiKey":"fixture"}), resume_reviews=True)
+        self.assertEqual(upgraded.exception.status,409)
+        for overrides in ({"apiKey":"fixture"},{"secondaryBudgetUsd":0.1},{"primaryReviewEnabled":True},
+                          {"primaryReviewEnabled":None},{"primaryReviewEnabled":0}):
+            with self.subTest(overrides=overrides), self.assertRaises(Problem):
+                submission({**free,**overrides})
+        self.assertTrue(self.jobs.pending.empty())
+
     def test_idempotent_keyless_recovery(self):
         spec, key = submission({**self.spec, "apiKey":"test-connected-key"})
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:

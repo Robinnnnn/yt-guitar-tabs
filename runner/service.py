@@ -48,17 +48,23 @@ class Problem(Exception):
 
 
 def submission(data):
-    if not isinstance(data, dict) or set(data) - {"id", "videoId", "startSeconds", "mode", "apiKey", "resumeReviews", "secondaryBudgetUsd", "secondaryReviewMode"}:
+    if not isinstance(data, dict) or set(data) - {"id", "videoId", "startSeconds", "mode", "apiKey", "resumeReviews", "secondaryBudgetUsd", "secondaryReviewMode", "primaryReviewEnabled"}:
         raise Problem(400, "Invalid generation request")
     job_id, video_id, key = data.get("id"), data.get("videoId"), data.get("apiKey")
+    primary = data.get("primaryReviewEnabled", True)
+    if type(primary) is not bool or (primary and (not isinstance(key, str) or not re.fullmatch(r"[!-~]{1,512}", key))):
+        raise Problem(400, "Invalid review authorization")
+    if not primary and ("apiKey" in data or data.get("secondaryBudgetUsd", 0) != 0):
+        raise Problem(400, "Audio-only jobs cannot authorize paid reviews")
     mode, start = data.get("mode"), data.get("startSeconds", 0)
     if (type(data.get("resumeReviews", False)) is not bool or not isinstance(job_id, str) or not ID.fullmatch(job_id)
             or not isinstance(video_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id)
             or mode not in ("preview", "full") or type(start) not in (int, float)
-            or not 0 <= start <= 1_000_000 or not math.isfinite(start)
-            or not isinstance(key, str) or not re.fullmatch(r"[!-~]{1,512}", key)):
+            or not 0 <= start <= 1_000_000 or not math.isfinite(start)):
         raise Problem(400, "Invalid generation request")
     spec = {"id":job_id, "videoId":video_id, "startSeconds":start, "mode":mode}
+    if not primary:
+        spec.update(primaryReviewEnabled=False, secondaryBudgetUsd=0)
     if "secondaryReviewMode" in data:
         review_mode = data["secondaryReviewMode"]
         if review_mode not in ("full", "sampled"):
@@ -139,6 +145,8 @@ class Jobs:
                 result = {"status":"queued"}
             spec = read(job / "job.json")
             summary = {**result, "secondaryReviewMode":spec.get("secondaryReviewMode", "full")}
+            if spec.get("primaryReviewEnabled") is False:
+                summary["primaryReviewEnabled"] = False
             if "secondaryBudgetUsd" in spec:
                 summary["secondaryBudgetUsd"] = spec["secondaryBudgetUsd"]
             return summary
@@ -214,7 +222,8 @@ class Jobs:
                 env = {name:os.environ[name] for name in (
                     "PATH", "HOME", "TMPDIR", "LANG", "GUITAR_TAB_SKILL", "PYTHONDONTWRITEBYTECODE",
                     "SSL_CERT_FILE", "XDG_CACHE_HOME", "TAB_SESSION_RUNTIME", "TAB_SESSION_ENGINE_REVISION", "OPENBLAS_NUM_THREADS") if name in os.environ}
-                env["OPENROUTER_API_KEY"] = key
+                if key is not None:
+                    env["OPENROUTER_API_KEY"] = key
                 with subprocess.Popen([sys.executable, str(Path(__file__).with_name("generate.py")), str(job)],
                                       env=env, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                                       stderr=subprocess.DEVNULL, start_new_session=True) as proc:

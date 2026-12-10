@@ -220,7 +220,7 @@ class Ledger:
             db.executemany("UPDATE receipts SET usd=? WHERE id=? AND usd IS NULL",
                            [(str(cost), key) for key, cost in prices.items() if cost is not None])
 
-    def summary(self):
+    def summary(self, skipped_stages=()):
         with self.db() as db:
             legacy = bool(db.execute("SELECT legacy FROM origin").fetchone()[0])
             stages = list(db.execute("SELECT stage,seconds,finished FROM stages"))
@@ -239,7 +239,7 @@ class Ledger:
             attempts = db.execute("SELECT COUNT(*) FROM attempts").fetchone()[0]
             missing = db.execute("SELECT COUNT(*) FROM unlinked_attempts").fetchone()[0]
             wave_receipts = db.execute("SELECT COUNT(*) FROM review_wave_members WHERE kind='receipt'").fetchone()[0]
-        stage_seconds = {name:None for name in STAGES}
+        stage_seconds = {name:(0 if name in skipped_stages else None) for name in STAGES}
         for stage, seconds, _ in stages:
             if seconds is not None:
                 stage_seconds[stage] = (stage_seconds.get(stage) or 0) + seconds

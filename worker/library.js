@@ -11,14 +11,14 @@ function fromRow(row) {
   if (!row) return null;
   return {...JSON.parse(row.details), id:row.id, owner:row.owner, runnerId:row.runner_id,
     videoId:row.video_id, mode:row.mode, startSeconds:row.start_seconds, secondaryBudgetUsd:row.secondary_budget_usd ?? undefined,
-    secondaryReviewMode:row.secondary_review_mode, revision:row.revision,
+    secondaryReviewMode:row.secondary_review_mode, primaryReviewEnabled:row.primary_review_enabled !== 0, revision:row.revision,
     status:row.status, createdAt:row.created_at, archivePrefix:row.archive_prefix,
     archivedRevision:row.archived_revision, archiveDetails:row.archive_details && JSON.parse(row.archive_details)};
 }
 
 function publicJob(record) {
-  const {id, videoId, mode, startSeconds, secondaryBudgetUsd, secondaryReviewMode, status, title, artist, stage, error, reviewCoverage, retryable} = record;
-  return {id, videoId, mode, startSeconds, secondaryBudgetUsd, secondaryReviewMode, status, title, artist, stage, error, reviewCoverage, retryable:retryable === true};
+  const {id, videoId, mode, startSeconds, secondaryBudgetUsd, secondaryReviewMode, primaryReviewEnabled, status, title, artist, stage, error, reviewCoverage, retryable} = record;
+  return {id, videoId, mode, startSeconds, secondaryBudgetUsd, secondaryReviewMode, primaryReviewEnabled, status, title, artist, stage, error, reviewCoverage, retryable:retryable === true};
 }
 
 export async function getJob(env, owner, id) {
@@ -27,10 +27,10 @@ export async function getJob(env, owner, id) {
 
 export async function reserveJob(env, owner, id, spec) {
   const now = Date.now();
-  await env.LIBRARY.prepare(`INSERT INTO library_jobs (owner,id,runner_id,video_id,mode,start_seconds,secondary_budget_usd,secondary_review_mode,created_at,next_check)
-    VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(owner,id) DO NOTHING`)
+  await env.LIBRARY.prepare(`INSERT INTO library_jobs (owner,id,runner_id,video_id,mode,start_seconds,secondary_budget_usd,secondary_review_mode,primary_review_enabled,created_at,next_check)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(owner,id) DO NOTHING`)
     .bind(owner,id,spec.runnerId || crypto.randomUUID(),spec.videoId,spec.mode,spec.startSeconds,spec.secondaryBudgetUsd ?? null,
-      spec.secondaryReviewMode ?? 'full',now,now).run();
+      spec.secondaryReviewMode ?? 'full',spec.primaryReviewEnabled === false ? 0 : 1,now,now).run();
   return getJob(env, owner, id);
 }
 

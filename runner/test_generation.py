@@ -37,6 +37,58 @@ class ReviewsTests(unittest.TestCase):
         self.error.response.status_code = 402
         self.error.response._content = b'{"error":{"message":"This request requires more credits. Secret sk-test at https://invalid.example"}}'
 
+    def test_keyless_audio_only_runs_and_recovers_without_review(self):
+        import subprocess
+        job = self.job / "free"
+        job.mkdir()
+        generate.save_json(job / "job.json", {**self.record, "mode":"preview", "startSeconds":0,
+                                               "primaryReviewEnabled":False, "secondaryBudgetUsd":0})
+        video = self.job / "moving.mp4"
+        sound = "aevalsrc=exp(-3*mod(t\\,1))*(0.45*sin(2*PI*220*t)+0.16*sin(2*PI*440*t)):d=3"
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=64x64:rate=5:duration=3",
+                        "-f", "lavfi", "-i", sound, "-c:v", "libx264", "-c:a", "aac", str(video)], check=True)
+        with patch("media.library_source", return_value=(video,"Moving fixture","Test")), \
+                patch.object(generate, "still_picture") as still, patch.object(generate,"review_attacks") as primary, \
+                patch.object(generate.second_opinion,"saved_opinions") as secondary, \
+                patch("requests.sessions.Session.request", side_effect=AssertionError("unexpected network")) as provider:
+            result = generate.generate(job, None)
+            self.assertEqual(generate.publish_checkpoint(job), result)
+            for method in (still,primary,secondary,provider):
+                method.assert_not_called()
+        assets = job / "assets"
+        score = json.loads((assets / "score.json").read_text())
+        cost = json.loads((assets / "generation-cost.json").read_text())
+        votes = json.loads((assets / "decisions.json").read_text())
+        self.assertTrue(score["events"])
+        self.assertEqual(result["status"], "ready")
+        self.assertFalse(result["retryable"])
+        self.assertFalse(votes["primaryReviewEnabled"])
+        self.assertEqual(votes["results"], [])
+        self.assertIn("turned off", votes["notice"])
+        self.assertEqual((cost["usd"],cost["publishedUsd"],cost["providerAccounting"]["attempts"]), (0,0,0))
+        self.assertEqual((cost["timing"]["coverage"],cost["timing"]["stageSeconds"]["visualReview"]), ("complete",0))
+        for name in ("tab.txt","tab.gp5","performance.mid","poster.jpg","performance.mp4"):
+            self.assertGreater((assets / name).stat().st_size, 0)
+
+    def test_primary_with_secondary_disabled_skips_secondary_including_recovery(self):
+        generate.save_json(self.job / "job.json", {**self.record,"mode":"preview","secondaryBudgetUsd":0})
+        generate.save_json(self.work / "metadata.json", self.source)
+        with patch.object(generate,"prepare_job",return_value=(self.source,self.events)), \
+                patch.object(generate,"still_picture",return_value=False), \
+                patch.object(generate,"review_attacks",return_value={"kind":"payment_required"}) as primary, \
+                patch.object(generate.second_opinion,"recover_tracked_receipts") as recover, \
+                patch.object(generate.second_opinion,"saved_opinions") as secondary, \
+                patch.object(generate,"recover_charged_opinion") as charged, \
+                patch("subprocess.check_output",return_value=b"4"):
+            initial = generate.generate(self.job, "fixture")
+            checkpoint = generate.publish_checkpoint(self.job)
+            primary.assert_called_once()
+            for method in (recover,secondary,charged):
+                method.assert_not_called()
+        self.assertTrue(initial["retryable"])
+        self.assertTrue(checkpoint["retryable"])
+        self.assertTrue(json.loads((self.assets / "decisions.json").read_text())["secondReview"]["skipped"])
+
     def test_still_picture_returns_audio_tab_with_zero_paid_requests(self):
         import subprocess
         job = self.job / "fresh"

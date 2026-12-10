@@ -148,6 +148,8 @@ def diagnostic(exc):
 
 def notice_for(reason):
     kind = reason.get("kind")
+    if kind == "reviews_disabled":
+        return "Fingerings were estimated from the audio. Video checks were turned off."
     if kind == "still_picture":
         return "The video contains a still image. Fingerings are estimated from the audio."
     if kind == "request_estimate":
@@ -292,7 +294,10 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
     complete = len(results) == len(events)
     coverage = {"reviewed":len(results), "total":len(events)}
     second_rows = disputes["results"] if disputes else []
+    audio_only = (reason or {}).get("kind") == "reviews_disabled"
     secondary = None
+    if not audio_only and (dispute_reason or {}).get("kind") == "disabled":
+        secondary = {"skipped":True, "reviewed":0, "allowanceUsd":0, "notice":"Second reviews were turned off."}
     if disputes:
         secondary = {"model":second_opinion.MODEL, "eligible":disputes["eligible"], "reviewed":len(second_rows),
                      "allowanceUsd":allowance, "disputed":disputes.get("disputed",disputes["eligible"]),
@@ -320,7 +325,7 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             secondary["notice"] = (secondary.get("notice", "") + f" {count} no usable fingering.").strip()
     by_time = {r["time"]:r for r in results}
     arranged, adopted = apply_supported_positions(events, by_time, second_rows)
-    if secondary:
+    if disputes:
         secondary["updated"] = len(adopted)
     # A provider may have returned a billable receipt even when its vote failed validation.
     # Reconcile every unique generation, including superseded responses from earlier attempts.
@@ -330,13 +335,13 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
     ledger.record_saved(json.loads(path.read_text()) for path in (work / "decisions").glob("*.json"))
     prices = ledger.prices()
     unpriced = [key for key, price in prices.items() if price is None]
-    if unpriced and os.environ.get("OPENROUTER_API_KEY"):
+    if not audio_only and unpriced and os.environ.get("OPENROUTER_API_KEY"):
         with ledger.stage("visualReview"), ThreadPoolExecutor(max_workers=4) as pool:
             found = dict(zip(unpriced, pool.map(generation_cost, unpriced)))
         ledger.set_prices(found)
         prices.update(found)
     published_costs = [prices[row["request_id"]] for row in results]
-    published = float(sum(published_costs)) if published_costs and None not in published_costs else None
+    published = float(sum(published_costs)) if None not in published_costs and (published_costs or audio_only) else None
     for row, charge in zip(results, published_costs):
         row["cost_usd"] = float(charge) if charge is not None else None
     for row in second_rows:
@@ -348,9 +353,12 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             "applied":row["time"] in adopted}
     static = (reason or {}).get("kind") == "still_picture"
     notice = None if complete else notice_for(reason or {})
-    save_json(work / "decisions.json", {"model":MODEL, "complete":complete, "results":results,
+    save_json(work / "decisions.json", {**({"primaryReviewEnabled":False} if audio_only else {}),
+                                       "model":None if audio_only else MODEL, "complete":complete, "results":results,
                                        "notice":notice, "secondReview":secondary, "cost":{"total_usd":published}})
     note = "Times are relative to the start of this passage."
+    if audio_only:
+        note += " Fingerings were estimated from the audio."
     # The previous playable files stay readable throughout a resume, including open video byte ranges.
     # Score event IDs and media never change. Replace completed metadata and exports atomically.
     with tempfile.TemporaryDirectory(dir=job) as tmp:
@@ -370,13 +378,13 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
                 tab.write_text(tab.read_text().replace("from the start of the source", "from the start of this passage"))
             song_import.export_player_files(input_dir, stage, source["title"], source["artist"], note,
                                            include_receipts=True, allow_partial=True)
-        accounting = ledger.summary()
+        accounting = ledger.summary(skipped_stages=("visualReview",) if audio_only else ())
         save_json(stage / "generation-cost.json", {
             **accounting, "execution":{"runtime":os.environ.get("TAB_SESSION_RUNTIME", "local-runner"),
                 "engineRevision":os.environ.get("TAB_SESSION_ENGINE_REVISION"),
                 "system":platform.system(), "architecture":platform.machine(), "kernel":platform.release(),
                 "detector":"Basic Pitch", "basicPitchVersion":version("basic-pitch"), "onnxRuntimeVersion":version("onnxruntime")},
-            "usd":accounting["providerAccounting"]["totalUsd"] if (complete or static) and not (disputes and disputes["unavailable"]) else None, "publishedUsd":published,
+            "usd":accounting["providerAccounting"]["totalUsd"] if (complete or static or audio_only) and not (disputes and disputes["unavailable"]) else None, "publishedUsd":published,
             "secondReview":secondary, "requests":len(results), "receiptCount":len(prices), "currency":"USD",
             "attackCount":len(events), "noteCount":sum(len(event["notes"]) for event in events),
             "basis":"Unique OpenRouter generation receipts. Timing covers active runner stages across attempts. "
@@ -385,7 +393,7 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             if p.is_file() and p.name not in ("performance.mp4", "poster.jpg"):
                 p.replace(assets / p.name)
     result = {"status":"ready", "title":source["title"], "artist":source["artist"],
-              "reviewCoverage":coverage, "retryable":(not complete and not static) or bool(disputes and disputes["unavailable"] and not paused)}
+              "reviewCoverage":coverage, "retryable":(not complete and not static and not audio_only) or bool(disputes and disputes["unavailable"] and not paused)}
     if (dispute_reason or {}).get("kind") == "missing_price":
         result["needsReceiptReconciliation"] = True
     return result
@@ -438,7 +446,13 @@ def review_attacks(job, record, source, events):
 def generate(job, key):
     record = json.loads((job / "job.json").read_text())
     ledger = Ledger(job)
+    audio_only = record.get("primaryReviewEnabled") is False
+    if audio_only:
+        os.environ.pop("OPENROUTER_API_KEY", None)
     source, events = prepare_job(job, record, ledger)
+    if audio_only:
+        progress(job, "Preparing the score and downloads", title=source["title"], artist=source["artist"])
+        return publish(job, source, events, [], {"kind":"reviews_disabled"}, ledger)
     draft_path = job / "assets/draft.json"
     if not draft_path.is_file():
         try:
@@ -458,6 +472,9 @@ def generate(job, key):
                 reason = review_attacks(job, record, source, events)
         primary = saved_reviews(job / "work", events)
         policy = record.get("secondaryReviewMode","full")
+        if record.get("secondaryBudgetUsd") == 0:
+            progress(job, "Preparing the score and downloads", title=source["title"], artist=source["artist"])
+            return publish(job, source, events, primary.values(), reason, ledger, dispute_reason={"kind":"disabled"})
         second_opinion.recover_tracked_receipts(job / "work", events, primary, policy, ledger)
         recovered = recover_charged_opinion(job, ledger, events, primary, policy, record["mode"])
         disputes = second_opinion.saved_opinions(job / "work", events, primary, policy)
@@ -528,15 +545,21 @@ def publish_checkpoint(job):
     events = json.loads((work / "notes.json").read_text())["events"]
     policy = record.get("secondaryReviewMode", "full")
     allowance = record.get("secondaryBudgetUsd", 0)
-    primary = saved_reviews(work, events)
     ledger = Ledger(job)
-    second_opinion.recover_tracked_receipts(work, events, primary, policy, ledger)
-    disputes = second_opinion.saved_opinions(work, events, primary, policy)
     restart = {"kind":"runner_restart"}
-    secondary_stop = restart
-    if disputes["unavailable"] and ledger.second_review_spend() is None:
-        secondary_stop = {"kind":"missing_price"}
-    result = publish(job, source, events, primary.values(), restart, ledger, disputes, secondary_stop, allowance, policy)
+    if record.get("primaryReviewEnabled") is False:
+        result = publish(job, source, events, [], {"kind":"reviews_disabled"}, ledger)
+    elif record.get("secondaryBudgetUsd") == 0:
+        result = publish(job, source, events, saved_reviews(work, events).values(), restart, ledger,
+                         dispute_reason={"kind":"disabled"})
+    else:
+        primary = saved_reviews(work, events)
+        second_opinion.recover_tracked_receipts(work, events, primary, policy, ledger)
+        disputes = second_opinion.saved_opinions(work, events, primary, policy)
+        secondary_stop = restart
+        if disputes["unavailable"] and ledger.second_review_spend() is None:
+            secondary_stop = {"kind":"missing_price"}
+        result = publish(job, source, events, primary.values(), restart, ledger, disputes, secondary_stop, allowance, policy)
     save_json(job / "result.json", result)
     return result
 
@@ -580,7 +603,7 @@ def main():
         print(json.dumps(repair(root / sys.argv[2])))
         return
     job = Path(sys.argv[1])
-    key = os.environ.pop("OPENROUTER_API_KEY")
+    key = os.environ.pop("OPENROUTER_API_KEY", None)
     # Also covers FFmpeg downloads whose final size is unknown in the manifest.
     max_file = 768 * 1024**2
     resource.setrlimit(resource.RLIMIT_FSIZE, (max_file, max_file))
