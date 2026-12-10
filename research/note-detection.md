@@ -36,4 +36,4 @@ On the original 40 evaluation recordings, 906 of 1,212 low-register reference at
 
 On the classical clip, the first low E was written to ring for a bar (4.23 s). Its detector duration was 2.69 s. An extra G2 was assigned to the same string, shortening the exported E to 1.35 s. The duration experiment respected string occupancy and left it there. Written sustain describes musical intent; GuitarSet offset times are estimated from recorded string signals.
 
-The next audio comparison should include a detector that can **recover missed attacks** as well as suppress extras. Evaluate it against the same note lists and keep genuine octave chords and sustained bass as separate checks.
+The [follow-up detector comparison](note-detector-comparison.md) tests GAPS, FretNet and MuScriptor on pitch recovery, genuine octave chords, bass duration and the exported string and fret.
