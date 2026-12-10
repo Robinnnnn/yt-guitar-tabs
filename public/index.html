@@ -135,20 +135,44 @@
   <dialog id="remote-dialog" aria-labelledby="remote-title">
     <header><h2 id="remote-title" tabindex="-1" autofocus>Transcribe Remote</h2><button type="button" id="remote-close" aria-label="Close">×</button></header>
     <ol class="review-plan" aria-label="Transcription steps">
-      <li><span class="plan-required">Required</span><strong>Prepare the video</strong><p>Get the recording and align its audio to playback.</p><small>$0 in model charges</small></li>
-      <li><span class="plan-required">Required</span><strong>Build the tab from audio</strong><p>Basic Pitch detects the notes. We map them to playable frets. On 160 acoustic recordings, it found 18,545 of 25,454 reference notes.</p><small>$0 in model charges</small></li>
-      <li><label><input id="plan-primary" type="checkbox" checked>Check each fingering</label><p>Gemini Decisions 1 checks the video as each note or chord begins. Its votes flag alternate positions. With this step alone, the exported fingering stays as mapped.</p><small>15 sec <b id="gemini-preview">—</b> · Full <b id="gemini-full">—</b></small></li>
-      <li><label><input id="plan-secondary" type="checkbox" checked>Confirm alternate positions</label><p>GLM 5.3 Flash can confirm a change to the tab. On two test clips, neither sampled nor full review improved the fingering on the 93 notes we could check against the score.</p><small>15 sec <b id="glm-preview">—</b> · Full <b id="glm-full">—</b></small>
-        <div id="secondary-options"><label>Coverage<select id="plan-coverage"><option value="full">All eligible positions</option><option value="sampled">Sample passages</option></select></label>
-        <label>GLM allowance (USD)<input id="plan-cap" type="number" min="0" step="any" placeholder="Automatic" inputmode="decimal"></label></div>
+      <li id="plan-prepare">
+        <strong>Prepare the video</strong><small class="plan-required">Required</small>
+        <p>Sync the tab to the recording for playback. <span id="download-timing-note" hidden>Full-track download time is projected from short clips.</span></p>
+        <dl class="step-estimates">
+          <div><dt>15 sec preview</dt><dd><b id="prepare-preview-time">—</b><span id="prepare-preview-cost">—</span></dd></div>
+          <div><dt>Full track</dt><dd><b id="prepare-full-time">—</b><span id="prepare-full-cost">—</span></dd></div>
+        </dl>
+      </li>
+      <li id="plan-detect">
+        <strong>Build the first tab</strong><small class="plan-required">Required</small>
+        <p>Basic Pitch detects notes and timing. We map them to playable frets. You can read the draft after this step.</p>
+        <dl class="step-estimates">
+          <div><dt>15 sec preview</dt><dd><b id="detect-preview-time">—</b><span id="detect-preview-cost">—</span></dd></div>
+          <div><dt>Full track</dt><dd><b id="detect-full-time">—</b><span id="detect-full-cost">—</span></dd></div>
+        </dl>
+      </li>
+      <li id="plan-gemini">
+        <label><input id="plan-primary" type="checkbox" checked>Check fingerings on video</label><small class="skip-label">Skipped</small>
+        <p>Gemini Decisions 1 flags other possible fingerings. Skip it to use the audio-based tab alone.</p>
+        <dl class="step-estimates">
+          <div><dt>15 sec preview</dt><dd><b id="gemini-preview-time">—</b><span id="gemini-preview-cost">—</span></dd></div>
+          <div><dt>Full track</dt><dd><b id="gemini-full-time">—</b><span id="gemini-full-cost">—</span></dd></div>
+        </dl>
+      </li>
+      <li id="plan-glm">
+        <label><input id="plan-secondary" type="checkbox" checked>Resolve disputed frets</label><small class="skip-label">Skipped</small>
+        <p>GLM 5.3 Flash can correct disputed frets. Skipping it left fingering accuracy unchanged on 93 notes checked against two performers’ scores.</p>
+        <dl class="step-estimates">
+          <div><dt>15 sec preview</dt><dd><b id="glm-preview-time">—</b><span id="glm-preview-cost">—</span></dd></div>
+          <div><dt>Full track</dt><dd><b id="glm-full-time">—</b><span id="glm-full-cost">—</span></dd></div>
+        </dl>
       </li>
     </ol>
-    <p id="plan-timing"></p>
-    <p class="charge-note">Estimated model charges in USD. OpenRouter bills actual usage.</p>
+    <p class="charge-note">Each step shows the time and cost it would add. Estimates come from past runs and vary with note density and model queues.</p>
     <p id="remote-limit-note" hidden></p>
     <div class="remote-actions">
-      <button id="generate-preview" form="generation-form" type="submit" value="preview" aria-describedby="estimate-preview"><span>15 sec preview</span><small id="estimate-preview">—</small></button>
-      <button id="generate-full" form="generation-form" type="submit" value="full" aria-describedby="estimate-full"><span>Full track</span><small id="estimate-full">—</small></button>
+      <button id="generate-preview" form="generation-form" type="submit" value="preview" aria-describedby="total-preview-time estimate-preview"><span>15 sec preview</span><small><b id="total-preview-time">—</b><span id="estimate-preview">—</span></small></button>
+      <button id="generate-full" form="generation-form" type="submit" value="full" aria-describedby="total-full-time estimate-full"><span>Full track</span><small><b id="total-full-time">—</b><span id="estimate-full">—</span></small></button>
     </div>
   </dialog>
   <dialog id="signin-dialog" aria-labelledby="signin-title" aria-describedby="signin-description">

@@ -134,23 +134,18 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     } catch { /* Submission checks that the draft can be saved before proceeding. */ }
   }
   const primary = byId('plan-primary'), secondary = byId('plan-secondary');
-  const coverage = byId('plan-coverage'), cap = byId('plan-cap');
   let previous;
   try { previous = JSON.parse(draft.signature); } catch { /* A fresh form has no saved request. */ }
   const stored = draft.reviewSelection || (previous ? reviewSelection(previous) :
-    {primary:true, secondary:true, mode:'full', cap:''});
+    {primary:true, secondary:true});
   primary.checked = stored.primary;
   secondary.checked = stored.secondary;
-  coverage.value = stored.mode;
-  cap.value = stored.cap;
   function selection() {
-    return {primary:primary.checked, secondary:secondary.checked, mode:coverage.value, cap:cap.value};
+    return {primary:primary.checked, secondary:secondary.checked};
   }
   function syncOptions() {
     if (!primary.checked) secondary.checked = false;
     secondary.disabled = !primary.checked;
-    byId('secondary-options').hidden = !secondary.checked;
-    cap.disabled = coverage.disabled = !secondary.checked;
   }
   syncOptions();
   function readInput(kind) {
@@ -224,8 +219,8 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     refreshEstimate();
   }
   url.addEventListener('input', edited, {signal});
-  for (const control of [primary, secondary, coverage, cap]) {
-    control.addEventListener(control === cap ? 'input' : 'change', () => {
+  for (const control of [primary, secondary]) {
+    control.addEventListener('change', () => {
       syncOptions();
       edited();
     }, {signal});
@@ -248,7 +243,6 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       }
       return;
     }
-    if (!cap.disabled && !cap.reportValidity()) return;
     const button = event.submitter;
     mode = button.value;
     refreshEstimate();

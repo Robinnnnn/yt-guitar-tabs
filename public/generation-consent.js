@@ -1,3 +1,4 @@
+import {formatTime, stageTimes, totalTime} from './generation-time.js';
 import {formatClock} from './transport.js';
 import {grantExpiry, remainingCredit, observeConnection} from './connection.js';
 
@@ -99,20 +100,31 @@ export function mountEstimate(signal, readInput, selectedMode, songs = []) {
     document.dispatchEvent(new CustomEvent('tab-estimates', {detail:costs}));
     byId('local-estimate').textContent = costs.local ? 'Est. ' + costs.local : '';
     byId('remote-estimate').textContent = fullEstimate ? 'Est. ' + fullEstimate : '';
-    for (const [suffix, cost, rate] of [['full',fullCost,unit],['preview',previewCost,'']]) {
-      byId('gemini-' + suffix).textContent = cost ? priceRange(cost.gemini,rate,suffix === 'preview' ? 3 : undefined) : '—';
-      byId('glm-' + suffix).textContent = cost ? priceRange(cost.glm,rate,suffix === 'preview' ? 3 : undefined) : '—';
-    }
-    const timing = byId('plan-timing');
-    if (full?.primaryReviewEnabled === false) timing.textContent = 'Fastest option. Only video preparation and note detection run.';
-    else if (full && byId('plan-secondary').checked && (full.secondaryBudgetUsd ?? 0) < reserve) timing.textContent = 'GLM will skip all checks with this allowance. At least $0.02 must remain to start one.';
-    else if (!full?.secondaryBudgetUsd) timing.textContent = 'Primary review adds one video check per attack. Runtime depends on note density and provider response times.';
-    else timing.textContent = full.secondaryReviewMode === 'sampled'
-      ? 'Checks at most one eligible position per two passages. Fewer second opinions usually finish sooner.'
-      : 'Checks the opening fingering and disputed positions until the allowance runs out. More checks take longer.';
-    if (!byId('plan-cap').value && full && preview) {
-      byId('plan-cap').placeholder = 'Auto · $' + (full.secondaryBudgetUsd ?? 0).toFixed(2) + ' full';
-      byId('plan-cap').title = 'Automatic caps: ' + dollars(preview.secondaryBudgetUsd ?? 0) + ' for preview, ' + dollars(full.secondaryBudgetUsd ?? 0) + ' for full track.';
+    // The step rows show what the user could add. The two buttons sum only
+    // the selected steps, so their difference remains visible after a toggle.
+    for (const [mode, input, lengthSeconds] of [['preview', preview, length], ['full', full, seconds]]) {
+      const primaryOn = byId('plan-primary').checked;
+      const secondaryOn = byId('plan-secondary').checked;
+      const priced = input && {...input, primaryReviewEnabled:true};
+      if (priced && (!primaryOn || !secondaryOn)) priced.secondaryBudgetUsd = recommendedAllowance(priced);
+      const perMinute = mode === 'full' && !lengthSeconds;
+      const bill = priced && (lengthSeconds > 0 || perMinute) ? projection(lengthSeconds || 60, priced) : null;
+      const catalog = songs.some(song => song.id === input?.videoId);
+      if (mode === 'full') byId('download-timing-note').hidden = !input || catalog || !lengthSeconds;
+      const times = bill && lengthSeconds > 0 ? stageTimes({
+        seconds:lengthSeconds, preview:mode === 'preview', catalog,
+        budget:priced.secondaryBudgetUsd ?? 0, sampled:priced.secondaryReviewMode === 'sampled',
+        disputedGroups:mode === 'full' ? observedDisputes.get(input.videoId) : undefined,
+      }) : null;
+      for (const step of ['prepare','detect','gemini','glm']) {
+        const value = times?.[step];
+        byId(step + '-' + mode + '-time').textContent = value ? formatTime(value)
+          : perMinute && bill ? 'Length unknown' : '—';
+        byId(step + '-' + mode + '-cost').textContent = !bill ? '' : bill[step]
+          ? priceRange(bill[step], perMinute ? '/min' : '') : '$0';
+      }
+      byId('total-' + mode + '-time').textContent = times
+        ? formatTime(totalTime(times, primaryOn, secondaryOn)) : '';
     }
     const renewal = [];
     for (const [id,input,estimate] of [['preview',preview,previewEstimate], ['full',full,fullEstimate]]) {
