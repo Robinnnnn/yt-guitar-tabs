@@ -1,6 +1,7 @@
+import {generationRequestSignal} from './generation-steps.js';
 import {updateSharePage} from './share.js';
 import { mountCost } from './cost.js';
-import { generatedSong, hideGenerationPage, mountGenerationForm, mountReviewRetry, showGenerationPage, waitForJob } from './generations.js';
+import { generatedSong, hideGenerationPage, loadFinalScore, mountGenerationForm, mountReviewRetry, showDraftLayout, showGenerationPage, waitForJob } from './generations.js';
 import { mountSongPicker } from './song-picker.js';
 import { mountSnow } from './snow.js';
 import { mountScore } from './score.js';
@@ -230,7 +231,8 @@ async function load(songs, context) {
     params.delete('slide');
     history.replaceState(history.state, '', url);
   }
-  let song;
+  let song, closePrivatePlayer;
+  let draftController, draftPlaying = false, draftPosition = 0, draftScroll = 0;
   if (params.has('job') || params.get('add') === '1') {
     const id = params.get('job');
     clearPlayer();
@@ -246,8 +248,67 @@ async function load(songs, context) {
       mountGenerationForm({...context, songs});
       return;
     }
-    const job = await waitForJob(id, context);
+    draftController = new AbortController();
+    signal.addEventListener('abort', () => draftController.abort(), {once:true});
+    const draftSignal = draftController.signal;
+    let fetchingDraft = false;
+    let finalizing = false;
+    async function requestDraft(job) {
+      if (fetchingDraft || finalizing || draftSignal.aborted || workspace.dataset.draft) return;
+      fetchingDraft = true;
+      try {
+        const response = await fetch('/api/generations/' + id + '/draft.json', {signal:generationRequestSignal(draftSignal), cache:'no-store'});
+        if (!response.ok) return;
+        const draft = await response.json();
+        if (draftSignal.aborted || finalizing || !draft.events?.length || !draft.measures?.length || !Array.isArray(draft.sections)) return;
+        const playback = draft.playbackAvailable === true;
+        const choose = playback ? seek : (time, eventId) => {
+          draftPosition = time;
+          const event = draft.events.find(e => String(e.id) === String(eventId));
+          if (!event) return;
+          staff.setActive(event.id);
+          staff.setMeasure(event.measure);
+          byId('progress').textContent = 'Passage ' + event.measure + ' / ' + draft.measures.length;
+        };
+        const view = new AbortController();
+        try {
+          // Layout is revealed only after the staff is built. ResizeObserver handles its new width.
+          staff = mountScore(byId('sheet'), draft, choose, view.signal);
+        } catch (error) {
+          view.abort();
+          throw error;
+        }
+        draftSignal.addEventListener('abort', () => view.abort(), {once:true});
+        score = draft;
+        showDraftLayout(playback);
+        byId('title').textContent = job.title || draft.title || 'Your transcription';
+        byId('artist').textContent = job.artist || draft.artist || '';
+        if (playback) {
+          const media = generatedSong(job);
+          video.poster = media.poster;
+          video.src = media.video;
+          videoSeek = mountVideoSeek(video, null, draftSignal);
+        }
+        update();
+      } catch { /* The status endpoint remains authoritative. A later poll can retry the draft. */ }
+      finally { fetchingDraft = false; }
+    }
+    closePrivatePlayer = () => {
+      draftController.abort();
+      videoSeek = null;
+      clearPlayer();
+      video.removeAttribute('src');
+      video.removeAttribute('poster');
+      video.load();
+      showGenerationPage('Your transcription', context);
+    };
+    document.addEventListener('library-sign-out', () => {
+      closePrivatePlayer();
+      void renderRoute(); // Revalidate the job under the new session.
+    }, {once:true, signal});
+    const job = await waitForJob(id, {...context, requestDraft, onAccessLost:closePrivatePlayer});
     if (!job || signal.aborted) return;
+    finalizing = true;
     song = generatedSong(job);
   } else {
     song = songs.find(item => item.id === params.get('song')) ?? songs[0];
@@ -255,10 +316,17 @@ async function load(songs, context) {
   }
   const reviewFiles = fetchReviewFiles(song, signal);
   const [songScore, poster] = await Promise.all([
-    json(song.data + '/score.json', signal, !song.job),
+    song.job ? loadFinalScore(song.job, signal, closePrivatePlayer) : json(song.data + '/score.json', signal, true),
     preparePoster(song.poster, signal),
   ]);
-  if (signal.aborted) return;
+  if (signal.aborted || !songScore) return;
+  if (workspace.dataset.draft) {
+    draftPlaying = workspace.dataset.draft === 'video' && !video.paused;
+    if (workspace.dataset.draft === 'video') draftPosition = videoSeek?.time ?? video.currentTime;
+    draftScroll = byId('sheet').scrollTop;
+  }
+  draftController?.abort();
+  videoSeek = null;
   clearPlayer();
   score = songScore;
   hideGenerationPage();
@@ -276,7 +344,7 @@ async function load(songs, context) {
   }
   video.src = song.video;
   videoSeek = mountVideoSeek(video, song.job ? null : '/review-frames/' + song.id, signal);
-  const startAt = Number(params.get('t'));
+  const startAt = draftPosition || Number(params.get('t'));
   byId('title').textContent = score.title;
   byId('artist').textContent = score.artist;
   const sourceUrl = song.job ? 'https://youtu.be/' + song.job.videoId : score.source;
@@ -317,7 +385,10 @@ async function load(songs, context) {
   if (Number.isFinite(startAt) && startAt > 0 && startAt <= score.duration) {
     seek(startAt);
   }
-  if (song.job) byId('generation-announcement').textContent = 'Your tabs are ready to play.';
+  if (draftScroll) byId('sheet').scrollTop = draftScroll;
+  if (draftPlaying) void video.play().catch(() => {});
+  if (song.job) byId('generation-announcement').textContent = song.job.retryable
+    ? 'Your tabs are available. Some video checks are incomplete.' : 'Your tabs are ready to play.';
   const receipt = await loadReviews(song, signal, reviewFiles);
   if (!signal.aborted && song.job?.retryable) mountReviewRetry({...song.job, segmentSeconds:score.duration,
     receiptedSecondaryUsd:receipt?.providerBreakdown?.filter(row => row.inputType === 'fretboard-crops')

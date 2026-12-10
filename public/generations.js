@@ -1,3 +1,4 @@
+import { generationRequestSignal, stepStates } from './generation-steps.js';
 import { observeConnection, refreshConnection, remainingCredit } from './connection.js';
 import { chooseGrant, mountEstimate, recommendedAllowance, previewPastEnd, signInForLibrary } from './generation-consent.js';
 
@@ -64,6 +65,7 @@ new ResizeObserver(() => {
 }).observe(emptySheet);
 
 export function showGenerationPage(title, {navigate = navigatePage} = {}) {
+  restoreGenerationLayout();
   byId('title').textContent = title;
   byId('generation-announcement').textContent = '';
   byId('artist').textContent = '';
@@ -78,6 +80,7 @@ export function showGenerationPage(title, {navigate = navigatePage} = {}) {
   byId('generation-message').textContent = '';
   byId('refresh-job').hidden = true;
   byId('job-progress').hidden = true;
+  byId('job-steps').hidden = true;
   const back = byId('edit-generation');
   back.hidden = true;
   back.textContent = 'Back to link';
@@ -86,7 +89,24 @@ export function showGenerationPage(title, {navigate = navigatePage} = {}) {
   byId('setup').hidden = true;
 }
 
+function restoreGenerationLayout() {
+  delete document.querySelector('.workspace').dataset.draft;
+  if (stage.parentElement !== byId('video').parentElement) byId('video').after(stage);
+  byId('sheet').setAttribute('aria-label', 'Guitar tab. Tap a fret or drag across the notes to seek.');
+}
+
+export function showDraftLayout(playback) {
+  document.querySelector('.workspace').dataset.draft = playback ? 'video' : 'score';
+  byId('review-message').before(stage);
+  emptySheet.hidden = true;
+  transport.inert = !playback;
+  byId('score-title').textContent = 'Draft tablature';
+  byId('sheet').setAttribute('aria-label', playback ? 'Draft guitar tab. Tap a fret to seek.' : 'Draft guitar tab. Select a fingering to inspect it.');
+  byId('generation-announcement').textContent = 'Draft tablature is available.';
+}
+
 export function hideGenerationPage() {
+  restoreGenerationLayout();
   stage.hidden = true;
   byId('score-title').classList.add('sr-only');
   emptySheet.hidden = true;
@@ -312,7 +332,7 @@ function generationError(status, error) {
   return messages[status] || 'Could not confirm the transcription. Try again to check this request.';
 }
 
-function renderJobProgress(job) {
+function renderJobProgress(job, unchangedMs = 0) {
   const stage = String(job.stage || '');
   const vote = /^(Gemini Decisions? 1|GLM[ -]5\.3 Flash) · (\d+) of (\d+) (?:note groups|second reviews)$/.exec(stage);
   const metered = vote && Number(vote[3]) > 0 && Number(vote[2]) <= Number(vote[3]);
@@ -336,10 +356,69 @@ function renderJobProgress(job) {
     meter.max = Number(vote[3]);
     meter.value = Number(vote[2]);
   }
-  byId('job-hint').textContent = job.status === 'ready' ? '' : 'You can return to this tab later.';
+  byId('job-hint').textContent = job.status === 'ready' ? ''
+    : metered && unchangedMs >= 60_000 ? 'Waiting for the next progress update.'
+    : 'You can return to this tab later.';
 }
 
-export async function waitForJob(id, {signal, navigate = navigatePage} = {}) {
+function pollDelay(ms, signal, shortcut) {
+  if (signal?.aborted) return Promise.resolve();
+  return new Promise(resolve => {
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', done);
+      shortcut?.removeEventListener('click', done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal?.addEventListener('abort', done, {once:true});
+    shortcut?.addEventListener('click', done, {once:true});
+  });
+}
+
+function showAccessProblem(id, status, signal) {
+  const check = byId('refresh-job');
+  byId('job-progress').hidden = true;
+  byId('job-steps').hidden = true;
+  byId('edit-generation').hidden = false;
+  if (status === 401) {
+    byId('generation-message').textContent = 'Sign in to open this saved tab.';
+    check.hidden = false;
+    check.textContent = 'Sign in with OpenRouter';
+    check.addEventListener('click', () => signInForLibrary('/?job=' + id, signal), {signal});
+    signal.addEventListener('abort', () => { check.textContent = 'Check again'; }, {once:true});
+  } else {
+    byId('generation-message').textContent = 'This tab is unavailable for this account or session.';
+  }
+}
+
+export async function loadFinalScore(job, signal, onAccessLost) {
+  const check = byId('refresh-job');
+  let failures = 0;
+  while (!signal.aborted) {
+    try {
+      const response = await fetch('/api/generations/' + job.id + '/score.json', {
+        cache:'no-store', signal:generationRequestSignal(signal)
+      });
+      if ([401,403,404].includes(response.status)) {
+        if (signal.aborted) return;
+        onAccessLost();
+        showAccessProblem(job.id, response.status, signal);
+        return;
+      }
+      if (!response.ok) throw new Error('Final score unavailable');
+      return await response.json();
+    } catch {
+      if (signal.aborted) return;
+      byId('generation-message').textContent = 'The finished tabs could not be loaded. Checking again automatically.';
+      check.hidden = false;
+      await pollDelay(Math.min(30_000, 3000 * 2 ** failures++), signal, check);
+      if (!signal.aborted) check.hidden = true;
+    }
+  }
+}
+
+export async function waitForJob(id, {signal, navigate = navigatePage, requestDraft, onAccessLost} = {}) {
   const message = byId('generation-message');
   const check = byId('refresh-job');
   const edit = byId('edit-generation');
@@ -351,23 +430,30 @@ export async function waitForJob(id, {signal, navigate = navigatePage} = {}) {
   }
   message.textContent = '';
   renderJobProgress({stage:'Opening your tabs',status:'ready'});
+  const completed = new Set();
+  const showSteps = job => {
+    const steps = byId('job-steps');
+    steps.hidden = false;
+    stepStates(job, completed).forEach((state, i) => {
+      const step = steps.children[i];
+      step.dataset.state = state;
+      step.setAttribute('aria-label', step.textContent + (state === 'complete' ? ', complete' : ''));
+      if (state === 'current') step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    });
+  };
+  showSteps({});
+  let previousStage, stageSince, lastJob, failures = 0;
   while (!signal?.aborted) {
     let job;
     try {
-      const response = await fetch('/api/generations/' + id, {cache:'no-store', signal});
+      const response = await fetch('/api/generations/' + id, {cache:'no-store', signal:generationRequestSignal(signal)});
       if (!response.ok) {
         byId('job-progress').hidden = true;
         if ([401,403,404].includes(response.status)) {
-          if (response.status === 401) {
-            message.textContent = 'Sign in to open this saved tab.';
-            check.hidden = false;
-            check.textContent = 'Sign in with OpenRouter';
-            check.addEventListener('click', () => signInForLibrary('/?job=' + id, signal), {signal});
-            signal.addEventListener('abort', () => { check.textContent = 'Check again'; }, {once:true});
-          } else {
-            message.textContent = 'This tab is unavailable for this account or session.';
-          }
-          edit.hidden = false;
+          onAccessLost?.();
+          byId('job-steps').hidden = true;
+          showAccessProblem(id, response.status, signal);
           return;
         }
         throw new Error('Could not check progress.');
@@ -376,23 +462,25 @@ export async function waitForJob(id, {signal, navigate = navigatePage} = {}) {
       if (job.id !== id || !['queued','processing','ready','failed'].includes(job.status)) throw new Error('Unknown status.');
     } catch {
       if (signal?.aborted) return;
-      byId('job-progress').hidden = true;
-      message.textContent = 'Could not check progress. Your transcription may still be running.';
+      if (lastJob) {
+        renderJobProgress(lastJob);
+        byId('job-phase').textContent = 'Last reported progress';
+        byId('job-hint').textContent = '';
+      } else byId('job-progress').hidden = true;
+      showSteps({});
+      message.textContent = 'Could not reach the status service. Checking again automatically.';
       check.hidden = false;
-      await new Promise(resolve => {
-        const done = () => {
-          signal?.removeEventListener('abort', done);
-          resolve();
-        };
-        check.addEventListener('click', done, {once:true, signal});
-        signal?.addEventListener('abort', done, {once:true});
-      });
+      await pollDelay(Math.min(30_000, 3000 * 2 ** failures++), signal, check);
       if (signal?.aborted) return;
       check.hidden = true;
       continue;
     }
     if (signal?.aborted) return;
+    failures = 0;
+    lastJob = job;
+    message.textContent = '';
     rememberJob(job);
+    showSteps(job);
     if (job.title) byId('title').textContent = job.title;
     if (job.status === 'ready') {
       renderJobProgress({stage:'Opening your tabs',status:'ready'});
@@ -400,6 +488,7 @@ export async function waitForJob(id, {signal, navigate = navigatePage} = {}) {
       return job;
     }
     if (job.status === 'failed') {
+      void requestDraft?.(job);
       byId('job-progress').hidden = true;
       message.textContent = typeof job.error === 'string' && job.error.trim() ? job.error.replaceAll('_', ' ') : 'Transcription failed.';
       edit.hidden = false;
@@ -422,8 +511,13 @@ export async function waitForJob(id, {signal, navigate = navigatePage} = {}) {
       return;
     }
     message.textContent = '';
-    renderJobProgress(job);
-    await new Promise(resolve => setTimeout(resolve, 3000));
+    if (job.stage !== previousStage || stageSince === undefined) {
+      previousStage = job.stage;
+      stageSince = Date.now();
+    }
+    renderJobProgress(job, Date.now() - stageSince);
+    if (job.status === 'processing') void requestDraft?.(job);
+    await pollDelay(3000, signal);
   }
 }
 
@@ -488,7 +582,7 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
         }
         if (current.status !== 'queued' && current.status !== 'processing') throw new Error('Could not confirm the job status.');
         status.textContent = current.stage || 'Checking the remaining fingerings…';
-        await new Promise(resolve => setTimeout(resolve, 3000));
+        await pollDelay(3000, signal);
       }
     } catch (error) {
       if (signal?.aborted) return;
