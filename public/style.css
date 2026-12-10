@@ -305,6 +305,8 @@ video:-webkit-full-screen{object-fit:contain;background:#171614}
 .step-estimates dd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:2px 0 0}
 .step-estimates dd b,.remote-actions small b{font-weight:600}
 .step-estimates dd span{color:var(--muted)}
+.step-estimates .accuracy-impact{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px}
+.step-estimates .accuracy-impact dd{margin:0;font-weight:600}
 .remote-actions small{display:flex;justify-content:center;gap:2px 6px;flex-wrap:wrap;font-weight:400;font-size:12px;line-height:1.5}
 #remote-limit-note{font-size:12px;color:var(--muted);margin:0 0 8px}
 .remote-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}

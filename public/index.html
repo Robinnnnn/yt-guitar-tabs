@@ -141,6 +141,7 @@
         <dl class="step-estimates">
           <div><dt>15 sec preview</dt><dd><b id="prepare-preview-time">—</b><span id="prepare-preview-cost">—</span></dd></div>
           <div><dt>Full track</dt><dd><b id="prepare-full-time">—</b><span id="prepare-full-cost">—</span></dd></div>
+          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>Playback sync only</dd></div>
         </dl>
       </li>
       <li id="plan-detect">
@@ -149,26 +150,29 @@
         <dl class="step-estimates">
           <div><dt>15 sec preview</dt><dd><b id="detect-preview-time">—</b><span id="detect-preview-cost">—</span></dd></div>
           <div><dt>Full track</dt><dd><b id="detect-full-time">—</b><span id="detect-full-cost">—</span></dd></div>
+          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>Baseline · 62/93 on the correct string and fret</dd></div>
         </dl>
       </li>
       <li id="plan-gemini">
         <label><input id="plan-primary" type="checkbox" checked>Check fingerings on video</label><small class="skip-label">Skipped</small>
-        <p>Gemini Decisions 1 flags other possible fingerings. Skip it to use the audio-based tab alone.</p>
+        <p>Gemini Decisions 1 flags alternate fingerings in the video.</p>
         <dl class="step-estimates">
           <div><dt>15 sec preview</dt><dd><b id="gemini-preview-time">—</b><span id="gemini-preview-cost">—</span></dd></div>
           <div><dt>Full track</dt><dd><b id="gemini-full-time">—</b><span id="gemini-full-cost">—</span></dd></div>
+          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>+0 percentage points alone · suggestions only</dd></div>
         </dl>
       </li>
       <li id="plan-glm">
         <label><input id="plan-secondary" type="checkbox" checked>Resolve disputed frets</label><small class="skip-label">Skipped</small>
-        <p>GLM 5.3 Flash can correct disputed frets. Skipping it left fingering accuracy unchanged on 93 notes checked against two performers’ scores.</p>
+        <p>GLM 5.3 Flash can apply a correction when both reviewers agree.</p>
         <dl class="step-estimates">
           <div><dt>15 sec preview</dt><dd><b id="glm-preview-time">—</b><span id="glm-preview-cost">—</span></dd></div>
           <div><dt>Full track</dt><dd><b id="glm-full-time">—</b><span id="glm-full-cost">—</span></dd></div>
+          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>+0 percentage points observed · 62/93 before and after</dd></div>
         </dl>
       </li>
     </ol>
-    <p class="charge-note">Each step shows the time and cost it would add. Estimates come from past runs and vary with note density and model queues.</p>
+    <p class="charge-note">Accuracy compares string and fret against two performers’ scores on 93 aligned notes. The gain for a new video is unknown. Time and cost vary with note density and model queues.</p>
     <p id="remote-limit-note" hidden></p>
     <div class="remote-actions">
       <button id="generate-preview" form="generation-form" type="submit" value="preview" aria-describedby="total-preview-time estimate-preview"><span>15 sec preview</span><small><b id="total-preview-time">—</b><span id="estimate-preview">—</span></small></button>
