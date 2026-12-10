@@ -15,6 +15,8 @@ We replayed three completed transcriptions without additional inference. First w
 
 For the 222 notes played on open strings in the reference arrangement, the released rule agreed on 207 and the replay on 192. Notes were matched one-to-one by MIDI pitch and onset within 60 ms. These comparisons measure agreement with a previously published tab. Independent verification of the performed strings would be needed to measure accuracy.
 
+An exploratory replay used only Gemini Decisions 1 across all attacks, retained the released 50% probability and 10-point lead thresholds, and enforced the same physical constraints. Agreement was 181/266, 388/553 and 785/968 in the table’s recording order. This gained six reference matches overall (1,354 versus 1,348) while losing 11 on the Nocturne. The three recordings give mixed evidence for simplifying the review pipeline.
+
 ## Cropping around the hand
 
 An independent observer inspected two previously unused performances. We froze 13 attack times from audio, kept the released candidate options, and sent GLM the same three source frames per attack in two forms. One showed the whole camera view. The other showed a native-resolution crop centered on automatically detected fingertips. The observer recorded the visible fret range before seeing the predictions.
@@ -38,7 +40,7 @@ Run `python3 scripts/detect-camera-cuts.py performance.mp4` with FFmpeg on the p
 
 For a small test with known positions, we used the first nine consecutive attacks in an electric alternate-picking exercise. We fixed the sample before reading the positions. The exercise score specifies strings and frets, and its pitches and finger movements were checked against the same recorded take. All nine reference placements appeared among the three candidates. The two reviewers received identical images, pitches and choices. The audio mapper matched 3/9. Applying GLM alone with the usual pitch and ringing checks matched 2/9. The two-reviewer rule kept the original 3/9. Gemini Decisions 1’s top choice by itself matched 8/9. These nine attacks repeat three frets on two strings. The 18 research calls reported $0.02682. [Exercise release and license](https://zenodo.org/records/10075352)
 
-We then added thin, unnumbered fret-wire lines to the same input images and kept the Decisions prompt fixed. A fret wrap hid the nut, so the detector withheld absolute fret numbers. Decisions matched 5/9 with the lines and 8/9 on the original frames. The additional nine responses reported $0.004113. On another recording the prototype mistook a clothing pattern for fret wires. We kept this overlay experimental.
+We then added thin, unnumbered fret-wire lines to the same input images and kept the Decisions prompt fixed. A fret wrap hid the nut, so the detector withheld absolute fret numbers. Decisions matched 5/9 with the lines and 8/9 on the original frames. The additional nine responses cost $0.004113. All 27 research receipt IDs from this exercise matched independent provider generation records, totaling $0.030932726. On another recording the prototype mistook a clothing pattern for fret wires. We kept this overlay experimental.
 
 ## Can the sound distinguish the string?
 
