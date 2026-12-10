@@ -21,8 +21,8 @@
 <text x="44" y="573" font-family="Arial, sans-serif" font-weight="600" font-size="15" fill="#656079">EXPERIMENTS</text>
 <text x="44" y="623" font-family="Georgia, serif" font-weight="400" font-size="26" fill="#232a28">Fret ruler · interactive alpha</text>
 <text x="44" y="657" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">Find the nut and wires in multiple frames. Track only within a camera shot.</text>
-<text x="44" y="685" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">38/38 displayed fret labels matched; a ruler appeared in 10/68 sampled frames.</text>
+<text x="44" y="685" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">All 38 displayed fret labels matched. The ruler appeared in 10 of 68 frames.</text>
 <text x="44" y="750" font-family="Georgia, serif" font-weight="400" font-size="26" fill="#232a28">Selective second reviews · paid test</text>
 <text x="44" y="784" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">Send disputes that can change the tab, plus passage spot checks.</text>
-<text x="44" y="812" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">5 vs 48 second reviews. Same export, $0.02149 vs $0.18963 on one clip.</text>
+<text x="44" y="812" font-family="Arial, sans-serif" font-weight="400" font-size="18" fill="#232a28">10 vs 79 second reviews. Same exports on two clips, $0.07460 vs $0.37657.</text>
 </svg>
