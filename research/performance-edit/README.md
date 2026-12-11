@@ -73,7 +73,7 @@ Sanel Redzic played in drop D. The primary test supplied its known tuning equall
 
 The eight primary clips contain 70.5 seconds of recording. The completed Neon passes cost $3.47974 combined. Decisions 1 cost $0.01289 for the primary Astra packets. Astra ran through chat with no itemized API fee. Six minutes 17 seconds elapsed between its first timed artifact and final edits across those eight clips. Clip preparation and GAPS detection are separate from that Astra interval. Neon wall times include local media preparation and one successful request per clip. Requests ran concurrently. These measurements do not predict the cost or latency of a full song.
 
-OpenRouter generation metadata independently confirmed the costs for all nine completed Neon requests and all 174 Decisions 1 requests, including the standard-tuning control. Five earlier Neon requests on the showcase clips lost their connections before producing saved receipts; the figures above cover successful passes. Billing for those interrupted attempts is unknown. No edits from those attempts entered the scoring.
+OpenRouter generation metadata independently confirmed the costs for all nine completed Neon requests and all 174 Decisions 1 requests, including the standard-tuning control. Five earlier Neon requests on the showcase clips lost their connections before producing saved receipts. The figures above cover successful passes. Billing for those interrupted attempts is unknown. No edits from those attempts entered the scoring.
 
 ## Reproduce the trial
 
@@ -87,4 +87,4 @@ python apply_edits.py --manifest manifest.json --runs trial/runs --output trial/
 python score_pass.py manifest.json reference-dir trial/exports trial/results.json
 ```
 
-For the through-chat workflow, generate timed frames and Decisions 1 readings using packet.py. Add the locally computed acoustic measurements from review.py to each packet and use the [blind reviewer instructions](astra-instructions.txt). Supply the resulting edits to the same exporter. The exporter preserves separate struck notes in the text tab and MIDI; the GP5 uses a quantized notation grid.
+For the through-chat workflow, run `python packet.py manifest.json trial/packets`. This prepares timed frames, acoustic measurements and Decisions 1 readings. Only Decisions 1 requires paid requests in this step. Supply the packet to Astra with the [blind reviewer instructions](astra-instructions.txt). Supply the resulting edits to the same exporter. The exporter preserves separate struck notes in the text tab and MIDI. The GP5 uses a quantized notation grid.

@@ -6,9 +6,12 @@ import json
 from pathlib import Path
 import runpy
 import subprocess
+from tempfile import TemporaryDirectory
 from time import monotonic
 
 from PIL import Image, ImageDraw
+
+from review import media_parts
 
 HERE = Path(__file__).resolve().parent
 LOCATOR = runpy.run_path(str(HERE.parent / 'phrase-position/blind.py'))
@@ -58,6 +61,10 @@ def prepare(row, root):
             pen.text((x+4,y+4),f'{t:.3f} s',fill='white')
             sheet.paste(img,(x,y+25))
         sheet.save(folder/f'sheet-{i//6:02}.jpg',quality=88)
+    # Share the exact acoustic evidence between workflows. media_parts runs locally.
+    with TemporaryDirectory() as work:
+        _, facts = media_parts(row, Path(work))
+        save(folder / 'acoustics.json', facts)
     receipt_dir=root.parent/'position-receipts'/row['id']
     LOCATOR['run'](Path(row['video']),folder/'draft.json',receipt_dir,12)
     votes=json.loads((receipt_dir/'positions.json').read_bytes())
