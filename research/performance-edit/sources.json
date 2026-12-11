@@ -1,0 +1,170 @@
+{
+  "gapsRelease": "https://huggingface.co/datasets/xavriley/GAPS/tree/b4c89a33a639c7ae903e74102dfbb3e147e1417f",
+  "gapsPaper": "https://arxiv.org/html/2408.08653v1#S3.SS4",
+  "selection": "Three official test recordings with distinct performers absent from the previous holdout cohort and earlier local fingering manifests. Recordings and window rule frozen before scoring. Nine seconds starting 0.25 s before the first released MIDI onset, rounded down to the preceding tenth of a second.",
+  "clock": "Three waveform comparisons per source verified a zero offset between original video audio and released WAV. A six-second cross-correlation against each exported clip measured 7.5 ms of audio encoding offset. Each AAC stream starts at local zero.",
+  "reference": "All released MIDI note-ons in each window supply the pitch/time denominator. For positions, expand written repeats, compare played versus written bars independently, require bar F1 >= 0.64, and pair a MIDI onset one-to-one to an identical written pitch within 350 ms. Omit conflicting fingerings within 600 ms. All position labels satisfy tuning + fret = sounding pitch.",
+  "interpretation": "The GAPS authors did not verify the written fingerings against the players. Unmatched attacks measure disagreement with a score-derived reference and can include performance additions or timing differences. The intersecting TAB bars have fret and string information only, without harmonic touch labels. No clip establishes physically verified spurious attacks or harmonic touch.",
+  "production": {
+    "checkpointSha256": "94a7c936ec9fde83686d29007dc256274384e832739cadece39e92cee3b69a7e",
+    "decoderRevision": "7568dc7f78b625e40cf9776e2806d164006610e3",
+    "tabSessionCommit": "24f243ae7a9067e4fb24aed1ff76063cfa9e2f5b",
+    "frets": 22
+  },
+  "players": [
+    {
+      "id": "q17",
+      "performer": "Sanel Redzic",
+      "title": "J. S. Bach - Sarabande BWV 997 - played by Sanel Redzic on a  2019 Solveig Kirschner guitar",
+      "originalPerformance": "https://www.youtube.com/watch?v=ehaP6DHP1l8",
+      "gapsRecord": "263_cw1wc",
+      "split": "test",
+      "cropStartSeconds": 8.1,
+      "durationSeconds": 9,
+      "tuningHighToLow": [
+        64,
+        59,
+        55,
+        50,
+        45,
+        38
+      ],
+      "capo": 0,
+      "referenceLocalSeconds": "released MIDI seconds - cropStartSeconds + 0.0075",
+      "clipAudioCorrelation": 0.999856,
+      "firstDisplayedFrameSeconds": 0.04,
+      "midiAttacks": 23,
+      "assignedScorePositions": 22,
+      "acceptedWrittenBars": [
+        1,
+        2
+      ],
+      "rejectedWrittenBars": [],
+      "baselineEvents": 14,
+      "baselineNotes": 23,
+      "gapsFilesSha256": {
+        "source.mid": "847484efac1a767d74314ecee52ee644480d6d79007c881d6852d29a38d45faf",
+        "source.xml": "219f33fbb335276ee425c335791b2100fd8ce06c17818a0c3ba674cf33c7c3ce",
+        "source.json": "db1e6f725194894ab1ed39bd56e3a507ae7173024493183aecb44be3353a649a",
+        "source.wav": "2ebf2380a026ff88b9b9523feed8e7377c12134972554e47b66037b0d90ac3db",
+        "source.mp4": "df9214da8260c7dcd15c891717fc19c7e0f911f986d646879b0238a58a0da1ff"
+      },
+      "derivedSha256": {
+        "video": "3d3689c3121dd8aa557f1bac918bb92f379591550a7b91a31b0be560976c2f04",
+        "score": "083f54f9a025fda09171c34f1959aa920c48da1f9630439dacbd940e49287ea7",
+        "midiAttacks": "9aa4cbef62a485eaa5abf23559ba1cf5b7c3345f672e67d6778a191598708b3f",
+        "scorePositions": "73447c94055511ba40fd55bd355ad01e22c25828c6d2eb68caee057c7a2418f3"
+      }
+    },
+    {
+      "id": "q42",
+      "performer": "Thu Le",
+      "title": "Andante in D minor | Etude 24 | Napoleon Coste | Thu Le Classical Guitar",
+      "originalPerformance": "https://www.youtube.com/watch?v=-wv-xf05KE0",
+      "gapsRecord": "270_Jw1wc",
+      "split": "test",
+      "cropStartSeconds": 9.0,
+      "durationSeconds": 9,
+      "tuningHighToLow": [
+        64,
+        59,
+        55,
+        50,
+        45,
+        40
+      ],
+      "capo": 0,
+      "referenceLocalSeconds": "released MIDI seconds - cropStartSeconds + 0.0075",
+      "clipAudioCorrelation": 0.999941,
+      "firstDisplayedFrameSeconds": 0.0,
+      "midiAttacks": 38,
+      "assignedScorePositions": 37,
+      "acceptedWrittenBars": [
+        2,
+        3,
+        4
+      ],
+      "rejectedWrittenBars": [
+        1
+      ],
+      "baselineEvents": 33,
+      "baselineNotes": 40,
+      "gapsFilesSha256": {
+        "source.mid": "624929e2fd3251b1e9078874ed417ac0f245c3ea8814a5df826efdb8e1116b2e",
+        "source.xml": "6dd94c6b34988f1c5cba426f2fb977bfe31290273c27609c23a3f78f86b35e63",
+        "source.json": "2a1405a7eabcfbcbf59e80d16a4794980176f9eb48ca843862df61a72ff446e7",
+        "source.wav": "e4ec249bd3909795e6dfb07e8d2bb7240574b2aaf39eb911bab448a3c659c009",
+        "source.mp4": "ef6736c4314922be15363a58569e7a4b703e2c9bd7b02f7b5710222c9b0f9a8e"
+      },
+      "derivedSha256": {
+        "video": "b4f499b2c340cef775edcf4d6f982417f359da5cf515e3d042b932697fc41278",
+        "score": "66936feab99f6061eebf99209cdbd9c513c5246c43c90577efc2ee26c198d42d",
+        "midiAttacks": "640e048ebcf3736fe7c01f28350555983fcf653e58ef1f79cfd783134c46e28c",
+        "scorePositions": "d694b6fe4025155948a3ab6f1c3802e6a066994aa8e7194509e7aab3b3907385"
+      }
+    },
+    {
+      "id": "q68",
+      "performer": "Damien Kelly",
+      "title": "El viaje (Astor Piazzolla arr. Gary Ryan) | Trinity College London Classical Guitar Grade 6",
+      "originalPerformance": "https://www.youtube.com/watch?v=EGKKyAVJ27U",
+      "gapsRecord": "294_BSswc",
+      "split": "test",
+      "cropStartSeconds": 0.5,
+      "durationSeconds": 9,
+      "tuningHighToLow": [
+        64,
+        59,
+        55,
+        50,
+        45,
+        40
+      ],
+      "capo": 0,
+      "referenceLocalSeconds": "released MIDI seconds - cropStartSeconds + 0.0075",
+      "clipAudioCorrelation": 0.999826,
+      "firstDisplayedFrameSeconds": 0.0,
+      "midiAttacks": 34,
+      "assignedScorePositions": 34,
+      "acceptedWrittenBars": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejectedWrittenBars": [],
+      "baselineEvents": 18,
+      "baselineNotes": 34,
+      "gapsFilesSha256": {
+        "source.mid": "263585f04125ac817e39ee31b67e6bb18b4890dc594c6e6efb9ee37c93b5a727",
+        "source.xml": "b22b916eeb99173dc5870a9648f4d4a0dfc2823ae5bd085c87aba0463c03242d",
+        "source.json": "2872497b1ae8791f4dec2b4a3009e19ac88253cbc6b682e6056ffb055fcaf0e2",
+        "source.wav": "8cb6b7a761db18fd0fb8e1340a96d03dcfad93e23d541dd67d68ffa5bbeca070",
+        "source.mp4": "11dde428f3a70cd7246c80fb36ef1a38842594ed576eed3694dd8e767f049520"
+      },
+      "derivedSha256": {
+        "video": "7cf58a108fb4eb8602b77b01d8acd987faed4947fb5638481180669391995a58",
+        "score": "1c33f938741efaf62174d1434251352669e185d6e7b366eb464b253fe8b48bd2",
+        "midiAttacks": "ec9d742c8df0595fee6e2cb3f83cb04ff28ed8c6a4dcd8a2ba79bdbb291edd10",
+        "scorePositions": "ad04171a618537c3ed7c15b48e63c2e3694d762c5b70ea4175ec8a0d41f05a0a"
+      }
+    }
+  ],
+  "standardTuningSensitivity": {
+    "id": "z50",
+    "sameRecordingAs": "q17",
+    "purpose": "Sensitivity to production default tuning on the same Drop D performance. Excluded from the three-performer count.",
+    "tuningHighToLow": [
+      64,
+      59,
+      55,
+      50,
+      45,
+      40
+    ],
+    "scoreSha256": "99fa4f1409df54fd8ad0a102602e15da774bed297fd2abfb02f72e8a70afed03",
+    "videoSha256": "3d3689c3121dd8aa557f1bac918bb92f379591550a7b91a31b0be560976c2f04",
+    "baselineEvents": 14,
+    "baselineNotes": 23
+  }
+}
