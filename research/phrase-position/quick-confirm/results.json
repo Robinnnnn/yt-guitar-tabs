@@ -1,0 +1,330 @@
+{
+  "protocol": {
+    "rule": "fcb15b54472d949e0aa780edbc7a58c80bbce9ab7917d1448144ae6782ef325b",
+    "mode": "dense",
+    "inputs": {
+      "t01": "13fe10b0d7a2a197ef1297df29c9f8c28bc7cef3e8e3775c74bf6d99719f218c",
+      "t02": "c5cbaf474f772029753497c2f0eebb27b634aca32850c31b87667c1286ba9138",
+      "t03": "9e23a82eeadd45249c6c0168cff3ee2e4300607b105e547791d9e521881cf223",
+      "t04": "4fb506ab19fe4731f6c93b192cbd4a79603b2beac31a5f898512e63972a09277",
+      "t05": "d44d30d77aca9893edeac10fa707b96405b1821baa9cb90a650f90180a6304ef",
+      "t06": "275faba0f9b62110a7724dc57f88f1a413dd812ac0903ee1352b1525bda46e66"
+    }
+  },
+  "exportLocks": {
+    "t01": {
+      "score.json": "89af4022f5b8dc12f5a575eb0fb7cae259a279343d6dac68d2bd5421e376b13e",
+      "positions.json": "ba2e9b95b428c3906172ce5f2ceaae615796bf49f762bf75001dfc095518df43",
+      "requests.json": "1f53c888a6f832a5ab8f1e7dc3d6d596254e45aae87f8cb827fae3703f1b576e",
+      "performance.mid": "c0ffda565011ec969cf950068851614cfb6b72c87bb1326e9e1c4992e0f5e90c",
+      "tab.gp5": "1ed60ac5d059f9c8e42df937f2fdcd742ad5f3fef9bd1f4317cb3d59ec036b39",
+      "tab.txt": "6868eb49f78101fc3cd6357943999759c8b4127af5db69be094b302c7c0a3a59"
+    },
+    "t02": {
+      "score.json": "7377d5fa6feead1e1c0f2632861b9ed8473c70117a372f5f059188916c16a9c5",
+      "positions.json": "296f11825ab54b7dfdaa02b8aa9daea72d902aa33b07a6d4e225e20c0dea4c33",
+      "requests.json": "4acf0fbc02005af91f8c508b5225e328a62d2196d3f4b25e19d84c52bea1b300",
+      "performance.mid": "d72cddb1f4febe8b0c9a163af160be6adba4b7314ef8dec88c5e4b80154517b5",
+      "tab.gp5": "0e40459ca94bf1630623cb8e532f1e10a27efa28640677333d7e324a7e6433f8",
+      "tab.txt": "894d88231b7aaa350043e39168be86cd0bebbe525918e8856969fd40a89b3e52"
+    },
+    "t03": {
+      "score.json": "427a0cc0523b0f7850d2e40f07dc61587c52000f320b96113c35e79a60f2396d",
+      "positions.json": "7cf5aedaeee08efa6b684f367482a264c2bc5f058bed0f443e3a4e62238317da",
+      "requests.json": "dd823895d79ba7f4a99a80697c30d904eda16a531a46e2ababfc0ad60aad3a30",
+      "performance.mid": "21f355a91df7bf7684419600301eee28f8493b8c59dba9dd2af58218a47c67ad",
+      "tab.gp5": "9caa1ea8de190717ddba8d43614b1630f94063fed41b18890e823bdb5b613170",
+      "tab.txt": "9c9cf9add4c03c52f8702575d90ed0ec7adb441b3468d16e237c859695a6f4cc"
+    },
+    "t04": {
+      "score.json": "052cb4b0828fd743ed2c09feb4bc88e4d9231195b1be4a6a5d7a7b67caa5632d",
+      "positions.json": "41e7d25466cac250adfd65e6b2f070b6818bbb14088f69289f1657496451684e",
+      "requests.json": "dbfb1be67c9634789076c90be828c11ae4c5f44e484ce40bfb05e00a334532d8",
+      "performance.mid": "c790069f30e6b87d872f47f5445cf9df37a89b88f893c2eb6eb39de2249c7c6e",
+      "tab.gp5": "a25601c02e302f929a0e1c03d30de4b86fe7006cadc38f590561f3436f0d891d",
+      "tab.txt": "3b401c108e26ad9c696f2c070692de3b98e315c7a3f4d4004a95ff61db700763"
+    },
+    "t05": {
+      "score.json": "893e1b5dbfb65d7d2b8c8e794e529b68e0a6fc0accf60a478cdcfdac3559086e",
+      "positions.json": "a6d678ebc4f239711008e1a5132df8873a43ec512552e875120ff2dbae8e7b27",
+      "requests.json": "e828577c8e1bb1ae37e07f751507b8d297d6e6f9130ea5101a4801c8caa1e833",
+      "performance.mid": "3e9d2c0ef39fe14873dd8e84b44f787f875586c5000c0b1ca60972c72163713b",
+      "tab.gp5": "99022a586c8677331823fa3d928c34da0fc678339e955358fd16c2767107ea4c",
+      "tab.txt": "7ed5123834ff55823738ce6522a7238473cfaf623eddde9f85a3c4e6ad2fa985"
+    },
+    "t06": {
+      "score.json": "cb2188ea992a00e0d6f37a3b600f7a38e529bc4b2b16ef1b2fecf7b90e36cd38",
+      "positions.json": "b815919588a00f5d8bf4c6e885b7bf0c1af3f0d8a175a74359c2b633f45a70ec",
+      "requests.json": "cc406bb869debad9818671ccc367abf7692db70cb90c70dcdbd3f19cbc56625c",
+      "performance.mid": "2574adc96fcc0d966dfff66213221bee65b9a55dffc0a3ab79726917d261c292",
+      "tab.gp5": "2a1d000433a55d1e185201a189f420225548d53ff9f45e2af2b08a1d21bb79e0",
+      "tab.txt": "c6fd35185bd04ee4a8bb2dd080477ebd2c1bf9cbb03713d02a0fe5505de08217"
+    }
+  },
+  "recordings": [
+    {
+      "key": "t01",
+      "aligned": 265,
+      "targetOpen": 98,
+      "timing": {
+        "mediaSeconds": 3.361462083994411,
+        "queryWallSeconds": 3.29216324997833,
+        "solveAndExportSeconds": 0.0851757499622181,
+        "wallSeconds": 10.489735000010114,
+        "freshClips": 10,
+        "cachedRequests": 0,
+        "actualUSD": 0.0033267000000000006,
+        "requests": 21,
+        "questions": 190,
+        "retryErrors": 0
+      },
+      "answered": 190,
+      "audio": {
+        "match": 222,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 82
+      },
+      "perAttack": {
+        "match": 219,
+        "fixed": 0,
+        "spoiled": 3,
+        "openMatches": 82
+      },
+      "quick": {
+        "match": 221,
+        "fixed": 0,
+        "spoiled": 1,
+        "openMatches": 82
+      },
+      "performer": "Samantha Muir",
+      "sourceId": "cyjunHJRjk0",
+      "sourceWindowSeconds": [
+        26,
+        86
+      ],
+      "referenceSHA256": "c4460c10955bcb756b5ac1969c6c91fee6f27e34384d16842998f60d416a8379",
+      "frozenInputSha256": "13fe10b0d7a2a197ef1297df29c9f8c28bc7cef3e8e3775c74bf6d99719f218c"
+    },
+    {
+      "key": "t02",
+      "aligned": 364,
+      "targetOpen": 117,
+      "timing": {
+        "mediaSeconds": 2.218698790995404,
+        "queryWallSeconds": 2.9928380419733003,
+        "solveAndExportSeconds": 0.12409762502647936,
+        "wallSeconds": 6.688220792042557,
+        "freshClips": 10,
+        "cachedRequests": 0,
+        "actualUSD": 0.0038341,
+        "requests": 23,
+        "questions": 230,
+        "retryErrors": 0
+      },
+      "answered": 230,
+      "audio": {
+        "match": 352,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 113
+      },
+      "perAttack": {
+        "match": 352,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 113
+      },
+      "quick": {
+        "match": 352,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 113
+      },
+      "performer": "Svetlana Alshanskaya",
+      "sourceId": "Af9K7oh_wME",
+      "sourceWindowSeconds": [
+        21,
+        81
+      ],
+      "referenceSHA256": "51c2aa6d3abee07a1fec2b4ea3bd8b67f0fbe2a7f08caf95b65ed0cd59f73031",
+      "frozenInputSha256": "c5cbaf474f772029753497c2f0eebb27b634aca32850c31b87667c1286ba9138"
+    },
+    {
+      "key": "t03",
+      "aligned": 407,
+      "targetOpen": 96,
+      "timing": {
+        "mediaSeconds": 1.8907522920053452,
+        "queryWallSeconds": 3.4866271250066347,
+        "solveAndExportSeconds": 0.10884520900435746,
+        "wallSeconds": 7.171405208995566,
+        "freshClips": 10,
+        "cachedRequests": 0,
+        "actualUSD": 0.006237500000000004,
+        "requests": 37,
+        "questions": 378,
+        "retryErrors": 0
+      },
+      "answered": 378,
+      "audio": {
+        "match": 321,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 93
+      },
+      "perAttack": {
+        "match": 322,
+        "fixed": 1,
+        "spoiled": 0,
+        "openMatches": 93
+      },
+      "quick": {
+        "match": 328,
+        "fixed": 7,
+        "spoiled": 0,
+        "openMatches": 93
+      },
+      "performer": "Seth Chiow",
+      "sourceId": "4VJuIy5oQZA",
+      "sourceWindowSeconds": [
+        22,
+        82
+      ],
+      "referenceSHA256": "1fb15be726c58f33893d9e8df8c09e95fbcf3a3bb5729f05ae36acace6a57ba4",
+      "frozenInputSha256": "9e23a82eeadd45249c6c0168cff3ee2e4300607b105e547791d9e521881cf223"
+    },
+    {
+      "key": "t04",
+      "aligned": 59,
+      "targetOpen": 5,
+      "timing": {
+        "mediaSeconds": 0.37990345899015665,
+        "queryWallSeconds": 2.174575790995732,
+        "solveAndExportSeconds": 0.07351600000401959,
+        "wallSeconds": 4.321924666000996,
+        "freshClips": 10,
+        "cachedRequests": 0,
+        "actualUSD": 0.0024415,
+        "requests": 17,
+        "questions": 129,
+        "retryErrors": 0
+      },
+      "answered": 81,
+      "audio": {
+        "match": 43,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 4
+      },
+      "perAttack": {
+        "match": 44,
+        "fixed": 1,
+        "spoiled": 0,
+        "openMatches": 4
+      },
+      "quick": {
+        "match": 44,
+        "fixed": 1,
+        "spoiled": 0,
+        "openMatches": 4
+      },
+      "performer": "David Russell",
+      "sourceId": "lRdm5xQtrbU",
+      "sourceWindowSeconds": [
+        21,
+        81
+      ],
+      "referenceSHA256": "b0424001e6480967e2110179026f587e2c7a67a232feb1f2d6346df5e4026587",
+      "frozenInputSha256": "4fb506ab19fe4731f6c93b192cbd4a79603b2beac31a5f898512e63972a09277"
+    },
+    {
+      "key": "t05",
+      "aligned": 184,
+      "targetOpen": 54,
+      "timing": {
+        "mediaSeconds": 2.887278999958653,
+        "queryWallSeconds": 2.574452792003285,
+        "solveAndExportSeconds": 0.08769904100336134,
+        "wallSeconds": 7.989872667007148,
+        "freshClips": 10,
+        "cachedRequests": 0,
+        "actualUSD": 0.0025903000000000002,
+        "requests": 17,
+        "questions": 142,
+        "retryErrors": 0
+      },
+      "answered": 116,
+      "audio": {
+        "match": 133,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 48
+      },
+      "perAttack": {
+        "match": 141,
+        "fixed": 11,
+        "spoiled": 3,
+        "openMatches": 48
+      },
+      "quick": {
+        "match": 137,
+        "fixed": 7,
+        "spoiled": 3,
+        "openMatches": 48
+      },
+      "performer": "Ingrid Riollot",
+      "sourceId": "cePPF47Etfs",
+      "sourceWindowSeconds": [
+        27,
+        87
+      ],
+      "referenceSHA256": "bdfde6d8d2d3650f07dd4853073e4eeeb7b798da24d0ea398394a70770d35fec",
+      "frozenInputSha256": "d44d30d77aca9893edeac10fa707b96405b1821baa9cb90a650f90180a6304ef"
+    },
+    {
+      "key": "t06",
+      "aligned": 165,
+      "targetOpen": 23,
+      "timing": {
+        "mediaSeconds": 1.474802709009964,
+        "queryWallSeconds": 2.901998415996786,
+        "solveAndExportSeconds": 0.05892450001556426,
+        "wallSeconds": 5.933852375019342,
+        "freshClips": 10,
+        "cachedRequests": 0,
+        "actualUSD": 0.0030135999999999995,
+        "requests": 20,
+        "questions": 168,
+        "retryErrors": 0
+      },
+      "answered": 168,
+      "audio": {
+        "match": 124,
+        "fixed": 0,
+        "spoiled": 0,
+        "openMatches": 23
+      },
+      "perAttack": {
+        "match": 127,
+        "fixed": 7,
+        "spoiled": 4,
+        "openMatches": 23
+      },
+      "quick": {
+        "match": 126,
+        "fixed": 6,
+        "spoiled": 4,
+        "openMatches": 23
+      },
+      "performer": "Bob Hooper",
+      "sourceId": "qy8LyWaENrA",
+      "sourceWindowSeconds": [
+        20,
+        80
+      ],
+      "referenceSHA256": "ae99980c79a98bab508f43c9a1584dc0abd081ecaf560b2b425d67413a38c4f7",
+      "frozenInputSha256": "275faba0f9b62110a7724dc57f88f1a413dd812ac0903ee1352b1525bda46e66"
+    }
+  ]
+}
