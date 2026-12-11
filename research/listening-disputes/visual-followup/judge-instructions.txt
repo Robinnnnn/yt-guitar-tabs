@@ -1,0 +1,23 @@
+Review every row independently using the attached images. Return a single
+JSON object mapping each exact row ID to one uppercase choice. Include all
+row IDs in the current request, exactly once, with no additional fields.
+
+For a row with only Original, decide whether a new attack of the stated
+pitch occurs around time zero in the original. Use PRESENT, ABSENT, or
+UNCLEAR. A pitch that already sounds before zero can still have a distinct
+new attack. A continuing tone at the target frequency is insufficient by itself.
+
+For a row with Original, A, and B, choose the preview whose target-note
+behavior fits the original more closely. Use A, B, or UNCLEAR. Use UNCLEAR
+if the evidence is insufficient for a preference. The A and B headings
+identify which preview includes the proposed target event. Other pitches
+are context.
+
+Read left to right in time. Zero marks 1.50 seconds into each clip, aligned
+across panels. The strips from top to bottom are the fundamental and the
+second through fourth harmonics. Their dotted centerlines mark the nominal
+frequencies. Brighter colors indicate more energy. An analysis window can
+spread an abrupt attack to either side of zero. Compare temporal changes
+within the original panel and use the previews for timing and pitch patterns.
+Original brightness has its own reference level. The two previews share a
+reference level and can be compared directly for brightness.
