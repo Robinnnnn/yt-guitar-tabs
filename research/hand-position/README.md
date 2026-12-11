@@ -8,6 +8,8 @@ We could check **101 notes** where the software heard the same pitch at about th
 
 On the two Palm Bay excerpts, sound alone and both automatic video methods each got **9 of the 20 fingerings** to agree with the reference. An earlier test got 12 when a person marked the fretboard once per take. That test also used a different rule for choosing between fingerings. The automatic results so far do not justify turning on video-based edits for every performance. [Earlier experiment](../selective-review.md#can-the-footage-place-the-hand)
 
+A follow-up watched the picking hand on seven different guitarists. The additional check fixed zero fingerings and introduced zero mistakes. [Picking-hand results](../picking-hand/README.md)
+
 ## Which fingerings changed?
 
 “Correct” here means the exported tab gives the same string and fret as the reference tab. A fix changes a wrong fingering to the reference position. A new mistake changes a previously correct fingering to a different position.
