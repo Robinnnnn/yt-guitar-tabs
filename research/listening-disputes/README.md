@@ -52,3 +52,5 @@ All ten models together returned **1,038 responses**. OpenRouter reported a tota
 The main scores cover five acoustic guitarists and one electric guitarist. The separate Sky Guitar lesson cases use the performer's published arrangement with timing checked against the recording. The Nocturne example has no independent answer. Neither contributes to the pickup totals. [Recordings, inputs and playable controls](methods.md) · [Counts for every recording and method](tables.md) · [Costs and runtime](billing.md) · [Frozen protocol](protocol.md)
 
 To reproduce the scores without API calls, download [the case labels and model choices](evidence.json) and [the scorer](score.py), then run `python3 score.py --evidence evidence.json --output scores`.
+
+A follow-up used a Codex subagent and Claude Opus 5.5 to judge pictures of the same guitar sounds. On the 42 reserved disputes, Sol got 31 right, Opus got 21, and GAPS alone got 36. [Sol and Opus follow-up](visual-followup/README.md)

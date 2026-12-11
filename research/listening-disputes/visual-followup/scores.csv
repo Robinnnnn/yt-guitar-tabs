@@ -1,0 +1,1025 @@
+sample,recording_or_group,model,rule,reference_clock,checked,gaps_correct,usable,fixed,spoiled,correct,both_clear,order_flips
+All 64,All recordings,GPT-6.2 Sol,direct,primary,64,52,51,5,15,42,58,0
+All 64,All recordings,GPT-6.2 Sol,comparison,primary,64,52,59,5,14,43,58,0
+All 64,All recordings,GPT-6.2 Sol,swapped,primary,64,52,58,5,14,43,58,0
+All 64,All recordings,GPT-6.2 Sol,agreement,primary,64,52,58,5,14,43,58,0
+All 64,All recordings,GPT-6.2 Sol,direct,raw,64,51,51,5,15,41,58,0
+All 64,All recordings,GPT-6.2 Sol,comparison,raw,64,51,59,6,13,44,58,0
+All 64,All recordings,GPT-6.2 Sol,swapped,raw,64,51,58,6,13,44,58,0
+All 64,All recordings,GPT-6.2 Sol,agreement,raw,64,51,58,6,13,44,58,0
+All 64,GuitarSet,GPT-6.2 Sol,direct,primary,30,26,25,1,10,17,30,0
+All 64,GuitarSet,GPT-6.2 Sol,comparison,primary,30,26,30,2,9,19,30,0
+All 64,GuitarSet,GPT-6.2 Sol,swapped,primary,30,26,30,2,9,19,30,0
+All 64,GuitarSet,GPT-6.2 Sol,agreement,primary,30,26,30,2,9,19,30,0
+All 64,GuitarSet,GPT-6.2 Sol,direct,raw,30,26,25,1,10,17,30,0
+All 64,GuitarSet,GPT-6.2 Sol,comparison,raw,30,26,30,2,9,19,30,0
+All 64,GuitarSet,GPT-6.2 Sol,swapped,raw,30,26,30,2,9,19,30,0
+All 64,GuitarSet,GPT-6.2 Sol,agreement,raw,30,26,30,2,9,19,30,0
+All 64,GuitarTECHS,GPT-6.2 Sol,direct,primary,34,26,26,4,5,25,28,0
+All 64,GuitarTECHS,GPT-6.2 Sol,comparison,primary,34,26,29,3,5,24,28,0
+All 64,GuitarTECHS,GPT-6.2 Sol,swapped,primary,34,26,28,3,5,24,28,0
+All 64,GuitarTECHS,GPT-6.2 Sol,agreement,primary,34,26,28,3,5,24,28,0
+All 64,GuitarTECHS,GPT-6.2 Sol,direct,raw,34,25,26,4,5,24,28,0
+All 64,GuitarTECHS,GPT-6.2 Sol,comparison,raw,34,25,29,4,4,25,28,0
+All 64,GuitarTECHS,GPT-6.2 Sol,swapped,raw,34,25,28,4,4,25,28,0
+All 64,GuitarTECHS,GPT-6.2 Sol,agreement,raw,34,25,28,4,4,25,28,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,direct,primary,6,5,6,1,2,4,6,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,comparison,primary,6,5,6,1,1,5,6,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,swapped,primary,6,5,6,1,1,5,6,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,agreement,primary,6,5,6,1,1,5,6,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,direct,raw,6,5,6,1,2,4,6,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,comparison,raw,6,5,6,1,1,5,6,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,swapped,raw,6,5,6,1,1,5,6,0
+All 64,00_BN1-129-Eb_comp,GPT-6.2 Sol,agreement,raw,6,5,6,1,1,5,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,direct,primary,6,4,6,0,1,3,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,comparison,primary,6,4,6,0,1,3,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,swapped,primary,6,4,6,0,1,3,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,agreement,primary,6,4,6,0,1,3,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,direct,raw,6,4,6,0,1,3,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,comparison,raw,6,4,6,0,1,3,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,swapped,raw,6,4,6,0,1,3,6,0
+All 64,02_BN3-154-E_solo,GPT-6.2 Sol,agreement,raw,6,4,6,0,1,3,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,direct,primary,6,6,5,0,3,3,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,comparison,primary,6,6,6,0,4,2,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,swapped,primary,6,6,6,0,4,2,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,agreement,primary,6,6,6,0,4,2,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,direct,raw,6,6,5,0,3,3,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,comparison,raw,6,6,6,0,4,2,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,swapped,raw,6,6,6,0,4,2,6,0
+All 64,03_BN2-131-B_comp,GPT-6.2 Sol,agreement,raw,6,6,6,0,4,2,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,direct,primary,6,5,3,0,3,2,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,comparison,primary,6,5,6,1,2,4,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,swapped,primary,6,5,6,1,2,4,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,agreement,primary,6,5,6,1,2,4,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,direct,raw,6,5,3,0,3,2,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,comparison,raw,6,5,6,1,2,4,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,swapped,raw,6,5,6,1,2,4,6,0
+All 64,04_BN3-119-G_solo,GPT-6.2 Sol,agreement,raw,6,5,6,1,2,4,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,direct,primary,6,6,5,0,1,5,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,comparison,primary,6,6,6,0,1,5,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,swapped,primary,6,6,6,0,1,5,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,agreement,primary,6,6,6,0,1,5,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,direct,raw,6,6,5,0,1,5,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,comparison,raw,6,6,6,0,1,5,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,swapped,raw,6,6,6,0,1,5,6,0
+All 64,05_BN2-131-B_comp,GPT-6.2 Sol,agreement,raw,6,6,6,0,1,5,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,direct,primary,6,5,5,1,1,5,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,comparison,primary,6,5,6,0,1,4,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,swapped,primary,6,5,6,0,1,4,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,agreement,primary,6,5,6,0,1,4,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,direct,raw,6,6,5,0,2,4,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,comparison,raw,6,6,6,0,1,5,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,swapped,raw,6,6,6,0,1,5,6,0
+All 64,GuitarTECHS_P3_01,GPT-6.2 Sol,agreement,raw,6,6,6,0,1,5,6,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,direct,primary,6,6,3,0,2,4,5,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,comparison,primary,6,6,5,0,2,4,5,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,swapped,primary,6,6,5,0,2,4,5,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,agreement,primary,6,6,5,0,2,4,5,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,direct,raw,6,6,3,0,2,4,5,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,comparison,raw,6,6,5,0,2,4,5,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,swapped,raw,6,6,5,0,2,4,5,0
+All 64,GuitarTECHS_P3_02,GPT-6.2 Sol,agreement,raw,6,6,5,0,2,4,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,direct,primary,5,4,2,1,0,5,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,comparison,primary,5,4,5,1,0,5,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,swapped,primary,5,4,5,1,0,5,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,agreement,primary,5,4,5,1,0,5,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,direct,raw,5,3,2,1,0,4,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,comparison,raw,5,3,5,1,0,4,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,swapped,raw,5,3,5,1,0,4,5,0
+All 64,GuitarTECHS_P3_03,GPT-6.2 Sol,agreement,raw,5,3,5,1,0,4,5,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,direct,primary,6,5,6,1,1,5,3,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,comparison,primary,6,5,4,1,1,5,3,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,swapped,primary,6,5,3,1,1,5,3,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,agreement,primary,6,5,3,1,1,5,3,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,direct,raw,6,5,6,1,1,5,3,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,comparison,raw,6,5,4,1,1,5,3,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,swapped,raw,6,5,3,1,1,5,3,0
+All 64,GuitarTECHS_P3_04,GPT-6.2 Sol,agreement,raw,6,5,3,1,1,5,3,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,direct,primary,5,3,4,0,1,2,5,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,comparison,primary,5,3,5,1,1,3,5,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,swapped,primary,5,3,5,1,1,3,5,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,agreement,primary,5,3,5,1,1,3,5,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,direct,raw,5,2,4,1,0,3,5,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,comparison,raw,5,2,5,2,0,4,5,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,swapped,raw,5,2,5,2,0,4,5,0
+All 64,GuitarTECHS_P3_05,GPT-6.2 Sol,agreement,raw,5,2,5,2,0,4,5,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,direct,primary,6,3,6,1,0,4,4,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,comparison,primary,6,3,4,0,0,3,4,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,swapped,primary,6,3,4,0,0,3,4,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,agreement,primary,6,3,4,0,0,3,4,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,direct,raw,6,3,6,1,0,4,4,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,comparison,raw,6,3,4,0,0,3,4,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,swapped,raw,6,3,4,0,0,3,4,0
+All 64,GuitarTECHS_P3_06,GPT-6.2 Sol,agreement,raw,6,3,4,0,0,3,4,0
+Initial 22,All recordings,GPT-6.2 Sol,direct,primary,22,16,18,3,6,13,21,0
+Initial 22,All recordings,GPT-6.2 Sol,comparison,primary,22,16,21,2,6,12,21,0
+Initial 22,All recordings,GPT-6.2 Sol,swapped,primary,22,16,21,2,6,12,21,0
+Initial 22,All recordings,GPT-6.2 Sol,agreement,primary,22,16,21,2,6,12,21,0
+Initial 22,All recordings,GPT-6.2 Sol,direct,raw,22,17,18,2,7,12,21,0
+Initial 22,All recordings,GPT-6.2 Sol,comparison,raw,22,17,21,2,6,13,21,0
+Initial 22,All recordings,GPT-6.2 Sol,swapped,raw,22,17,21,2,6,13,21,0
+Initial 22,All recordings,GPT-6.2 Sol,agreement,raw,22,17,21,2,6,13,21,0
+Initial 22,GuitarSet,GPT-6.2 Sol,direct,primary,10,10,9,0,4,6,10,0
+Initial 22,GuitarSet,GPT-6.2 Sol,comparison,primary,10,10,10,0,4,6,10,0
+Initial 22,GuitarSet,GPT-6.2 Sol,swapped,primary,10,10,10,0,4,6,10,0
+Initial 22,GuitarSet,GPT-6.2 Sol,agreement,primary,10,10,10,0,4,6,10,0
+Initial 22,GuitarSet,GPT-6.2 Sol,direct,raw,10,10,9,0,4,6,10,0
+Initial 22,GuitarSet,GPT-6.2 Sol,comparison,raw,10,10,10,0,4,6,10,0
+Initial 22,GuitarSet,GPT-6.2 Sol,swapped,raw,10,10,10,0,4,6,10,0
+Initial 22,GuitarSet,GPT-6.2 Sol,agreement,raw,10,10,10,0,4,6,10,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,direct,primary,12,6,9,3,2,7,11,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,comparison,primary,12,6,11,2,2,6,11,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,swapped,primary,12,6,11,2,2,6,11,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,agreement,primary,12,6,11,2,2,6,11,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,direct,raw,12,7,9,2,3,6,11,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,comparison,raw,12,7,11,2,2,7,11,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,swapped,raw,12,7,11,2,2,7,11,0
+Initial 22,GuitarTECHS,GPT-6.2 Sol,agreement,raw,12,7,11,2,2,7,11,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,GPT-6.2 Sol,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,GPT-6.2 Sol,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,GPT-6.2 Sol,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,direct,primary,2,2,1,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,direct,raw,2,2,1,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,GPT-6.2 Sol,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,direct,primary,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,direct,raw,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,GPT-6.2 Sol,agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,direct,primary,2,1,2,1,1,1,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,comparison,primary,2,1,2,0,0,1,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,swapped,primary,2,1,2,0,0,1,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,agreement,primary,2,1,2,0,0,1,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,direct,raw,2,2,2,0,2,0,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_01,GPT-6.2 Sol,agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,direct,primary,2,2,1,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,direct,raw,2,2,1,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,GPT-6.2 Sol,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,direct,primary,2,1,1,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,comparison,primary,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,swapped,primary,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,agreement,primary,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,direct,raw,2,1,1,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,comparison,raw,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,swapped,raw,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,GPT-6.2 Sol,agreement,raw,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,direct,primary,2,2,2,0,0,2,1,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,comparison,primary,2,2,1,0,1,1,1,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,swapped,primary,2,2,1,0,1,1,1,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,agreement,primary,2,2,1,0,1,1,1,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,direct,raw,2,2,2,0,0,2,1,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,comparison,raw,2,2,1,0,1,1,1,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,swapped,raw,2,2,1,0,1,1,1,0
+Initial 22,GuitarTECHS_P3_04,GPT-6.2 Sol,agreement,raw,2,2,1,0,1,1,1,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,direct,primary,2,0,1,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,comparison,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,swapped,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,agreement,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,direct,raw,2,0,1,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,comparison,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,swapped,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,GPT-6.2 Sol,agreement,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,direct,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,comparison,primary,2,0,2,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,swapped,primary,2,0,2,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,agreement,primary,2,0,2,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,direct,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,comparison,raw,2,0,2,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,swapped,raw,2,0,2,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_06,GPT-6.2 Sol,agreement,raw,2,0,2,0,0,0,2,0
+Reserved 42,All recordings,GPT-6.2 Sol,direct,primary,42,36,33,2,9,29,37,0
+Reserved 42,All recordings,GPT-6.2 Sol,comparison,primary,42,36,38,3,8,31,37,0
+Reserved 42,All recordings,GPT-6.2 Sol,swapped,primary,42,36,37,3,8,31,37,0
+Reserved 42,All recordings,GPT-6.2 Sol,agreement,primary,42,36,37,3,8,31,37,0
+Reserved 42,All recordings,GPT-6.2 Sol,direct,raw,42,34,33,3,8,29,37,0
+Reserved 42,All recordings,GPT-6.2 Sol,comparison,raw,42,34,38,4,7,31,37,0
+Reserved 42,All recordings,GPT-6.2 Sol,swapped,raw,42,34,37,4,7,31,37,0
+Reserved 42,All recordings,GPT-6.2 Sol,agreement,raw,42,34,37,4,7,31,37,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,direct,primary,20,16,16,1,6,11,20,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,comparison,primary,20,16,20,2,5,13,20,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,swapped,primary,20,16,20,2,5,13,20,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,agreement,primary,20,16,20,2,5,13,20,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,direct,raw,20,16,16,1,6,11,20,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,comparison,raw,20,16,20,2,5,13,20,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,swapped,raw,20,16,20,2,5,13,20,0
+Reserved 42,GuitarSet,GPT-6.2 Sol,agreement,raw,20,16,20,2,5,13,20,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,direct,primary,22,20,17,1,3,18,17,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,comparison,primary,22,20,18,1,3,18,17,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,swapped,primary,22,20,17,1,3,18,17,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,agreement,primary,22,20,17,1,3,18,17,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,direct,raw,22,18,17,2,2,18,17,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,comparison,raw,22,18,18,2,2,18,17,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,swapped,raw,22,18,17,2,2,18,17,0
+Reserved 42,GuitarTECHS,GPT-6.2 Sol,agreement,raw,22,18,17,2,2,18,17,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,direct,primary,4,3,4,1,1,3,4,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,comparison,primary,4,3,4,1,0,4,4,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,swapped,primary,4,3,4,1,0,4,4,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,agreement,primary,4,3,4,1,0,4,4,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,direct,raw,4,3,4,1,1,3,4,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,comparison,raw,4,3,4,1,0,4,4,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,swapped,raw,4,3,4,1,0,4,4,0
+Reserved 42,00_BN1-129-Eb_comp,GPT-6.2 Sol,agreement,raw,4,3,4,1,0,4,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,direct,primary,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,comparison,primary,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,swapped,primary,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,agreement,primary,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,direct,raw,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,comparison,raw,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,swapped,raw,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,GPT-6.2 Sol,agreement,raw,4,2,4,0,0,2,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,direct,primary,4,4,3,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,comparison,primary,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,swapped,primary,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,agreement,primary,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,direct,raw,4,4,3,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,comparison,raw,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,swapped,raw,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,GPT-6.2 Sol,agreement,raw,4,4,4,0,3,1,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,direct,primary,4,3,2,0,2,1,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,comparison,primary,4,3,4,1,1,3,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,swapped,primary,4,3,4,1,1,3,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,agreement,primary,4,3,4,1,1,3,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,direct,raw,4,3,2,0,2,1,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,comparison,raw,4,3,4,1,1,3,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,swapped,raw,4,3,4,1,1,3,4,0
+Reserved 42,04_BN3-119-G_solo,GPT-6.2 Sol,agreement,raw,4,3,4,1,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,direct,primary,4,4,3,0,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,comparison,primary,4,4,4,0,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,swapped,primary,4,4,4,0,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,agreement,primary,4,4,4,0,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,direct,raw,4,4,3,0,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,comparison,raw,4,4,4,0,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,swapped,raw,4,4,4,0,1,3,4,0
+Reserved 42,05_BN2-131-B_comp,GPT-6.2 Sol,agreement,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,direct,primary,4,4,3,0,0,4,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,comparison,primary,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,swapped,primary,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,agreement,primary,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,direct,raw,4,4,3,0,0,4,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,comparison,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,swapped,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,GPT-6.2 Sol,agreement,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,direct,primary,4,4,2,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,comparison,primary,4,4,3,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,swapped,primary,4,4,3,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,agreement,primary,4,4,3,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,direct,raw,4,4,2,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,comparison,raw,4,4,3,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,swapped,raw,4,4,3,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_02,GPT-6.2 Sol,agreement,raw,4,4,3,0,1,3,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,direct,primary,3,3,1,0,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,comparison,primary,3,3,3,0,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,swapped,primary,3,3,3,0,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,agreement,primary,3,3,3,0,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,direct,raw,3,2,1,0,0,2,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,comparison,raw,3,2,3,0,0,2,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,swapped,raw,3,2,3,0,0,2,3,0
+Reserved 42,GuitarTECHS_P3_03,GPT-6.2 Sol,agreement,raw,3,2,3,0,0,2,3,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,direct,primary,4,3,4,1,1,3,2,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,comparison,primary,4,3,3,1,0,4,2,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,swapped,primary,4,3,2,1,0,4,2,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,agreement,primary,4,3,2,1,0,4,2,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,direct,raw,4,3,4,1,1,3,2,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,comparison,raw,4,3,3,1,0,4,2,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,swapped,raw,4,3,2,1,0,4,2,0
+Reserved 42,GuitarTECHS_P3_04,GPT-6.2 Sol,agreement,raw,4,3,2,1,0,4,2,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,direct,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,comparison,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,swapped,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,agreement,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,direct,raw,3,2,3,1,0,3,3,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,comparison,raw,3,2,3,1,0,3,3,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,swapped,raw,3,2,3,1,0,3,3,0
+Reserved 42,GuitarTECHS_P3_05,GPT-6.2 Sol,agreement,raw,3,2,3,1,0,3,3,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,direct,primary,4,3,4,0,0,3,2,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,comparison,primary,4,3,2,0,0,3,2,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,swapped,primary,4,3,2,0,0,3,2,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,agreement,primary,4,3,2,0,0,3,2,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,direct,raw,4,3,4,0,0,3,2,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,comparison,raw,4,3,2,0,0,3,2,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,swapped,raw,4,3,2,0,0,3,2,0
+Reserved 42,GuitarTECHS_P3_06,GPT-6.2 Sol,agreement,raw,4,3,2,0,0,3,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,direct,primary,3,3,3,0,2,1,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,comparison,primary,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,swapped,primary,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,agreement,primary,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,direct,raw,3,3,3,0,2,1,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,comparison,raw,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,swapped,raw,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,GPT-6.2 Sol,agreement,raw,3,3,2,0,1,2,2,0
+All 64,All recordings,Claude Opus 5.5,direct,primary,64,52,61,5,28,29,63,12
+All 64,All recordings,Claude Opus 5.5,comparison,primary,64,52,64,5,25,32,63,12
+All 64,All recordings,Claude Opus 5.5,swapped,primary,64,52,63,4,26,30,63,12
+All 64,All recordings,Claude Opus 5.5,agreement,primary,64,52,51,2,22,32,63,12
+All 64,All recordings,Claude Opus 5.5,direct,raw,64,51,61,5,28,28,63,12
+All 64,All recordings,Claude Opus 5.5,comparison,raw,64,51,64,5,25,31,63,12
+All 64,All recordings,Claude Opus 5.5,swapped,raw,64,51,63,3,27,27,63,12
+All 64,All recordings,Claude Opus 5.5,agreement,raw,64,51,51,2,22,31,63,12
+All 64,GuitarSet,Claude Opus 5.5,direct,primary,30,26,29,1,13,14,30,5
+All 64,GuitarSet,Claude Opus 5.5,comparison,primary,30,26,30,1,15,12,30,5
+All 64,GuitarSet,Claude Opus 5.5,swapped,primary,30,26,30,1,14,13,30,5
+All 64,GuitarSet,Claude Opus 5.5,agreement,primary,30,26,25,0,13,13,30,5
+All 64,GuitarSet,Claude Opus 5.5,direct,raw,30,26,29,1,13,14,30,5
+All 64,GuitarSet,Claude Opus 5.5,comparison,raw,30,26,30,1,15,12,30,5
+All 64,GuitarSet,Claude Opus 5.5,swapped,raw,30,26,30,1,14,13,30,5
+All 64,GuitarSet,Claude Opus 5.5,agreement,raw,30,26,25,0,13,13,30,5
+All 64,GuitarTECHS,Claude Opus 5.5,direct,primary,34,26,32,4,15,15,33,7
+All 64,GuitarTECHS,Claude Opus 5.5,comparison,primary,34,26,34,4,10,20,33,7
+All 64,GuitarTECHS,Claude Opus 5.5,swapped,primary,34,26,33,3,12,17,33,7
+All 64,GuitarTECHS,Claude Opus 5.5,agreement,primary,34,26,26,2,9,19,33,7
+All 64,GuitarTECHS,Claude Opus 5.5,direct,raw,34,25,32,4,15,14,33,7
+All 64,GuitarTECHS,Claude Opus 5.5,comparison,raw,34,25,34,4,10,19,33,7
+All 64,GuitarTECHS,Claude Opus 5.5,swapped,raw,34,25,33,2,13,14,33,7
+All 64,GuitarTECHS,Claude Opus 5.5,agreement,raw,34,25,26,2,9,18,33,7
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,direct,primary,6,5,6,1,2,4,6,2
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,comparison,primary,6,5,6,1,4,2,6,2
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,swapped,primary,6,5,6,0,3,2,6,2
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,agreement,primary,6,5,4,0,3,2,6,2
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,direct,raw,6,5,6,1,2,4,6,2
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,comparison,raw,6,5,6,1,4,2,6,2
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,swapped,raw,6,5,6,0,3,2,6,2
+All 64,00_BN1-129-Eb_comp,Claude Opus 5.5,agreement,raw,6,5,4,0,3,2,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,direct,primary,6,4,5,0,1,3,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,comparison,primary,6,4,6,0,1,3,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,swapped,primary,6,4,6,1,0,5,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,agreement,primary,6,4,4,0,0,4,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,direct,raw,6,4,5,0,1,3,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,comparison,raw,6,4,6,0,1,3,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,swapped,raw,6,4,6,1,0,5,6,2
+All 64,02_BN3-154-E_solo,Claude Opus 5.5,agreement,raw,6,4,4,0,0,4,6,2
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,direct,primary,6,6,6,0,3,3,6,0
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,comparison,primary,6,6,6,0,5,1,6,0
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,swapped,primary,6,6,6,0,5,1,6,0
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,agreement,primary,6,6,6,0,5,1,6,0
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,direct,raw,6,6,6,0,3,3,6,0
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,comparison,raw,6,6,6,0,5,1,6,0
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,swapped,raw,6,6,6,0,5,1,6,0
+All 64,03_BN2-131-B_comp,Claude Opus 5.5,agreement,raw,6,6,6,0,5,1,6,0
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,direct,primary,6,5,6,0,3,2,6,1
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,comparison,primary,6,5,6,0,2,3,6,1
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,swapped,primary,6,5,6,0,3,2,6,1
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,agreement,primary,6,5,5,0,2,3,6,1
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,direct,raw,6,5,6,0,3,2,6,1
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,comparison,raw,6,5,6,0,2,3,6,1
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,swapped,raw,6,5,6,0,3,2,6,1
+All 64,04_BN3-119-G_solo,Claude Opus 5.5,agreement,raw,6,5,5,0,2,3,6,1
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,direct,primary,6,6,6,0,4,2,6,0
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,comparison,primary,6,6,6,0,3,3,6,0
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,swapped,primary,6,6,6,0,3,3,6,0
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,agreement,primary,6,6,6,0,3,3,6,0
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,direct,raw,6,6,6,0,4,2,6,0
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,comparison,raw,6,6,6,0,3,3,6,0
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,swapped,raw,6,6,6,0,3,3,6,0
+All 64,05_BN2-131-B_comp,Claude Opus 5.5,agreement,raw,6,6,6,0,3,3,6,0
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,direct,primary,6,5,6,1,2,4,6,1
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,comparison,primary,6,5,6,0,1,4,6,1
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,swapped,primary,6,5,6,1,1,5,6,1
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,agreement,primary,6,5,5,0,1,4,6,1
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,direct,raw,6,6,6,0,3,3,6,1
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,comparison,raw,6,6,6,0,1,5,6,1
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,swapped,raw,6,6,6,0,2,4,6,1
+All 64,GuitarTECHS_P3_01,Claude Opus 5.5,agreement,raw,6,6,5,0,1,5,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,direct,primary,6,6,5,0,2,4,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,comparison,primary,6,6,6,0,3,3,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,swapped,primary,6,6,6,0,2,4,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,agreement,primary,6,6,5,0,2,4,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,direct,raw,6,6,5,0,2,4,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,comparison,raw,6,6,6,0,3,3,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,swapped,raw,6,6,6,0,2,4,6,1
+All 64,GuitarTECHS_P3_02,Claude Opus 5.5,agreement,raw,6,6,5,0,2,4,6,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,direct,primary,5,4,5,1,3,2,5,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,comparison,primary,5,4,5,0,2,2,5,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,swapped,primary,5,4,5,0,3,1,5,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,agreement,primary,5,4,4,0,2,2,5,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,direct,raw,5,3,5,1,3,1,5,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,comparison,raw,5,3,5,0,2,1,5,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,swapped,raw,5,3,5,0,3,0,5,1
+All 64,GuitarTECHS_P3_03,Claude Opus 5.5,agreement,raw,5,3,4,0,2,1,5,1
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,direct,primary,6,5,5,1,4,2,5,0
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,comparison,primary,6,5,6,1,2,4,5,0
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,swapped,primary,6,5,5,1,2,4,5,0
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,agreement,primary,6,5,5,1,2,4,5,0
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,direct,raw,6,5,5,1,4,2,5,0
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,comparison,raw,6,5,6,1,2,4,5,0
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,swapped,raw,6,5,5,1,2,4,5,0
+All 64,GuitarTECHS_P3_04,Claude Opus 5.5,agreement,raw,6,5,5,1,2,4,5,0
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,direct,primary,5,3,5,0,3,0,5,1
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,comparison,primary,5,3,5,1,1,3,5,1
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,swapped,primary,5,3,5,0,1,2,5,1
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,agreement,primary,5,3,4,0,1,2,5,1
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,direct,raw,5,2,5,1,2,1,5,1
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,comparison,raw,5,2,5,1,1,2,5,1
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,swapped,raw,5,2,5,0,1,1,5,1
+All 64,GuitarTECHS_P3_05,Claude Opus 5.5,agreement,raw,5,2,4,0,1,1,5,1
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,direct,primary,6,3,6,1,1,3,6,3
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,comparison,primary,6,3,6,2,1,4,6,3
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,swapped,primary,6,3,6,1,3,1,6,3
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,agreement,primary,6,3,3,1,1,3,6,3
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,direct,raw,6,3,6,1,1,3,6,3
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,comparison,raw,6,3,6,2,1,4,6,3
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,swapped,raw,6,3,6,1,3,1,6,3
+All 64,GuitarTECHS_P3_06,Claude Opus 5.5,agreement,raw,6,3,3,1,1,3,6,3
+Initial 22,All recordings,Claude Opus 5.5,direct,primary,22,16,22,3,10,9,22,4
+Initial 22,All recordings,Claude Opus 5.5,comparison,primary,22,16,22,2,7,11,22,4
+Initial 22,All recordings,Claude Opus 5.5,swapped,primary,22,16,22,1,8,9,22,4
+Initial 22,All recordings,Claude Opus 5.5,agreement,primary,22,16,18,0,7,9,22,4
+Initial 22,All recordings,Claude Opus 5.5,direct,raw,22,17,22,2,11,8,22,4
+Initial 22,All recordings,Claude Opus 5.5,comparison,raw,22,17,22,2,7,12,22,4
+Initial 22,All recordings,Claude Opus 5.5,swapped,raw,22,17,22,0,9,8,22,4
+Initial 22,All recordings,Claude Opus 5.5,agreement,raw,22,17,18,0,7,10,22,4
+Initial 22,GuitarSet,Claude Opus 5.5,direct,primary,10,10,10,0,5,5,10,0
+Initial 22,GuitarSet,Claude Opus 5.5,comparison,primary,10,10,10,0,5,5,10,0
+Initial 22,GuitarSet,Claude Opus 5.5,swapped,primary,10,10,10,0,5,5,10,0
+Initial 22,GuitarSet,Claude Opus 5.5,agreement,primary,10,10,10,0,5,5,10,0
+Initial 22,GuitarSet,Claude Opus 5.5,direct,raw,10,10,10,0,5,5,10,0
+Initial 22,GuitarSet,Claude Opus 5.5,comparison,raw,10,10,10,0,5,5,10,0
+Initial 22,GuitarSet,Claude Opus 5.5,swapped,raw,10,10,10,0,5,5,10,0
+Initial 22,GuitarSet,Claude Opus 5.5,agreement,raw,10,10,10,0,5,5,10,0
+Initial 22,GuitarTECHS,Claude Opus 5.5,direct,primary,12,6,12,3,5,4,12,4
+Initial 22,GuitarTECHS,Claude Opus 5.5,comparison,primary,12,6,12,2,2,6,12,4
+Initial 22,GuitarTECHS,Claude Opus 5.5,swapped,primary,12,6,12,1,3,4,12,4
+Initial 22,GuitarTECHS,Claude Opus 5.5,agreement,primary,12,6,8,0,2,4,12,4
+Initial 22,GuitarTECHS,Claude Opus 5.5,direct,raw,12,7,12,2,6,3,12,4
+Initial 22,GuitarTECHS,Claude Opus 5.5,comparison,raw,12,7,12,2,2,7,12,4
+Initial 22,GuitarTECHS,Claude Opus 5.5,swapped,raw,12,7,12,0,4,3,12,4
+Initial 22,GuitarTECHS,Claude Opus 5.5,agreement,raw,12,7,8,0,2,5,12,4
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,00_BN1-129-Eb_comp,Claude Opus 5.5,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Claude Opus 5.5,agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,comparison,primary,2,2,2,0,2,0,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,swapped,primary,2,2,2,0,2,0,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,agreement,primary,2,2,2,0,2,0,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,comparison,raw,2,2,2,0,2,0,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,swapped,raw,2,2,2,0,2,0,2,0
+Initial 22,03_BN2-131-B_comp,Claude Opus 5.5,agreement,raw,2,2,2,0,2,0,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,04_BN3-119-G_solo,Claude Opus 5.5,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Claude Opus 5.5,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,direct,primary,2,1,2,1,1,1,2,1
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,comparison,primary,2,1,2,0,0,1,2,1
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,swapped,primary,2,1,2,1,0,2,2,1
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,agreement,primary,2,1,1,0,0,1,2,1
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,direct,raw,2,2,2,0,2,0,2,1
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,comparison,raw,2,2,2,0,0,2,2,1
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,swapped,raw,2,2,2,0,1,1,2,1
+Initial 22,GuitarTECHS_P3_01,Claude Opus 5.5,agreement,raw,2,2,1,0,0,2,2,1
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,direct,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,direct,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_02,Claude Opus 5.5,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,direct,primary,2,1,2,1,1,1,2,1
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,comparison,primary,2,1,2,0,0,1,2,1
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,swapped,primary,2,1,2,0,1,0,2,1
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,agreement,primary,2,1,1,0,0,1,2,1
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,direct,raw,2,1,2,1,1,1,2,1
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,comparison,raw,2,1,2,0,0,1,2,1
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,swapped,raw,2,1,2,0,1,0,2,1
+Initial 22,GuitarTECHS_P3_03,Claude Opus 5.5,agreement,raw,2,1,1,0,0,1,2,1
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,direct,primary,2,2,2,0,2,0,2,0
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,direct,raw,2,2,2,0,2,0,2,0
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_04,Claude Opus 5.5,agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,direct,primary,2,0,2,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,comparison,primary,2,0,2,1,0,1,2,1
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,swapped,primary,2,0,2,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,agreement,primary,2,0,1,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,direct,raw,2,0,2,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,comparison,raw,2,0,2,1,0,1,2,1
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,swapped,raw,2,0,2,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_05,Claude Opus 5.5,agreement,raw,2,0,1,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,direct,primary,2,0,2,1,0,1,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,comparison,primary,2,0,2,1,0,1,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,swapped,primary,2,0,2,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,agreement,primary,2,0,1,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,direct,raw,2,0,2,1,0,1,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,comparison,raw,2,0,2,1,0,1,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,swapped,raw,2,0,2,0,0,0,2,1
+Initial 22,GuitarTECHS_P3_06,Claude Opus 5.5,agreement,raw,2,0,1,0,0,0,2,1
+Reserved 42,All recordings,Claude Opus 5.5,direct,primary,42,36,39,2,18,20,41,8
+Reserved 42,All recordings,Claude Opus 5.5,comparison,primary,42,36,42,3,18,21,41,8
+Reserved 42,All recordings,Claude Opus 5.5,swapped,primary,42,36,41,3,18,21,41,8
+Reserved 42,All recordings,Claude Opus 5.5,agreement,primary,42,36,33,2,15,23,41,8
+Reserved 42,All recordings,Claude Opus 5.5,direct,raw,42,34,39,3,17,20,41,8
+Reserved 42,All recordings,Claude Opus 5.5,comparison,raw,42,34,42,3,18,19,41,8
+Reserved 42,All recordings,Claude Opus 5.5,swapped,raw,42,34,41,3,18,19,41,8
+Reserved 42,All recordings,Claude Opus 5.5,agreement,raw,42,34,33,2,15,21,41,8
+Reserved 42,GuitarSet,Claude Opus 5.5,direct,primary,20,16,19,1,8,9,20,5
+Reserved 42,GuitarSet,Claude Opus 5.5,comparison,primary,20,16,20,1,10,7,20,5
+Reserved 42,GuitarSet,Claude Opus 5.5,swapped,primary,20,16,20,1,9,8,20,5
+Reserved 42,GuitarSet,Claude Opus 5.5,agreement,primary,20,16,15,0,8,8,20,5
+Reserved 42,GuitarSet,Claude Opus 5.5,direct,raw,20,16,19,1,8,9,20,5
+Reserved 42,GuitarSet,Claude Opus 5.5,comparison,raw,20,16,20,1,10,7,20,5
+Reserved 42,GuitarSet,Claude Opus 5.5,swapped,raw,20,16,20,1,9,8,20,5
+Reserved 42,GuitarSet,Claude Opus 5.5,agreement,raw,20,16,15,0,8,8,20,5
+Reserved 42,GuitarTECHS,Claude Opus 5.5,direct,primary,22,20,20,1,10,11,21,3
+Reserved 42,GuitarTECHS,Claude Opus 5.5,comparison,primary,22,20,22,2,8,14,21,3
+Reserved 42,GuitarTECHS,Claude Opus 5.5,swapped,primary,22,20,21,2,9,13,21,3
+Reserved 42,GuitarTECHS,Claude Opus 5.5,agreement,primary,22,20,18,2,7,15,21,3
+Reserved 42,GuitarTECHS,Claude Opus 5.5,direct,raw,22,18,20,2,9,11,21,3
+Reserved 42,GuitarTECHS,Claude Opus 5.5,comparison,raw,22,18,22,2,8,12,21,3
+Reserved 42,GuitarTECHS,Claude Opus 5.5,swapped,raw,22,18,21,2,9,11,21,3
+Reserved 42,GuitarTECHS,Claude Opus 5.5,agreement,raw,22,18,18,2,7,13,21,3
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,direct,primary,4,3,4,1,1,3,4,2
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,comparison,primary,4,3,4,1,3,1,4,2
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,swapped,primary,4,3,4,0,2,1,4,2
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,agreement,primary,4,3,2,0,2,1,4,2
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,direct,raw,4,3,4,1,1,3,4,2
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,comparison,raw,4,3,4,1,3,1,4,2
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,swapped,raw,4,3,4,0,2,1,4,2
+Reserved 42,00_BN1-129-Eb_comp,Claude Opus 5.5,agreement,raw,4,3,2,0,2,1,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,direct,primary,4,2,3,0,0,2,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,comparison,primary,4,2,4,0,1,1,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,swapped,primary,4,2,4,1,0,3,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,agreement,primary,4,2,2,0,0,2,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,direct,raw,4,2,3,0,0,2,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,comparison,raw,4,2,4,0,1,1,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,swapped,raw,4,2,4,1,0,3,4,2
+Reserved 42,02_BN3-154-E_solo,Claude Opus 5.5,agreement,raw,4,2,2,0,0,2,4,2
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,direct,primary,4,4,4,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,comparison,primary,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,swapped,primary,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,agreement,primary,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,direct,raw,4,4,4,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,comparison,raw,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,swapped,raw,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,Claude Opus 5.5,agreement,raw,4,4,4,0,3,1,4,0
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,direct,primary,4,3,4,0,2,1,4,1
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,comparison,primary,4,3,4,0,1,2,4,1
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,swapped,primary,4,3,4,0,2,1,4,1
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,agreement,primary,4,3,3,0,1,2,4,1
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,direct,raw,4,3,4,0,2,1,4,1
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,comparison,raw,4,3,4,0,1,2,4,1
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,swapped,raw,4,3,4,0,2,1,4,1
+Reserved 42,04_BN3-119-G_solo,Claude Opus 5.5,agreement,raw,4,3,3,0,1,2,4,1
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,direct,primary,4,4,4,0,3,1,4,0
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,comparison,primary,4,4,4,0,2,2,4,0
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,swapped,primary,4,4,4,0,2,2,4,0
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,agreement,primary,4,4,4,0,2,2,4,0
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,direct,raw,4,4,4,0,3,1,4,0
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,comparison,raw,4,4,4,0,2,2,4,0
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,swapped,raw,4,4,4,0,2,2,4,0
+Reserved 42,05_BN2-131-B_comp,Claude Opus 5.5,agreement,raw,4,4,4,0,2,2,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,direct,primary,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,comparison,primary,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,swapped,primary,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,agreement,primary,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,direct,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,comparison,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,swapped,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_01,Claude Opus 5.5,agreement,raw,4,4,4,0,1,3,4,0
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,direct,primary,4,4,3,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,comparison,primary,4,4,4,0,2,2,4,1
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,swapped,primary,4,4,4,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,agreement,primary,4,4,3,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,direct,raw,4,4,3,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,comparison,raw,4,4,4,0,2,2,4,1
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,swapped,raw,4,4,4,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_02,Claude Opus 5.5,agreement,raw,4,4,3,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,direct,primary,3,3,3,0,2,1,3,0
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,comparison,primary,3,3,3,0,2,1,3,0
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,swapped,primary,3,3,3,0,2,1,3,0
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,agreement,primary,3,3,3,0,2,1,3,0
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,direct,raw,3,2,3,0,2,0,3,0
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,comparison,raw,3,2,3,0,2,0,3,0
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,swapped,raw,3,2,3,0,2,0,3,0
+Reserved 42,GuitarTECHS_P3_03,Claude Opus 5.5,agreement,raw,3,2,3,0,2,0,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,direct,primary,4,3,3,1,2,2,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,comparison,primary,4,3,4,1,1,3,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,swapped,primary,4,3,3,1,1,3,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,agreement,primary,4,3,3,1,1,3,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,direct,raw,4,3,3,1,2,2,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,comparison,raw,4,3,4,1,1,3,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,swapped,raw,4,3,3,1,1,3,3,0
+Reserved 42,GuitarTECHS_P3_04,Claude Opus 5.5,agreement,raw,4,3,3,1,1,3,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,direct,primary,3,3,3,0,3,0,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,comparison,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,swapped,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,agreement,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,direct,raw,3,2,3,1,2,1,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,comparison,raw,3,2,3,0,1,1,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,swapped,raw,3,2,3,0,1,1,3,0
+Reserved 42,GuitarTECHS_P3_05,Claude Opus 5.5,agreement,raw,3,2,3,0,1,1,3,0
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,direct,primary,4,3,4,0,1,2,4,2
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,comparison,primary,4,3,4,1,1,3,4,2
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,swapped,primary,4,3,4,1,3,1,4,2
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,agreement,primary,4,3,2,1,1,3,4,2
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,direct,raw,4,3,4,0,1,2,4,2
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,comparison,raw,4,3,4,1,1,3,4,2
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,swapped,raw,4,3,4,1,3,1,4,2
+Reserved 42,GuitarTECHS_P3_06,Claude Opus 5.5,agreement,raw,4,3,2,1,1,3,4,2
+Lesson arrangement,Romance,Claude Opus 5.5,direct,primary,3,3,3,0,3,0,2,0
+Lesson arrangement,Romance,Claude Opus 5.5,comparison,primary,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,Claude Opus 5.5,swapped,primary,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,Claude Opus 5.5,agreement,primary,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,Claude Opus 5.5,direct,raw,3,3,3,0,3,0,2,0
+Lesson arrangement,Romance,Claude Opus 5.5,comparison,raw,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,Claude Opus 5.5,swapped,raw,3,3,2,0,1,2,2,0
+Lesson arrangement,Romance,Claude Opus 5.5,agreement,raw,3,3,2,0,1,2,2,0
+All 64,All recordings,Gemini 4 Carbon (audio),direct,primary,64,52,64,4,25,31,64,7
+All 64,All recordings,Gemini 4 Carbon (audio),comparison,primary,64,52,64,4,9,47,64,7
+All 64,All recordings,Gemini 4 Carbon (audio),swapped,primary,64,52,64,4,8,48,64,7
+All 64,All recordings,Gemini 4 Carbon (audio),agreement,primary,64,52,57,4,5,51,64,7
+All 64,All recordings,Gemini 4 Carbon (audio),direct,raw,64,51,64,5,24,32,64,7
+All 64,All recordings,Gemini 4 Carbon (audio),comparison,raw,64,51,64,5,8,48,64,7
+All 64,All recordings,Gemini 4 Carbon (audio),swapped,raw,64,51,64,4,8,47,64,7
+All 64,All recordings,Gemini 4 Carbon (audio),agreement,raw,64,51,57,4,5,50,64,7
+All 64,GuitarSet,Gemini 4 Carbon (audio),direct,primary,30,26,30,0,10,16,30,3
+All 64,GuitarSet,Gemini 4 Carbon (audio),comparison,primary,30,26,30,1,6,21,30,3
+All 64,GuitarSet,Gemini 4 Carbon (audio),swapped,primary,30,26,30,1,5,22,30,3
+All 64,GuitarSet,Gemini 4 Carbon (audio),agreement,primary,30,26,27,1,4,23,30,3
+All 64,GuitarSet,Gemini 4 Carbon (audio),direct,raw,30,26,30,0,10,16,30,3
+All 64,GuitarSet,Gemini 4 Carbon (audio),comparison,raw,30,26,30,1,6,21,30,3
+All 64,GuitarSet,Gemini 4 Carbon (audio),swapped,raw,30,26,30,1,5,22,30,3
+All 64,GuitarSet,Gemini 4 Carbon (audio),agreement,raw,30,26,27,1,4,23,30,3
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),direct,primary,34,26,34,4,15,15,34,4
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),comparison,primary,34,26,34,3,3,26,34,4
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),swapped,primary,34,26,34,3,3,26,34,4
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),agreement,primary,34,26,30,3,1,28,34,4
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),direct,raw,34,25,34,5,14,16,34,4
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),comparison,raw,34,25,34,4,2,27,34,4
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),swapped,raw,34,25,34,3,3,25,34,4
+All 64,GuitarTECHS,Gemini 4 Carbon (audio),agreement,raw,34,25,30,3,1,27,34,4
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),direct,primary,6,5,6,0,3,2,6,2
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),comparison,primary,6,5,6,1,1,5,6,2
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),swapped,primary,6,5,6,1,1,5,6,2
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),agreement,primary,6,5,4,1,0,6,6,2
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),direct,raw,6,5,6,0,3,2,6,2
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),comparison,raw,6,5,6,1,1,5,6,2
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),swapped,raw,6,5,6,1,1,5,6,2
+All 64,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),agreement,raw,6,5,4,1,0,6,6,2
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),direct,primary,6,4,6,0,3,1,6,0
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),comparison,primary,6,4,6,0,0,4,6,0
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),swapped,primary,6,4,6,0,0,4,6,0
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),agreement,primary,6,4,6,0,0,4,6,0
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),direct,raw,6,4,6,0,3,1,6,0
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),comparison,raw,6,4,6,0,0,4,6,0
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),swapped,raw,6,4,6,0,0,4,6,0
+All 64,02_BN3-154-E_solo,Gemini 4 Carbon (audio),agreement,raw,6,4,6,0,0,4,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,primary,6,6,6,0,3,3,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,primary,6,6,6,0,2,4,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,primary,6,6,6,0,2,4,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,primary,6,6,6,0,2,4,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,raw,6,6,6,0,3,3,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,raw,6,6,6,0,2,4,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,raw,6,6,6,0,2,4,6,0
+All 64,03_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,raw,6,6,6,0,2,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),direct,primary,6,5,6,0,1,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),comparison,primary,6,5,6,0,1,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),swapped,primary,6,5,6,0,1,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),agreement,primary,6,5,6,0,1,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),direct,raw,6,5,6,0,1,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),comparison,raw,6,5,6,0,1,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),swapped,raw,6,5,6,0,1,4,6,0
+All 64,04_BN3-119-G_solo,Gemini 4 Carbon (audio),agreement,raw,6,5,6,0,1,4,6,0
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,primary,6,6,6,0,0,6,6,1
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,primary,6,6,6,0,2,4,6,1
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,primary,6,6,6,0,1,5,6,1
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,primary,6,6,5,0,1,5,6,1
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,raw,6,6,6,0,0,6,6,1
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,raw,6,6,6,0,2,4,6,1
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,raw,6,6,6,0,1,5,6,1
+All 64,05_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,raw,6,6,5,0,1,5,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),direct,primary,6,5,6,1,3,3,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),comparison,primary,6,5,6,0,0,5,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),swapped,primary,6,5,6,0,1,4,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),agreement,primary,6,5,5,0,0,5,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),direct,raw,6,6,6,0,4,2,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),comparison,raw,6,6,6,0,0,6,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),swapped,raw,6,6,6,0,1,5,6,1
+All 64,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),agreement,raw,6,6,5,0,0,6,6,1
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),direct,primary,6,6,6,0,2,4,6,2
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),comparison,primary,6,6,6,0,1,5,6,2
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),swapped,primary,6,6,6,0,1,5,6,2
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),agreement,primary,6,6,4,0,0,6,6,2
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),direct,raw,6,6,6,0,2,4,6,2
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),comparison,raw,6,6,6,0,1,5,6,2
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),swapped,raw,6,6,6,0,1,5,6,2
+All 64,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),agreement,raw,6,6,4,0,0,6,6,2
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),direct,primary,5,4,5,1,2,3,5,0
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),comparison,primary,5,4,5,1,0,5,5,0
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),swapped,primary,5,4,5,1,0,5,5,0
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),agreement,primary,5,4,5,1,0,5,5,0
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),direct,raw,5,3,5,2,1,4,5,0
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),comparison,raw,5,3,5,1,0,4,5,0
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),swapped,raw,5,3,5,1,0,4,5,0
+All 64,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),agreement,raw,5,3,5,1,0,4,5,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),direct,primary,6,5,6,1,4,2,6,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),comparison,primary,6,5,6,0,0,5,6,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),swapped,primary,6,5,6,0,0,5,6,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),agreement,primary,6,5,6,0,0,5,6,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),direct,raw,6,5,6,1,4,2,6,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),comparison,raw,6,5,6,0,0,5,6,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),swapped,raw,6,5,6,0,0,5,6,0
+All 64,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),agreement,raw,6,5,6,0,0,5,6,0
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),direct,primary,5,3,5,0,2,1,5,1
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),comparison,primary,5,3,5,1,1,3,5,1
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),swapped,primary,5,3,5,1,0,4,5,1
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),agreement,primary,5,3,4,1,0,4,5,1
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),direct,raw,5,2,5,1,1,2,5,1
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),comparison,raw,5,2,5,2,0,4,5,1
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),swapped,raw,5,2,5,1,0,3,5,1
+All 64,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),agreement,raw,5,2,4,1,0,3,5,1
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),direct,primary,6,3,6,1,2,2,6,0
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),comparison,primary,6,3,6,1,1,3,6,0
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),swapped,primary,6,3,6,1,1,3,6,0
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),agreement,primary,6,3,6,1,1,3,6,0
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),direct,raw,6,3,6,1,2,2,6,0
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),comparison,raw,6,3,6,1,1,3,6,0
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),swapped,raw,6,3,6,1,1,3,6,0
+All 64,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),agreement,raw,6,3,6,1,1,3,6,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),direct,primary,22,16,22,3,4,15,22,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),comparison,primary,22,16,22,3,1,18,22,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),swapped,primary,22,16,22,3,1,18,22,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),agreement,primary,22,16,22,3,1,18,22,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),direct,raw,22,17,22,2,5,14,22,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),comparison,raw,22,17,22,3,1,19,22,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),swapped,raw,22,17,22,3,1,19,22,0
+Initial 22,All recordings,Gemini 4 Carbon (audio),agreement,raw,22,17,22,3,1,19,22,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),direct,primary,10,10,10,0,2,8,10,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),comparison,primary,10,10,10,0,1,9,10,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),swapped,primary,10,10,10,0,1,9,10,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),agreement,primary,10,10,10,0,1,9,10,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),direct,raw,10,10,10,0,2,8,10,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),comparison,raw,10,10,10,0,1,9,10,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),swapped,raw,10,10,10,0,1,9,10,0
+Initial 22,GuitarSet,Gemini 4 Carbon (audio),agreement,raw,10,10,10,0,1,9,10,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),direct,primary,12,6,12,3,2,7,12,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),comparison,primary,12,6,12,3,0,9,12,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),swapped,primary,12,6,12,3,0,9,12,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),agreement,primary,12,6,12,3,0,9,12,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),direct,raw,12,7,12,2,3,6,12,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),comparison,raw,12,7,12,3,0,10,12,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),swapped,raw,12,7,12,3,0,10,12,0
+Initial 22,GuitarTECHS,Gemini 4 Carbon (audio),agreement,raw,12,7,12,3,0,10,12,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),direct,primary,2,2,2,0,0,2,2,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,0,2,2,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),direct,primary,2,2,2,0,2,0,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,2,0,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,02_BN3-154-E_solo,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,primary,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,03_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),direct,primary,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,04_BN3-119-G_solo,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,primary,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,primary,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,primary,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,primary,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,0,2,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,1,1,2,0
+Initial 22,05_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),direct,primary,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),comparison,primary,2,1,2,0,0,1,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),swapped,primary,2,1,2,0,0,1,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),agreement,primary,2,1,2,0,0,1,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),direct,primary,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),direct,primary,2,1,2,1,1,1,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),comparison,primary,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),swapped,primary,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),agreement,primary,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),direct,raw,2,1,2,1,1,1,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),comparison,raw,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),swapped,raw,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),agreement,raw,2,1,2,1,0,2,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),direct,primary,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),comparison,primary,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),swapped,primary,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),agreement,primary,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),direct,raw,2,2,2,0,1,1,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),comparison,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),swapped,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),agreement,raw,2,2,2,0,0,2,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),direct,primary,2,0,2,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),comparison,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),swapped,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),agreement,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),direct,raw,2,0,2,0,0,0,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),comparison,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),swapped,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),agreement,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),direct,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),comparison,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),swapped,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),agreement,primary,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),direct,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),comparison,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),swapped,raw,2,0,2,1,0,1,2,0
+Initial 22,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),agreement,raw,2,0,2,1,0,1,2,0
+Reserved 42,All recordings,Gemini 4 Carbon (audio),direct,primary,42,36,42,1,21,16,42,7
+Reserved 42,All recordings,Gemini 4 Carbon (audio),comparison,primary,42,36,42,1,8,29,42,7
+Reserved 42,All recordings,Gemini 4 Carbon (audio),swapped,primary,42,36,42,1,7,30,42,7
+Reserved 42,All recordings,Gemini 4 Carbon (audio),agreement,primary,42,36,35,1,4,33,42,7
+Reserved 42,All recordings,Gemini 4 Carbon (audio),direct,raw,42,34,42,3,19,18,42,7
+Reserved 42,All recordings,Gemini 4 Carbon (audio),comparison,raw,42,34,42,2,7,29,42,7
+Reserved 42,All recordings,Gemini 4 Carbon (audio),swapped,raw,42,34,42,1,7,28,42,7
+Reserved 42,All recordings,Gemini 4 Carbon (audio),agreement,raw,42,34,35,1,4,31,42,7
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),direct,primary,20,16,20,0,8,8,20,3
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),comparison,primary,20,16,20,1,5,12,20,3
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),swapped,primary,20,16,20,1,4,13,20,3
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),agreement,primary,20,16,17,1,3,14,20,3
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),direct,raw,20,16,20,0,8,8,20,3
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),comparison,raw,20,16,20,1,5,12,20,3
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),swapped,raw,20,16,20,1,4,13,20,3
+Reserved 42,GuitarSet,Gemini 4 Carbon (audio),agreement,raw,20,16,17,1,3,14,20,3
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),direct,primary,22,20,22,1,13,8,22,4
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),comparison,primary,22,20,22,0,3,17,22,4
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),swapped,primary,22,20,22,0,3,17,22,4
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),agreement,primary,22,20,18,0,1,19,22,4
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),direct,raw,22,18,22,3,11,10,22,4
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),comparison,raw,22,18,22,1,2,17,22,4
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),swapped,raw,22,18,22,0,3,15,22,4
+Reserved 42,GuitarTECHS,Gemini 4 Carbon (audio),agreement,raw,22,18,18,0,1,17,22,4
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),direct,primary,4,3,4,0,3,0,4,2
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),comparison,primary,4,3,4,1,1,3,4,2
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),swapped,primary,4,3,4,1,1,3,4,2
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),agreement,primary,4,3,2,1,0,4,4,2
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),direct,raw,4,3,4,0,3,0,4,2
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),comparison,raw,4,3,4,1,1,3,4,2
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),swapped,raw,4,3,4,1,1,3,4,2
+Reserved 42,00_BN1-129-Eb_comp,Gemini 4 Carbon (audio),agreement,raw,4,3,2,1,0,4,4,2
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),direct,primary,4,2,4,0,1,1,4,0
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),comparison,primary,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),swapped,primary,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),agreement,primary,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),direct,raw,4,2,4,0,1,1,4,0
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),comparison,raw,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),swapped,raw,4,2,4,0,0,2,4,0
+Reserved 42,02_BN3-154-E_solo,Gemini 4 Carbon (audio),agreement,raw,4,2,4,0,0,2,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,primary,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,primary,4,4,4,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,primary,4,4,4,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,primary,4,4,4,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,raw,4,4,4,0,3,1,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,raw,4,4,4,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,raw,4,4,4,0,2,2,4,0
+Reserved 42,03_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,raw,4,4,4,0,2,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),direct,primary,4,3,4,0,1,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),comparison,primary,4,3,4,0,1,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),swapped,primary,4,3,4,0,1,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),agreement,primary,4,3,4,0,1,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),direct,raw,4,3,4,0,1,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),comparison,raw,4,3,4,0,1,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),swapped,raw,4,3,4,0,1,2,4,0
+Reserved 42,04_BN3-119-G_solo,Gemini 4 Carbon (audio),agreement,raw,4,3,4,0,1,2,4,0
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,primary,4,4,4,0,0,4,4,1
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,primary,4,4,4,0,1,3,4,1
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,primary,4,4,4,0,0,4,4,1
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,primary,4,4,3,0,0,4,4,1
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),direct,raw,4,4,4,0,0,4,4,1
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),comparison,raw,4,4,4,0,1,3,4,1
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),swapped,raw,4,4,4,0,0,4,4,1
+Reserved 42,05_BN2-131-B_comp,Gemini 4 Carbon (audio),agreement,raw,4,4,3,0,0,4,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),direct,primary,4,4,4,0,3,1,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),comparison,primary,4,4,4,0,0,4,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),swapped,primary,4,4,4,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),agreement,primary,4,4,3,0,0,4,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),direct,raw,4,4,4,0,3,1,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),comparison,raw,4,4,4,0,0,4,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),swapped,raw,4,4,4,0,1,3,4,1
+Reserved 42,GuitarTECHS_P3_01,Gemini 4 Carbon (audio),agreement,raw,4,4,3,0,0,4,4,1
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),direct,primary,4,4,4,0,2,2,4,2
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),comparison,primary,4,4,4,0,1,3,4,2
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),swapped,primary,4,4,4,0,1,3,4,2
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),agreement,primary,4,4,2,0,0,4,4,2
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),direct,raw,4,4,4,0,2,2,4,2
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),comparison,raw,4,4,4,0,1,3,4,2
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),swapped,raw,4,4,4,0,1,3,4,2
+Reserved 42,GuitarTECHS_P3_02,Gemini 4 Carbon (audio),agreement,raw,4,4,2,0,0,4,4,2
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),direct,primary,3,3,3,0,1,2,3,0
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),comparison,primary,3,3,3,0,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),swapped,primary,3,3,3,0,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),agreement,primary,3,3,3,0,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),direct,raw,3,2,3,1,0,3,3,0
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),comparison,raw,3,2,3,0,0,2,3,0
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),swapped,raw,3,2,3,0,0,2,3,0
+Reserved 42,GuitarTECHS_P3_03,Gemini 4 Carbon (audio),agreement,raw,3,2,3,0,0,2,3,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),direct,primary,4,3,4,1,3,1,4,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),comparison,primary,4,3,4,0,0,3,4,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),swapped,primary,4,3,4,0,0,3,4,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),agreement,primary,4,3,4,0,0,3,4,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),direct,raw,4,3,4,1,3,1,4,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),comparison,raw,4,3,4,0,0,3,4,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),swapped,raw,4,3,4,0,0,3,4,0
+Reserved 42,GuitarTECHS_P3_04,Gemini 4 Carbon (audio),agreement,raw,4,3,4,0,0,3,4,0
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),direct,primary,3,3,3,0,2,1,3,1
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),comparison,primary,3,3,3,0,1,2,3,1
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),swapped,primary,3,3,3,0,0,3,3,1
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),agreement,primary,3,3,2,0,0,3,3,1
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),direct,raw,3,2,3,1,1,2,3,1
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),comparison,raw,3,2,3,1,0,3,3,1
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),swapped,raw,3,2,3,0,0,2,3,1
+Reserved 42,GuitarTECHS_P3_05,Gemini 4 Carbon (audio),agreement,raw,3,2,2,0,0,2,3,1
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),direct,primary,4,3,4,0,2,1,4,0
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),comparison,primary,4,3,4,0,1,2,4,0
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),swapped,primary,4,3,4,0,1,2,4,0
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),agreement,primary,4,3,4,0,1,2,4,0
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),direct,raw,4,3,4,0,2,1,4,0
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),comparison,raw,4,3,4,0,1,2,4,0
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),swapped,raw,4,3,4,0,1,2,4,0
+Reserved 42,GuitarTECHS_P3_06,Gemini 4 Carbon (audio),agreement,raw,4,3,4,0,1,2,4,0

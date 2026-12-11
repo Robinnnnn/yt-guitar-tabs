@@ -1,0 +1,421 @@
+model,case,arm,choice,row_id
+GPT-6.2 Sol,case-017,comparison,A,04635d2e6f
+GPT-6.2 Sol,case-049,comparison,UNCLEAR,058e127238
+GPT-6.2 Sol,case-052,direct,ABSENT,05badc34a0
+GPT-6.2 Sol,case-011,direct,ABSENT,07c33078ff
+GPT-6.2 Sol,case-031,swapped,B,07e6c74522
+GPT-6.2 Sol,case-059,comparison,A,08e820d823
+GPT-6.2 Sol,case-015,direct,PRESENT,0a1111e2d9
+GPT-6.2 Sol,case-032,comparison,A,0c9ba563f4
+GPT-6.2 Sol,case-011,swapped,B,0d2f5f4f82
+GPT-6.2 Sol,case-033,comparison,A,0da7034ecf
+GPT-6.2 Sol,case-016,swapped,B,0e937e298b
+GPT-6.2 Sol,case-040,comparison,B,126343656f
+GPT-6.2 Sol,case-052,comparison,A,1289a999c4
+GPT-6.2 Sol,case-016,direct,PRESENT,1607915b9c
+GPT-6.2 Sol,case-066,comparison,UNCLEAR,1647547ec2
+GPT-6.2 Sol,case-048,direct,PRESENT,188c57933c
+GPT-6.2 Sol,case-037,swapped,B,190f970c63
+GPT-6.2 Sol,case-042,swapped,A,1a28867a88
+GPT-6.2 Sol,case-057,comparison,B,1aada36a25
+GPT-6.2 Sol,case-029,swapped,B,1c3ba7f5b9
+GPT-6.2 Sol,case-047,swapped,B,1d798225b8
+GPT-6.2 Sol,case-014,direct,UNCLEAR,209259b387
+GPT-6.2 Sol,case-040,direct,PRESENT,2459bea016
+GPT-6.2 Sol,case-038,comparison,UNCLEAR,249246a90b
+GPT-6.2 Sol,case-028,swapped,A,25291980df
+GPT-6.2 Sol,case-040,swapped,A,25a70bde72
+GPT-6.2 Sol,case-012,direct,ABSENT,263d3b095d
+GPT-6.2 Sol,case-062,comparison,B,26ff5a68c5
+GPT-6.2 Sol,case-064,comparison,UNCLEAR,29b4d9e5a0
+GPT-6.2 Sol,case-067,direct,PRESENT,29f1ecee06
+GPT-6.2 Sol,case-037,direct,UNCLEAR,2b3ab893fc
+GPT-6.2 Sol,case-001,comparison,A,2c7ed417f4
+GPT-6.2 Sol,case-036,swapped,B,2e5ce21bc6
+GPT-6.2 Sol,case-028,direct,ABSENT,2ee64b42ff
+GPT-6.2 Sol,case-039,swapped,B,2f7208c37c
+GPT-6.2 Sol,case-054,direct,PRESENT,306d74d2fe
+GPT-6.2 Sol,case-030,comparison,A,34384d0103
+GPT-6.2 Sol,case-013,swapped,A,344d53e27b
+GPT-6.2 Sol,case-068,direct,PRESENT,35eb01b3f9
+GPT-6.2 Sol,case-052,swapped,B,362efd12ea
+GPT-6.2 Sol,case-062,direct,ABSENT,37a18afad9
+GPT-6.2 Sol,case-021,direct,UNCLEAR,37a2fa649a
+GPT-6.2 Sol,case-001,swapped,B,3aba197872
+GPT-6.2 Sol,case-027,comparison,B,3be6368fa8
+GPT-6.2 Sol,case-005,comparison,B,3c3159355f
+GPT-6.2 Sol,case-019,swapped,B,3c8568faf9
+GPT-6.2 Sol,case-044,direct,UNCLEAR,3cef1bdc07
+GPT-6.2 Sol,case-026,direct,PRESENT,3d3ffce960
+GPT-6.2 Sol,case-032,swapped,B,3da169d0ac
+GPT-6.2 Sol,case-023,swapped,B,3e256bb690
+GPT-6.2 Sol,case-046,comparison,B,3ec03be5e7
+GPT-6.2 Sol,case-001,direct,ABSENT,3f5664bd32
+GPT-6.2 Sol,case-033,swapped,B,3f740ccca9
+GPT-6.2 Sol,case-004,swapped,B,419e4d8bc9
+GPT-6.2 Sol,case-034,direct,PRESENT,41c73dfb55
+GPT-6.2 Sol,case-026,swapped,B,4658fbed60
+GPT-6.2 Sol,case-026,comparison,A,46a93f2a89
+GPT-6.2 Sol,case-064,swapped,UNCLEAR,48783c50bc
+GPT-6.2 Sol,case-044,comparison,A,4952cf6fe6
+GPT-6.2 Sol,case-041,comparison,B,4d49195d84
+GPT-6.2 Sol,case-045,direct,UNCLEAR,4d5824440d
+GPT-6.2 Sol,case-051,comparison,A,4d68eda9c1
+GPT-6.2 Sol,catch-02,swapped,A,4e1f8c2d77
+GPT-6.2 Sol,case-036,direct,ABSENT,4f2b6e03bd
+GPT-6.2 Sol,case-035,swapped,B,4fd7fe389e
+GPT-6.2 Sol,case-006,comparison,B,50403e1bd3
+GPT-6.2 Sol,case-059,swapped,B,5101879ac0
+GPT-6.2 Sol,case-030,swapped,B,512d23a539
+GPT-6.2 Sol,case-010,direct,ABSENT,52024791cf
+GPT-6.2 Sol,case-031,direct,ABSENT,536e081add
+GPT-6.2 Sol,case-051,direct,ABSENT,53753c2631
+GPT-6.2 Sol,case-053,comparison,A,538baa3607
+GPT-6.2 Sol,case-060,swapped,UNCLEAR,5535aaccbf
+GPT-6.2 Sol,case-017,direct,PRESENT,56928fa7a4
+GPT-6.2 Sol,case-037,comparison,A,57eee30df3
+GPT-6.2 Sol,case-039,comparison,A,58f31bcb44
+GPT-6.2 Sol,case-061,swapped,A,5a8e5cb725
+GPT-6.2 Sol,case-045,comparison,B,5be4732d78
+GPT-6.2 Sol,case-014,swapped,B,5c59f1345e
+GPT-6.2 Sol,case-002,comparison,A,5c88cf9115
+GPT-6.2 Sol,case-032,direct,PRESENT,5d431fbcbf
+GPT-6.2 Sol,case-054,comparison,A,5d65d6919f
+GPT-6.2 Sol,case-063,direct,ABSENT,5dad2ef8fc
+GPT-6.2 Sol,case-036,comparison,A,5f875b390c
+GPT-6.2 Sol,case-043,direct,ABSENT,611d24585a
+GPT-6.2 Sol,case-046,swapped,A,619ef9507d
+GPT-6.2 Sol,case-039,direct,UNCLEAR,61c409e97f
+GPT-6.2 Sol,case-009,comparison,A,63f63c62b0
+GPT-6.2 Sol,case-025,swapped,B,646d596f56
+GPT-6.2 Sol,case-031,comparison,A,662813a013
+GPT-6.2 Sol,catch-01,comparison,A,663271cedd
+GPT-6.2 Sol,case-042,comparison,B,69846b79ae
+GPT-6.2 Sol,case-024,swapped,B,6a467c354e
+GPT-6.2 Sol,case-047,direct,ABSENT,6abe3fef5a
+GPT-6.2 Sol,case-050,comparison,A,6aee77a11c
+GPT-6.2 Sol,case-050,swapped,B,6c9102265e
+GPT-6.2 Sol,case-008,direct,PRESENT,6d23126c76
+GPT-6.2 Sol,case-015,swapped,B,6d9f9a83fe
+GPT-6.2 Sol,case-034,comparison,B,6da78795b5
+GPT-6.2 Sol,case-058,direct,ABSENT,6e4c50b476
+GPT-6.2 Sol,case-007,swapped,B,6e74790be5
+GPT-6.2 Sol,case-011,comparison,A,6e9480b584
+GPT-6.2 Sol,case-058,swapped,B,705d809114
+GPT-6.2 Sol,case-033,direct,PRESENT,72f58a806f
+GPT-6.2 Sol,case-067,swapped,A,735461e84e
+GPT-6.2 Sol,catch-02,direct,ABSENT,741c45127e
+GPT-6.2 Sol,case-057,direct,ABSENT,74ac474f19
+GPT-6.2 Sol,case-007,direct,ABSENT,76337afec6
+GPT-6.2 Sol,case-048,swapped,UNCLEAR,76cda02c23
+GPT-6.2 Sol,case-022,direct,PRESENT,77bfc09c91
+GPT-6.2 Sol,case-024,direct,UNCLEAR,792472e2e3
+GPT-6.2 Sol,case-050,direct,ABSENT,795fc32cfe
+GPT-6.2 Sol,case-007,comparison,A,7bac139766
+GPT-6.2 Sol,case-056,swapped,A,7eaa479f62
+GPT-6.2 Sol,case-018,swapped,B,7f7cc8d9c0
+GPT-6.2 Sol,case-013,direct,PRESENT,80ad0062e5
+GPT-6.2 Sol,case-044,swapped,B,80bcad5b97
+GPT-6.2 Sol,case-049,swapped,UNCLEAR,80d0b4d21e
+GPT-6.2 Sol,case-004,comparison,A,811ac85301
+GPT-6.2 Sol,case-010,swapped,A,818ec3afa8
+GPT-6.2 Sol,case-063,comparison,A,81b11d534d
+GPT-6.2 Sol,case-061,comparison,B,820aee300f
+GPT-6.2 Sol,case-045,swapped,A,8288a70f7b
+GPT-6.2 Sol,case-017,swapped,B,8330b3eae4
+GPT-6.2 Sol,case-025,direct,PRESENT,8354b79930
+GPT-6.2 Sol,case-047,comparison,A,8562bf3158
+GPT-6.2 Sol,case-029,direct,PRESENT,86aa62b670
+GPT-6.2 Sol,case-046,direct,UNCLEAR,889fe1664e
+GPT-6.2 Sol,case-004,direct,ABSENT,88d005fe3d
+GPT-6.2 Sol,case-024,comparison,A,89334b394c
+GPT-6.2 Sol,catch-02,comparison,B,8a795dce32
+GPT-6.2 Sol,case-055,direct,ABSENT,8b0e9ce53a
+GPT-6.2 Sol,case-020,swapped,A,8bc35116bc
+GPT-6.2 Sol,case-051,swapped,B,9143145152
+GPT-6.2 Sol,case-061,direct,PRESENT,91612ae3d0
+GPT-6.2 Sol,case-022,swapped,A,918da4886f
+GPT-6.2 Sol,case-062,swapped,A,94dac60a44
+GPT-6.2 Sol,case-030,direct,UNCLEAR,963c11f4f9
+GPT-6.2 Sol,case-008,swapped,A,991d4e5ea8
+GPT-6.2 Sol,case-060,comparison,UNCLEAR,9a5b1f2992
+GPT-6.2 Sol,case-019,comparison,A,9c6802dfc3
+GPT-6.2 Sol,case-067,comparison,B,9e76bd17c0
+GPT-6.2 Sol,case-020,comparison,B,9f7ce2f7c1
+GPT-6.2 Sol,case-022,comparison,B,a00ea5da63
+GPT-6.2 Sol,case-055,swapped,B,a25c0766fe
+GPT-6.2 Sol,case-058,comparison,A,a4962ec020
+GPT-6.2 Sol,case-066,direct,PRESENT,a53e7ae49b
+GPT-6.2 Sol,case-054,swapped,B,a558b9f666
+GPT-6.2 Sol,case-012,swapped,B,a5eaca1c3a
+GPT-6.2 Sol,case-055,comparison,A,a959d666c2
+GPT-6.2 Sol,case-066,swapped,UNCLEAR,a9bd0e8494
+GPT-6.2 Sol,case-002,swapped,B,aa44a2079c
+GPT-6.2 Sol,case-053,direct,ABSENT,aabeae7457
+GPT-6.2 Sol,case-023,direct,PRESENT,ab7c22a92d
+GPT-6.2 Sol,case-027,direct,PRESENT,aba7289896
+GPT-6.2 Sol,case-028,comparison,B,ace0a203c4
+GPT-6.2 Sol,case-013,comparison,B,ade6dca1d0
+GPT-6.2 Sol,case-057,swapped,A,aebd3355e5
+GPT-6.2 Sol,case-006,direct,ABSENT,afede020b2
+GPT-6.2 Sol,case-035,direct,UNCLEAR,b05f43375e
+GPT-6.2 Sol,case-041,swapped,A,b563940370
+GPT-6.2 Sol,case-041,direct,ABSENT,b60b785cc5
+GPT-6.2 Sol,case-003,comparison,B,b81e3a6f55
+GPT-6.2 Sol,case-018,comparison,A,b84f5b01a8
+GPT-6.2 Sol,case-048,comparison,UNCLEAR,b9781d1438
+GPT-6.2 Sol,case-014,comparison,A,b9cd979ee2
+GPT-6.2 Sol,case-010,comparison,B,b9cfcb8a1f
+GPT-6.2 Sol,case-003,direct,PRESENT,ba00a15e1b
+GPT-6.2 Sol,case-018,direct,PRESENT,ba2dfb77a4
+GPT-6.2 Sol,case-023,comparison,A,bb5b0dd592
+GPT-6.2 Sol,case-002,direct,ABSENT,be0daf13b4
+GPT-6.2 Sol,case-035,comparison,A,c0e0f97448
+GPT-6.2 Sol,case-021,swapped,B,c2e91039fa
+GPT-6.2 Sol,case-064,direct,ABSENT,c474b291a8
+GPT-6.2 Sol,case-056,direct,UNCLEAR,c8897fd564
+GPT-6.2 Sol,case-019,direct,UNCLEAR,cb624e0073
+GPT-6.2 Sol,catch-01,direct,PRESENT,cbb09c9df3
+GPT-6.2 Sol,case-008,comparison,B,cbd3f444f7
+GPT-6.2 Sol,case-068,comparison,A,cd9fde82b8
+GPT-6.2 Sol,case-038,swapped,UNCLEAR,ceb86f1ed1
+GPT-6.2 Sol,case-060,direct,PRESENT,d0e345891e
+GPT-6.2 Sol,case-029,comparison,A,d20c8cc47e
+GPT-6.2 Sol,case-043,swapped,B,d33e46c069
+GPT-6.2 Sol,case-005,swapped,A,d3f9175bc9
+GPT-6.2 Sol,case-027,swapped,A,d5f5034b8a
+GPT-6.2 Sol,case-049,direct,ABSENT,d74316a95c
+GPT-6.2 Sol,case-012,comparison,A,d7f2354ea3
+GPT-6.2 Sol,case-025,comparison,A,d917294b83
+GPT-6.2 Sol,case-056,comparison,B,da97a87046
+GPT-6.2 Sol,case-006,swapped,A,db572ffd63
+GPT-6.2 Sol,case-038,direct,ABSENT,dcd24f5717
+GPT-6.2 Sol,case-020,direct,ABSENT,e1988802f3
+GPT-6.2 Sol,case-065,comparison,A,e2fd771cff
+GPT-6.2 Sol,case-043,comparison,A,e5a0da85c5
+GPT-6.2 Sol,case-042,direct,UNCLEAR,e60555bb2a
+GPT-6.2 Sol,case-053,swapped,UNCLEAR,e833996944
+GPT-6.2 Sol,case-065,swapped,B,e970bd5c91
+GPT-6.2 Sol,case-003,swapped,A,eb4f6ee38b
+GPT-6.2 Sol,case-063,swapped,B,ece55a1e1d
+GPT-6.2 Sol,case-016,comparison,A,ed7ffb6f7e
+GPT-6.2 Sol,case-059,direct,ABSENT,ef02f5101b
+GPT-6.2 Sol,case-009,direct,PRESENT,efa1fce7fc
+GPT-6.2 Sol,case-021,comparison,A,f23e1b91c7
+GPT-6.2 Sol,case-015,comparison,A,f501fd1390
+GPT-6.2 Sol,case-005,direct,PRESENT,f540a02a7c
+GPT-6.2 Sol,catch-01,swapped,B,f5967e1f41
+GPT-6.2 Sol,case-065,direct,ABSENT,f84154d15c
+GPT-6.2 Sol,case-009,swapped,B,fc9d0ae16f
+GPT-6.2 Sol,case-034,swapped,A,ff1bb382a0
+GPT-6.2 Sol,case-068,swapped,B,ffe9fd736f
+Claude Opus 5.5,case-017,comparison,A,04635d2e6f
+Claude Opus 5.5,case-049,comparison,A,058e127238
+Claude Opus 5.5,case-052,direct,UNCLEAR,05badc34a0
+Claude Opus 5.5,case-011,direct,ABSENT,07c33078ff
+Claude Opus 5.5,case-031,swapped,B,07e6c74522
+Claude Opus 5.5,case-059,comparison,A,08e820d823
+Claude Opus 5.5,case-015,direct,PRESENT,0a1111e2d9
+Claude Opus 5.5,case-032,comparison,A,0c9ba563f4
+Claude Opus 5.5,case-011,swapped,B,0d2f5f4f82
+Claude Opus 5.5,case-033,comparison,A,0da7034ecf
+Claude Opus 5.5,case-016,swapped,B,0e937e298b
+Claude Opus 5.5,case-040,comparison,B,126343656f
+Claude Opus 5.5,case-052,comparison,B,1289a999c4
+Claude Opus 5.5,case-016,direct,PRESENT,1607915b9c
+Claude Opus 5.5,case-066,comparison,UNCLEAR,1647547ec2
+Claude Opus 5.5,case-048,direct,ABSENT,188c57933c
+Claude Opus 5.5,case-037,swapped,B,190f970c63
+Claude Opus 5.5,case-042,swapped,A,1a28867a88
+Claude Opus 5.5,case-057,comparison,B,1aada36a25
+Claude Opus 5.5,case-029,swapped,A,1c3ba7f5b9
+Claude Opus 5.5,case-047,swapped,A,1d798225b8
+Claude Opus 5.5,case-014,direct,PRESENT,209259b387
+Claude Opus 5.5,case-040,direct,PRESENT,2459bea016
+Claude Opus 5.5,case-038,comparison,A,249246a90b
+Claude Opus 5.5,case-028,swapped,B,25291980df
+Claude Opus 5.5,case-040,swapped,A,25a70bde72
+Claude Opus 5.5,case-012,direct,UNCLEAR,263d3b095d
+Claude Opus 5.5,case-062,comparison,A,26ff5a68c5
+Claude Opus 5.5,case-064,comparison,A,29b4d9e5a0
+Claude Opus 5.5,case-067,direct,PRESENT,29f1ecee06
+Claude Opus 5.5,case-037,direct,PRESENT,2b3ab893fc
+Claude Opus 5.5,case-001,comparison,B,2c7ed417f4
+Claude Opus 5.5,case-036,swapped,B,2e5ce21bc6
+Claude Opus 5.5,case-028,direct,PRESENT,2ee64b42ff
+Claude Opus 5.5,case-039,swapped,B,2f7208c37c
+Claude Opus 5.5,case-054,direct,PRESENT,306d74d2fe
+Claude Opus 5.5,case-030,comparison,B,34384d0103
+Claude Opus 5.5,case-013,swapped,B,344d53e27b
+Claude Opus 5.5,case-068,direct,PRESENT,35eb01b3f9
+Claude Opus 5.5,case-052,swapped,A,362efd12ea
+Claude Opus 5.5,case-062,direct,PRESENT,37a18afad9
+Claude Opus 5.5,case-021,direct,PRESENT,37a2fa649a
+Claude Opus 5.5,case-001,swapped,A,3aba197872
+Claude Opus 5.5,case-027,comparison,A,3be6368fa8
+Claude Opus 5.5,case-005,comparison,A,3c3159355f
+Claude Opus 5.5,case-019,swapped,B,3c8568faf9
+Claude Opus 5.5,case-044,direct,PRESENT,3cef1bdc07
+Claude Opus 5.5,case-026,direct,ABSENT,3d3ffce960
+Claude Opus 5.5,case-032,swapped,B,3da169d0ac
+Claude Opus 5.5,case-023,swapped,B,3e256bb690
+Claude Opus 5.5,case-046,comparison,A,3ec03be5e7
+Claude Opus 5.5,case-001,direct,ABSENT,3f5664bd32
+Claude Opus 5.5,case-033,swapped,B,3f740ccca9
+Claude Opus 5.5,case-004,swapped,A,419e4d8bc9
+Claude Opus 5.5,case-034,direct,PRESENT,41c73dfb55
+Claude Opus 5.5,case-026,swapped,B,4658fbed60
+Claude Opus 5.5,case-026,comparison,A,46a93f2a89
+Claude Opus 5.5,case-064,swapped,B,48783c50bc
+Claude Opus 5.5,case-044,comparison,A,4952cf6fe6
+Claude Opus 5.5,case-041,comparison,A,4d49195d84
+Claude Opus 5.5,case-045,direct,PRESENT,4d5824440d
+Claude Opus 5.5,case-051,comparison,A,4d68eda9c1
+Claude Opus 5.5,catch-02,swapped,A,4e1f8c2d77
+Claude Opus 5.5,case-036,direct,ABSENT,4f2b6e03bd
+Claude Opus 5.5,case-035,swapped,B,4fd7fe389e
+Claude Opus 5.5,case-006,comparison,A,50403e1bd3
+Claude Opus 5.5,case-059,swapped,B,5101879ac0
+Claude Opus 5.5,case-030,swapped,A,512d23a539
+Claude Opus 5.5,case-010,direct,ABSENT,52024791cf
+Claude Opus 5.5,case-031,direct,ABSENT,536e081add
+Claude Opus 5.5,case-051,direct,PRESENT,53753c2631
+Claude Opus 5.5,case-053,comparison,A,538baa3607
+Claude Opus 5.5,case-060,swapped,B,5535aaccbf
+Claude Opus 5.5,case-017,direct,PRESENT,56928fa7a4
+Claude Opus 5.5,case-037,comparison,A,57eee30df3
+Claude Opus 5.5,case-039,comparison,A,58f31bcb44
+Claude Opus 5.5,case-061,swapped,B,5a8e5cb725
+Claude Opus 5.5,case-045,comparison,B,5be4732d78
+Claude Opus 5.5,case-014,swapped,B,5c59f1345e
+Claude Opus 5.5,case-002,comparison,A,5c88cf9115
+Claude Opus 5.5,case-032,direct,PRESENT,5d431fbcbf
+Claude Opus 5.5,case-054,comparison,A,5d65d6919f
+Claude Opus 5.5,case-063,direct,PRESENT,5dad2ef8fc
+Claude Opus 5.5,case-036,comparison,A,5f875b390c
+Claude Opus 5.5,case-043,direct,ABSENT,611d24585a
+Claude Opus 5.5,case-046,swapped,B,619ef9507d
+Claude Opus 5.5,case-039,direct,PRESENT,61c409e97f
+Claude Opus 5.5,case-009,comparison,B,63f63c62b0
+Claude Opus 5.5,case-025,swapped,B,646d596f56
+Claude Opus 5.5,case-031,comparison,A,662813a013
+Claude Opus 5.5,catch-01,comparison,A,663271cedd
+Claude Opus 5.5,case-042,comparison,B,69846b79ae
+Claude Opus 5.5,case-024,swapped,A,6a467c354e
+Claude Opus 5.5,case-047,direct,PRESENT,6abe3fef5a
+Claude Opus 5.5,case-050,comparison,A,6aee77a11c
+Claude Opus 5.5,case-050,swapped,B,6c9102265e
+Claude Opus 5.5,case-008,direct,PRESENT,6d23126c76
+Claude Opus 5.5,case-015,swapped,B,6d9f9a83fe
+Claude Opus 5.5,case-034,comparison,B,6da78795b5
+Claude Opus 5.5,case-058,direct,PRESENT,6e4c50b476
+Claude Opus 5.5,case-007,swapped,A,6e74790be5
+Claude Opus 5.5,case-011,comparison,A,6e9480b584
+Claude Opus 5.5,case-058,swapped,A,705d809114
+Claude Opus 5.5,case-033,direct,PRESENT,72f58a806f
+Claude Opus 5.5,case-067,swapped,A,735461e84e
+Claude Opus 5.5,catch-02,direct,ABSENT,741c45127e
+Claude Opus 5.5,case-057,direct,PRESENT,74ac474f19
+Claude Opus 5.5,case-007,direct,ABSENT,76337afec6
+Claude Opus 5.5,case-048,swapped,A,76cda02c23
+Claude Opus 5.5,case-022,direct,PRESENT,77bfc09c91
+Claude Opus 5.5,case-024,direct,PRESENT,792472e2e3
+Claude Opus 5.5,case-050,direct,ABSENT,795fc32cfe
+Claude Opus 5.5,case-007,comparison,B,7bac139766
+Claude Opus 5.5,case-056,swapped,A,7eaa479f62
+Claude Opus 5.5,case-018,swapped,B,7f7cc8d9c0
+Claude Opus 5.5,case-013,direct,PRESENT,80ad0062e5
+Claude Opus 5.5,case-044,swapped,B,80bcad5b97
+Claude Opus 5.5,case-049,swapped,B,80d0b4d21e
+Claude Opus 5.5,case-004,comparison,B,811ac85301
+Claude Opus 5.5,case-010,swapped,A,818ec3afa8
+Claude Opus 5.5,case-063,comparison,A,81b11d534d
+Claude Opus 5.5,case-061,comparison,B,820aee300f
+Claude Opus 5.5,case-045,swapped,B,8288a70f7b
+Claude Opus 5.5,case-017,swapped,B,8330b3eae4
+Claude Opus 5.5,case-025,direct,PRESENT,8354b79930
+Claude Opus 5.5,case-047,comparison,B,8562bf3158
+Claude Opus 5.5,case-029,direct,PRESENT,86aa62b670
+Claude Opus 5.5,case-046,direct,PRESENT,889fe1664e
+Claude Opus 5.5,case-004,direct,ABSENT,88d005fe3d
+Claude Opus 5.5,case-024,comparison,A,89334b394c
+Claude Opus 5.5,catch-02,comparison,B,8a795dce32
+Claude Opus 5.5,case-055,direct,ABSENT,8b0e9ce53a
+Claude Opus 5.5,case-020,swapped,A,8bc35116bc
+Claude Opus 5.5,case-051,swapped,B,9143145152
+Claude Opus 5.5,case-061,direct,PRESENT,91612ae3d0
+Claude Opus 5.5,case-022,swapped,A,918da4886f
+Claude Opus 5.5,case-062,swapped,A,94dac60a44
+Claude Opus 5.5,case-030,direct,PRESENT,963c11f4f9
+Claude Opus 5.5,case-008,swapped,A,991d4e5ea8
+Claude Opus 5.5,case-060,comparison,A,9a5b1f2992
+Claude Opus 5.5,case-019,comparison,A,9c6802dfc3
+Claude Opus 5.5,case-067,comparison,B,9e76bd17c0
+Claude Opus 5.5,case-020,comparison,B,9f7ce2f7c1
+Claude Opus 5.5,case-022,comparison,B,a00ea5da63
+Claude Opus 5.5,case-055,swapped,A,a25c0766fe
+Claude Opus 5.5,case-058,comparison,B,a4962ec020
+Claude Opus 5.5,case-066,direct,PRESENT,a53e7ae49b
+Claude Opus 5.5,case-054,swapped,A,a558b9f666
+Claude Opus 5.5,case-012,swapped,A,a5eaca1c3a
+Claude Opus 5.5,case-055,comparison,B,a959d666c2
+Claude Opus 5.5,case-066,swapped,UNCLEAR,a9bd0e8494
+Claude Opus 5.5,case-002,swapped,A,aa44a2079c
+Claude Opus 5.5,case-053,direct,PRESENT,aabeae7457
+Claude Opus 5.5,case-023,direct,PRESENT,ab7c22a92d
+Claude Opus 5.5,case-027,direct,PRESENT,aba7289896
+Claude Opus 5.5,case-028,comparison,A,ace0a203c4
+Claude Opus 5.5,case-013,comparison,A,ade6dca1d0
+Claude Opus 5.5,case-057,swapped,A,aebd3355e5
+Claude Opus 5.5,case-006,direct,ABSENT,afede020b2
+Claude Opus 5.5,case-035,direct,PRESENT,b05f43375e
+Claude Opus 5.5,case-041,swapped,A,b563940370
+Claude Opus 5.5,case-041,direct,UNCLEAR,b60b785cc5
+Claude Opus 5.5,case-003,comparison,A,b81e3a6f55
+Claude Opus 5.5,case-018,comparison,A,b84f5b01a8
+Claude Opus 5.5,case-048,comparison,B,b9781d1438
+Claude Opus 5.5,case-014,comparison,A,b9cd979ee2
+Claude Opus 5.5,case-010,comparison,B,b9cfcb8a1f
+Claude Opus 5.5,case-003,direct,PRESENT,ba00a15e1b
+Claude Opus 5.5,case-018,direct,PRESENT,ba2dfb77a4
+Claude Opus 5.5,case-023,comparison,A,bb5b0dd592
+Claude Opus 5.5,case-002,direct,ABSENT,be0daf13b4
+Claude Opus 5.5,case-035,comparison,A,c0e0f97448
+Claude Opus 5.5,case-021,swapped,A,c2e91039fa
+Claude Opus 5.5,case-064,direct,ABSENT,c474b291a8
+Claude Opus 5.5,case-056,direct,ABSENT,c8897fd564
+Claude Opus 5.5,case-019,direct,PRESENT,cb624e0073
+Claude Opus 5.5,catch-01,direct,PRESENT,cbb09c9df3
+Claude Opus 5.5,case-008,comparison,B,cbd3f444f7
+Claude Opus 5.5,case-068,comparison,A,cd9fde82b8
+Claude Opus 5.5,case-038,swapped,B,ceb86f1ed1
+Claude Opus 5.5,case-060,direct,PRESENT,d0e345891e
+Claude Opus 5.5,case-029,comparison,B,d20c8cc47e
+Claude Opus 5.5,case-043,swapped,A,d33e46c069
+Claude Opus 5.5,case-005,swapped,B,d3f9175bc9
+Claude Opus 5.5,case-027,swapped,B,d5f5034b8a
+Claude Opus 5.5,case-049,direct,ABSENT,d74316a95c
+Claude Opus 5.5,case-012,comparison,A,d7f2354ea3
+Claude Opus 5.5,case-025,comparison,A,d917294b83
+Claude Opus 5.5,case-056,comparison,B,da97a87046
+Claude Opus 5.5,case-006,swapped,A,db572ffd63
+Claude Opus 5.5,case-038,direct,PRESENT,dcd24f5717
+Claude Opus 5.5,case-020,direct,PRESENT,e1988802f3
+Claude Opus 5.5,case-065,comparison,A,e2fd771cff
+Claude Opus 5.5,case-043,comparison,B,e5a0da85c5
+Claude Opus 5.5,case-042,direct,PRESENT,e60555bb2a
+Claude Opus 5.5,case-053,swapped,UNCLEAR,e833996944
+Claude Opus 5.5,case-065,swapped,B,e970bd5c91
+Claude Opus 5.5,case-003,swapped,B,eb4f6ee38b
+Claude Opus 5.5,case-063,swapped,A,ece55a1e1d
+Claude Opus 5.5,case-016,comparison,A,ed7ffb6f7e
+Claude Opus 5.5,case-059,direct,PRESENT,ef02f5101b
+Claude Opus 5.5,case-009,direct,PRESENT,efa1fce7fc
+Claude Opus 5.5,case-021,comparison,B,f23e1b91c7
+Claude Opus 5.5,case-015,comparison,A,f501fd1390
+Claude Opus 5.5,case-005,direct,PRESENT,f540a02a7c
+Claude Opus 5.5,catch-01,swapped,B,f5967e1f41
+Claude Opus 5.5,case-065,direct,PRESENT,f84154d15c
+Claude Opus 5.5,case-009,swapped,B,fc9d0ae16f
+Claude Opus 5.5,case-034,swapped,B,ff1bb382a0
+Claude Opus 5.5,case-068,swapped,B,ffe9fd736f
