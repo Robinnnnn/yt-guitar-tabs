@@ -30,3 +30,5 @@ At 2.103 s in the sweep, Gemini preferred fourth string, fret 7 for A3 (84.2%), 
 We blanked four evenly spaced cases per recording and repeated the same prompts. Gemini answered “unclear” on 8/8, Clef on 7/8, and each HeyGen model on 2/8. Neither HeyGen model ever chose “unclear” on the 95 real clips. A model willing to name a fret on a completely black clip is a poor basis for an automatic edit.
 
 All 412 charges were matched to unique provider generation receipts. The 380 performance requests cost $0.05290225, the 32 black controls cost $0.00423038, and total inference cost was **$0.05713263**, excluding local compute. The experiment used previously studied excerpts, single-note alternatives, and one prompt and response per model per clip. More players, camera angles and chords are needed before generalizing. [Per-note results](video-decision-cases.csv)
+
+[Follow-up: choosing neighboring fingerings together](joint-fingerings/README.md)
