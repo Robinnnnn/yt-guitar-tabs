@@ -1,0 +1,28 @@
+model,stage,planned_case_questions,returned_case_questions,valid_case_questions,generated_responses,reported_cost_count,independently_receipted_count,reported_cost_usd,wall_span_seconds,active_wall_seconds,median_request_seconds
+google/gemini-decision-1,shared,72,72,72,72,72,72,0.0079081,21.96,20.68,0.68
+google/gemini-decision-1,pilot,6,6,6,6,6,6,0.0006586,1.0,1.0,0.94
+google/gemini-decision-1,expanded,132,132,132,132,132,132,0.0144948,21.8,21.8,0.68
+cloudflare/clef-omni,shared,72,72,72,72,72,72,0.01671495,14.47,14.44,0.71
+cloudflare/clef-omni,pilot,6,6,6,6,6,6,0.00139230,2.55,2.55,0.87
+heygen/heygen-decision-1,shared,72,72,72,72,72,72,0.01407518,30.19,30.19,1.73
+heygen/heygen-decision-1,pilot,6,6,6,6,6,6,0.00117236,4.39,4.39,1.83
+heygen/heygen-decision-1-turbo,shared,72,72,72,72,72,72,0.00904833,30.98,30.98,1.72
+heygen/heygen-decision-1-turbo,pilot,6,6,6,6,6,6,0.00075366,4.88,4.88,1.99
+google/gemini-3.8-flash,shared,72,72,72,72,72,72,0.24554925,324.97,309.47,7.84
+google/gemini-3.8-flash,pilot,6,6,6,6,6,6,0.02677425,22.27,22.27,8.12
+google/gemini-4-carbon,shared,72,72,72,72,72,72,1.138860,573.99,568.92,9.97
+google/gemini-4-carbon,pilot,6,6,6,6,6,6,0.033656,9.05,9.05,5.92
+google/gemini-4-carbon,holdout,126,126,126,126,126,125,2.995428,451.73,451.73,10.24
+mistralai/voxtral-small-24b-2507,shared,72,72,72,72,72,72,0.0517293,317.55,65.77,0.91
+mistralai/voxtral-small-24b-2507,pilot,6,6,6,6,6,6,0.0043106,1.56,1.56,1.37
+openai/gpt-audio,shared,72,72,64,72,72,72,0.2073980,319.58,63.06,0.89
+openai/gpt-audio,pilot,6,6,6,6,6,6,0.0171240,3.68,3.68,1.11
+openai/gpt-audio-mini,shared,72,72,70,72,72,72,0.0110520,318.56,60.8,0.84
+openai/gpt-audio-mini,pilot,6,6,6,6,6,6,0.0009120,1.63,1.63,1.31
+qwen/qwen3.8-omni-flash,shared,72,72,72,72,72,72,0.22199256,552.56,552.56,108.51
+qwen/qwen3.8-omni-flash,pilot,6,6,6,6,6,6,0.02256168,230.98,230.98,140.8
+All models,shared,720,720,710,720,720,720,1.92432767,574.01,574.01,1.43
+All models,pilot,60,60,60,60,60,60,0.10931545,285.97,236.87,1.59
+All models,expanded,132,132,132,132,132,132,0.0144948,21.8,21.8,0.68
+All models,holdout,126,126,126,126,126,125,2.995428,451.73,451.73,10.24
+All models,all,1038,1038,1028,1038,1038,1037,5.04356592,875.25,826.15,1.49

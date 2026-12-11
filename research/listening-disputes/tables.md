@@ -538,4 +538,3 @@ Each row reports one recording and model. The main decision rule uses the first 
 | GuitarTECHS_P3_04 | gemini-4-carbon | 4 | 3 | 4 | 0 | 0 | 0 | 3 | 0.034432 | 38.902 |
 | GuitarTECHS_P3_05 | gemini-4-carbon | 3 | 3 | 3 | 0 | 0 | 1 | 2 | 0.034804 | 35.905 |
 | GuitarTECHS_P3_06 | gemini-4-carbon | 4 | 3 | 4 | 0 | 0 | 1 | 2 | 0.033496 | 38.258 |
-

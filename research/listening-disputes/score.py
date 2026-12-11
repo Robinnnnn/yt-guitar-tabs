@@ -518,7 +518,7 @@ def table_text(result):
             )
             + [""]
         )
-    return "\n".join(docs) + "\n"
+    return "\n".join(docs).rstrip() + "\n"
 
 
 def main():
