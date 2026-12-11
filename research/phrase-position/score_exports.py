@@ -80,6 +80,11 @@ def metrics(folder, refs, positions):
                 counts['referenceOpen'] += ref[1] == 0
                 counts['openCorrectBefore'] += ref[1] == 0 and correct_base
                 counts['openCorrectAfter'] += ref[1] == 0 and correct_new
+    for mode in ('video', 'swapped'):
+        for field in ('Changed', 'UnalignedChanges', 'Correct', 'Fixes', 'Spoils'):
+            counts.setdefault(mode + field, 0)
+    for field in ('baselineCorrect', 'referenceOpen', 'openCorrectBefore', 'openCorrectAfter'):
+        counts.setdefault(field, 0)
     return dict(counts)
 
 
