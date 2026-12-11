@@ -25,10 +25,10 @@ The common test scheduled 24 disputes for each model, including the unscored Noc
 | Shared sample | 720 | 720 | 710 | 720 | $1.924328 | 574.01 | 1.43 |
 | Synthetic controls | 60 | 60 | 60 | 60 | $0.109315 | 285.97 | 1.59 |
 | Additional Gemini Decisions cases | 132 | 132 | 132 | 132 | $0.014495 | 21.80 | 0.68 |
-| Gemini 4 Carbon pickup-annotated holdout | 126 | 126 | 126 | 125 | $2.995428 | 451.73 | 10.24 |
-| Everything | 1038 | 1038 | 1028 | 1037 | $5.043566 | 875.25 | 1.49 |
+| Gemini 4 Carbon pickup-annotated holdout | 126 | 126 | 126 | 126 | $2.995428 | 451.73 | 10.24 |
+| Everything | 1038 | 1038 | 1028 | 1038 | $5.043566 | 875.25 | 1.49 |
 
-OpenRouter returned generation IDs for 1038 responses. 1038 had reported charges. The generation lookup independently confirmed 1037 charges. The balance uses the charges originally reported by the API. Totals use each generation ID once. An answer counted as valid if it matched an allowed option, including “unclear.”
+OpenRouter returned generation IDs for 1038 responses. 1038 had reported charges. The generation lookup independently confirmed 1038 charges. Totals use each generation ID once. An answer counted as valid if it matched an allowed option, including “unclear.”
 
 Wall span runs from the first observed request start to the final response in the group, including queueing, retries recorded within a request, and gaps between runs. Requests from different models ran concurrently. The total uses timestamps across all runs. The CSV also gives the union of intervals when at least one recorded request was active. Durations measure client-observed inference calls. Local preparation and separate receipt lookups are excluded.
 
