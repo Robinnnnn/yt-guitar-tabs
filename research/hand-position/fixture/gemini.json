@@ -1,0 +1,733 @@
+{
+ "songs": {
+  "rwg": [
+   {
+    "id": 0,
+    "band": null
+   },
+   {
+    "id": 1,
+    "band": null
+   },
+   {
+    "id": 2,
+    "band": null
+   },
+   {
+    "id": 3,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 4,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 5,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 6,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 7,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 8,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 9,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 10,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 11,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 12,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 13,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 14,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 15,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 16,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 17,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 18,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 19,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 20,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 21,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 22,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 23,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 24,
+    "band": null
+   }
+  ],
+  "sweep": [
+   {
+    "id": 0,
+    "band": null
+   },
+   {
+    "id": 1,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 2,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 3,
+    "band": null
+   },
+   {
+    "id": 4,
+    "band": null
+   },
+   {
+    "id": 5,
+    "band": null
+   },
+   {
+    "id": 6,
+    "band": null
+   },
+   {
+    "id": 7,
+    "band": null
+   },
+   {
+    "id": 8,
+    "band": null
+   },
+   {
+    "id": 9,
+    "band": null
+   },
+   {
+    "id": 10,
+    "band": null
+   },
+   {
+    "id": 11,
+    "band": null
+   },
+   {
+    "id": 12,
+    "band": null
+   },
+   {
+    "id": 13,
+    "band": null
+   },
+   {
+    "id": 14,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 15,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 16,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 17,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 18,
+    "band": [
+     9,
+     12
+    ]
+   },
+   {
+    "id": 19,
+    "band": [
+     9,
+     12
+    ]
+   }
+  ],
+  "vibrato": [
+   {
+    "id": 0,
+    "band": null
+   },
+   {
+    "id": 1,
+    "band": null
+   },
+   {
+    "id": 2,
+    "band": null
+   },
+   {
+    "id": 3,
+    "band": null
+   },
+   {
+    "id": 4,
+    "band": null
+   },
+   {
+    "id": 5,
+    "band": null
+   },
+   {
+    "id": 6,
+    "band": null
+   },
+   {
+    "id": 7,
+    "band": null
+   },
+   {
+    "id": 8,
+    "band": null
+   },
+   {
+    "id": 9,
+    "band": null
+   },
+   {
+    "id": 10,
+    "band": null
+   },
+   {
+    "id": 11,
+    "band": null
+   },
+   {
+    "id": 12,
+    "band": null
+   },
+   {
+    "id": 13,
+    "band": null
+   },
+   {
+    "id": 14,
+    "band": null
+   },
+   {
+    "id": 15,
+    "band": null
+   },
+   {
+    "id": 16,
+    "band": null
+   },
+   {
+    "id": 17,
+    "band": null
+   },
+   {
+    "id": 18,
+    "band": null
+   },
+   {
+    "id": 19,
+    "band": null
+   },
+   {
+    "id": 20,
+    "band": null
+   },
+   {
+    "id": 21,
+    "band": null
+   },
+   {
+    "id": 22,
+    "band": null
+   },
+   {
+    "id": 23,
+    "band": null
+   },
+   {
+    "id": 24,
+    "band": null
+   },
+   {
+    "id": 25,
+    "band": null
+   },
+   {
+    "id": 26,
+    "band": null
+   },
+   {
+    "id": 27,
+    "band": null
+   },
+   {
+    "id": 28,
+    "band": null
+   },
+   {
+    "id": 29,
+    "band": null
+   },
+   {
+    "id": 30,
+    "band": null
+   },
+   {
+    "id": 31,
+    "band": null
+   },
+   {
+    "id": 32,
+    "band": null
+   },
+   {
+    "id": 33,
+    "band": null
+   }
+  ],
+  "romance": [
+   {
+    "id": 0,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 1,
+    "band": null
+   },
+   {
+    "id": 2,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 3,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 4,
+    "band": null
+   },
+   {
+    "id": 5,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 6,
+    "band": null
+   },
+   {
+    "id": 7,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 8,
+    "band": null
+   },
+   {
+    "id": 9,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 10,
+    "band": null
+   },
+   {
+    "id": 11,
+    "band": null
+   },
+   {
+    "id": 12,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 13,
+    "band": null
+   },
+   {
+    "id": 14,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 15,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 16,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 17,
+    "band": [
+     5,
+     8
+    ]
+   },
+   {
+    "id": 18,
+    "band": null
+   },
+   {
+    "id": 19,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 20,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 21,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 22,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 23,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 24,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 25,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 26,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 27,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 28,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 29,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 30,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 31,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 32,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 33,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 34,
+    "band": [
+     1,
+     4
+    ]
+   },
+   {
+    "id": 35,
+    "band": null
+   },
+   {
+    "id": 36,
+    "band": [
+     1,
+     4
+    ]
+   }
+  ],
+  "nocturne": [
+   {
+    "id": 41,
+    "band": null
+   },
+   {
+    "id": 42,
+    "band": null
+   },
+   {
+    "id": 43,
+    "band": null
+   },
+   {
+    "id": 44,
+    "band": null
+   },
+   {
+    "id": 45,
+    "band": null
+   },
+   {
+    "id": 46,
+    "band": null
+   },
+   {
+    "id": 47,
+    "band": null
+   },
+   {
+    "id": 48,
+    "band": null
+   },
+   {
+    "id": 49,
+    "band": null
+   },
+   {
+    "id": 50,
+    "band": null
+   },
+   {
+    "id": 51,
+    "band": null
+   },
+   {
+    "id": 52,
+    "band": null
+   },
+   {
+    "id": 53,
+    "band": null
+   },
+   {
+    "id": 54,
+    "band": null
+   },
+   {
+    "id": 55,
+    "band": null
+   },
+   {
+    "id": 56,
+    "band": null
+   },
+   {
+    "id": 57,
+    "band": null
+   },
+   {
+    "id": 58,
+    "band": null
+   },
+   {
+    "id": 59,
+    "band": null
+   },
+   {
+    "id": 60,
+    "band": null
+   },
+   {
+    "id": 61,
+    "band": null
+   }
+  ]
+ }
+}

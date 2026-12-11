@@ -45,6 +45,8 @@ The experimental ruler finds the nut and fret wires across several frames within
 - One GLM hand-range estimate on another electric take cost $0.014768 and raised exact placements from 3/21 to 5/21. Five target fingerings were missing from the original choices. Adding those options on this development take led to just one further correct selection. On two additional takes, the existing options already covered all 20 aligned targets. A local selector supplied with one manually calibrated image per take improved 9/20 to 12/20, with no losses. Only 20 of 41 written attacks aligned to detected notes. [Guitar style dataset](https://zenodo.org/records/10075352)
 - On five further take IDs from an independent still-image dataset, one manually calibrated photo per setup registered onto all ten target photos. Fingertip tracking gave the exact fret for 22/28 annotated pressed fingers, missed one by a fret and abstained on five. Nine of twelve **unpressed** fingers also projected into playable fret cells. A hand location helps establish a candidate while the audio supplies independent evidence that a note sounded. [Guitar Transcription Dataset](https://www.kaggle.com/datasets/jacksonlightfoot/guitar-transcription-dataset)
 
+On the five-excerpt follow-up, fully automatic geometry supplied seven ranges and added zero exact matches. Gemini hand ranges fixed six high-register notes and spoiled two correct open strings. [Read the per-recording comparison](hand-position/README.md).
+
 ## Follow-up experiment
 
 The follow-up tested three overtone filters and a bass-duration adjustment. Across 160 fresh recordings the conservative filter removed 38 extras and one real octave note. [Read the note-detection results](note-detection.md).

@@ -1,0 +1,9 @@
+# Gemini Decisions fretting-hand range
+
+The only model input is a single JPEG of the frame displayed at an attack on the already notation-free video. Decode in display order, choose the last frame starting at or before the event, and use the entire supplied view at up to 1,280 pixels wide. Each attack stands alone across cuts. Simultaneous notes share their attack’s answer. Reuse an identical image and prompt. Prior full-fingering votes and model estimates of nut locations answer different questions.
+
+Use the existing OpenRouter Decisions endpoint with `google/gemini-decision-1`. Give it the labels for the entire playable neck in contiguous intervals of four frets (shorten the last interval at the last playable fret) and “unclear.” Ask where the center of the active fretting fingertips lies, counting relative to the capo if present. A player can have the hand over fret five while an open string rings. Pitches, candidate preferences, baseline, song identity, reference labels and timing neighbors are absent from the prompt. Selecting from the full set of neck regions gives the model the freedom to report a hand position even when the mapper offered no fret there.
+
+Take the chosen interval only for a non-unclear response with probability at least 0.50 and a lead of at least 0.10 over the next option, using the prior release’s primary probability and margin gate. All other answers abstain. The full prompt is in `region.py`. No thresholds are tuned after scoring.
+
+The per-song wall clock includes probing and decoding video and concurrent model requests. Report the number of provider requests separately from attacks. Reconcile distinct provider return IDs against itemized generation receipts, keeping unindexed response costs distinguishable from missing prices. The receipt audit is outside the estimator’s measured runtime.

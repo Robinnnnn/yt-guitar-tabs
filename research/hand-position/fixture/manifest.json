@@ -1,0 +1,6276 @@
+{
+ "songs": [
+  {
+   "id": "rwg",
+   "title": "RWG alternate picking 2",
+   "video": "rwg.mp4",
+   "videoSha256": "5d093f03b406551d9b19aca24c89a943c532d1143de3ee09a72c05970096b413",
+   "start": 0,
+   "end": 3.466,
+   "sourceOffset": 0,
+   "videoView": "original performance view",
+   "capo": 0,
+   "frets": 22,
+   "tuning": [
+    64,
+    59,
+    55,
+    50,
+    45,
+    40
+   ],
+   "events": [
+    {
+     "id": 0,
+     "time": 0.37152,
+     "notes": [
+      {
+       "start": 0.37152,
+       "end": 0.47601,
+       "pitch": 81,
+       "strength": 0.475,
+       "velocity": 68,
+       "string": 1,
+       "fret": 17,
+       "raw_end": 0.47601
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       17
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        22
+       ]
+      ],
+      [
+       [
+        1,
+        17
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "time": 0.47601,
+     "notes": [
+      {
+       "start": 0.47601,
+       "end": 0.62694,
+       "pitch": 79,
+       "strength": 0.614,
+       "velocity": 79,
+       "string": 1,
+       "fret": 15,
+       "raw_end": 0.62694
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       15
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        15
+       ]
+      ],
+      [
+       [
+        2,
+        20
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "time": 0.55728,
+     "notes": [
+      {
+       "start": 0.55728,
+       "end": 0.67338,
+       "pitch": 76,
+       "strength": 0.603,
+       "velocity": 78,
+       "string": 2,
+       "fret": 17,
+       "raw_end": 0.70821
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       17
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        21
+       ]
+      ],
+      [
+       [
+        2,
+        17
+       ]
+      ],
+      [
+       [
+        1,
+        12
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "time": 0.67338,
+     "notes": [
+      {
+       "start": 0.67338,
+       "end": 0.87075,
+       "pitch": 74,
+       "strength": 0.455,
+       "velocity": 66,
+       "string": 2,
+       "fret": 15,
+       "raw_end": 0.87075
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       15
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        15
+       ]
+      ],
+      [
+       [
+        1,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        19
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "time": 0.76626,
+     "notes": [
+      {
+       "start": 0.76626,
+       "end": 0.88236,
+       "pitch": 71,
+       "strength": 0.52,
+       "velocity": 72,
+       "string": 3,
+       "fret": 16,
+       "raw_end": 0.88236
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       16
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        2,
+        12
+       ]
+      ],
+      [
+       [
+        3,
+        16
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "time": 0.87075,
+     "notes": [
+      {
+       "start": 0.87075,
+       "end": 1.06812,
+       "pitch": 74,
+       "strength": 0.399,
+       "velocity": 62,
+       "string": 2,
+       "fret": 15,
+       "raw_end": 1.06812
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       15
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        15
+       ]
+      ],
+      [
+       [
+        3,
+        19
+       ]
+      ],
+      [
+       [
+        1,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 6,
+     "time": 0.97524,
+     "notes": [
+      {
+       "start": 0.97524,
+       "end": 1.06812,
+       "pitch": 76,
+       "strength": 0.577,
+       "velocity": 76,
+       "string": 1,
+       "fret": 12,
+       "raw_end": 1.12617
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       12
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        21
+       ]
+      ],
+      [
+       [
+        1,
+        12
+       ]
+      ],
+      [
+       [
+        2,
+        17
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 7,
+     "time": 1.06812,
+     "notes": [
+      {
+       "start": 1.06812,
+       "end": 1.18422,
+       "pitch": 74,
+       "strength": 0.508,
+       "velocity": 71,
+       "string": 1,
+       "fret": 10,
+       "raw_end": 1.18422
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       10
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        10
+       ]
+      ],
+      [
+       [
+        2,
+        15
+       ]
+      ],
+      [
+       [
+        3,
+        19
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 8,
+     "time": 1.21905,
+     "notes": [
+      {
+       "start": 1.21905,
+       "end": 1.28871,
+       "pitch": 71,
+       "strength": 0.55,
+       "velocity": 74,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 1.32354
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        12
+       ]
+      ],
+      [
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        3,
+        16
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 9,
+     "time": 1.28871,
+     "notes": [
+      {
+       "start": 1.28871,
+       "end": 1.35837,
+       "pitch": 69,
+       "strength": 0.269,
+       "velocity": 52,
+       "string": 1,
+       "fret": 5,
+       "raw_end": 1.47447
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       5
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        2,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        14
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 10,
+     "time": 1.35837,
+     "notes": [
+      {
+       "start": 1.35837,
+       "end": 1.43964,
+       "pitch": 67,
+       "strength": 0.309,
+       "velocity": 55,
+       "string": 1,
+       "fret": 3,
+       "raw_end": 1.43964
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       3
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        8
+       ]
+      ],
+      [
+       [
+        3,
+        12
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 11,
+     "time": 1.47447,
+     "notes": [
+      {
+       "start": 1.47447,
+       "end": 1.59057,
+       "pitch": 69,
+       "strength": 0.521,
+       "velocity": 72,
+       "string": 1,
+       "fret": 5,
+       "raw_end": 1.59057
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       5
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        2,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        14
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 12,
+     "time": 1.59057,
+     "notes": [
+      {
+       "start": 1.59057,
+       "end": 1.67184,
+       "pitch": 71,
+       "strength": 0.414,
+       "velocity": 63,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 1.67184
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        2,
+        12
+       ]
+      ],
+      [
+       [
+        3,
+        16
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 13,
+     "time": 1.79955,
+     "notes": [
+      {
+       "start": 1.79955,
+       "end": 1.91565,
+       "pitch": 67,
+       "strength": 0.502,
+       "velocity": 70,
+       "string": 2,
+       "fret": 8,
+       "raw_end": 1.91565
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       8
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        3,
+        12
+       ]
+      ],
+      [
+       [
+        2,
+        8
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 14,
+     "time": 1.89243,
+     "notes": [
+      {
+       "start": 1.89243,
+       "end": 2.06786,
+       "pitch": 64,
+       "strength": 0.39,
+       "velocity": 61,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 2.06786
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 15,
+     "time": 2.06786,
+     "notes": [
+      {
+       "start": 2.06786,
+       "end": 2.27684,
+       "pitch": 64,
+       "strength": 0.295,
+       "velocity": 54,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 2.27684
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        9
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 16,
+     "time": 2.16074,
+     "notes": [
+      {
+       "start": 2.16074,
+       "end": 2.27684,
+       "pitch": 67,
+       "strength": 0.439,
+       "velocity": 65,
+       "string": 2,
+       "fret": 8,
+       "raw_end": 2.27684
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       8
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        12
+       ]
+      ],
+      [
+       [
+        2,
+        8
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 17,
+     "time": 2.27684,
+     "notes": [
+      {
+       "start": 2.27684,
+       "end": 2.41616,
+       "pitch": 64,
+       "strength": 0.51,
+       "velocity": 71,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 2.41616
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 18,
+     "time": 2.36972,
+     "notes": [
+      {
+       "start": 2.36972,
+       "end": 2.49743,
+       "pitch": 62,
+       "strength": 0.41,
+       "velocity": 63,
+       "string": 3,
+       "fret": 7,
+       "raw_end": 2.49743
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        3
+       ]
+      ],
+      [
+       [
+        3,
+        7
+       ]
+      ],
+      [
+       [
+        4,
+        12
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 19,
+     "time": 2.48582,
+     "notes": [
+      {
+       "start": 2.48582,
+       "end": 2.6948,
+       "pitch": 59,
+       "strength": 0.291,
+       "velocity": 53,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 2.6948
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 20,
+     "time": 2.59031,
+     "notes": [
+      {
+       "start": 2.59031,
+       "end": 2.6948,
+       "pitch": 57,
+       "strength": 0.478,
+       "velocity": 68,
+       "string": 4,
+       "fret": 7,
+       "raw_end": 2.6948
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        7
+       ]
+      ],
+      [
+       [
+        5,
+        12
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 21,
+     "time": 2.6948,
+     "notes": [
+      {
+       "start": 2.6948,
+       "end": 2.78768,
+       "pitch": 59,
+       "strength": 0.484,
+       "velocity": 69,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 2.78768
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 22,
+     "time": 2.97344,
+     "notes": [
+      {
+       "start": 2.97344,
+       "end": 3.11276,
+       "pitch": 57,
+       "strength": 0.47,
+       "velocity": 68,
+       "string": 4,
+       "fret": 7,
+       "raw_end": 3.11276
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        12
+       ]
+      ],
+      [
+       [
+        4,
+        7
+       ]
+      ],
+      [
+       [
+        3,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 23,
+     "time": 3.08954,
+     "notes": [
+      {
+       "start": 3.08954,
+       "end": 3.19403,
+       "pitch": 55,
+       "strength": 0.43,
+       "velocity": 64,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 3.19403
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 24,
+     "time": 3.18242,
+     "notes": [
+      {
+       "start": 3.18242,
+       "end": 3.37979,
+       "pitch": 52,
+       "strength": 0.723,
+       "velocity": 88,
+       "string": 5,
+       "fret": 7,
+       "raw_end": 3.37979
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        12
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "title": "Palm Bay sweep picking 2",
+   "video": "sweep.mp4",
+   "videoSha256": "356f783042f71c85e06bf0530f34fec7bbbdc0c3186c484a1f6928409ba05455",
+   "start": 0,
+   "end": 4,
+   "sourceOffset": 0,
+   "videoView": "original performance view",
+   "capo": 0,
+   "frets": 22,
+   "tuning": [
+    64,
+    59,
+    55,
+    50,
+    45,
+    40
+   ],
+   "events": [
+    {
+     "id": 0,
+     "time": 0.18576,
+     "notes": [
+      {
+       "start": 0.18576,
+       "end": 0.29025,
+       "pitch": 54,
+       "strength": 0.309,
+       "velocity": 55,
+       "string": 5,
+       "fret": 9,
+       "raw_end": 0.29025
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       9
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        9
+       ]
+      ],
+      [
+       [
+        4,
+        4
+       ]
+      ],
+      [
+       [
+        6,
+        14
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "time": 0.45279,
+     "notes": [
+      {
+       "start": 0.45279,
+       "end": 0.53406,
+       "pitch": 74,
+       "strength": 0.343,
+       "velocity": 57,
+       "string": 1,
+       "fret": 10,
+       "raw_end": 0.53406
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       10
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        19
+       ]
+      ],
+      [
+       [
+        1,
+        10
+       ]
+      ],
+      [
+       [
+        2,
+        15
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "time": 0.59211,
+     "notes": [
+      {
+       "start": 0.59211,
+       "end": 0.96363,
+       "pitch": 47,
+       "strength": 0.614,
+       "velocity": 79,
+       "string": 6,
+       "fret": 7,
+       "raw_end": 0.96363
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        7
+       ]
+      ],
+      [
+       [
+        5,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "time": 0.87075,
+     "notes": [
+      {
+       "start": 0.87075,
+       "end": 1.02168,
+       "pitch": 71,
+       "strength": 0.413,
+       "velocity": 63,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 1.02168
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        3,
+        16
+       ]
+      ],
+      [
+       [
+        2,
+        12
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "time": 0.99846,
+     "notes": [
+      {
+       "start": 0.99846,
+       "end": 1.161,
+       "pitch": 67,
+       "strength": 0.496,
+       "velocity": 70,
+       "string": 2,
+       "fret": 8,
+       "raw_end": 1.161
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       8
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        8
+       ]
+      ],
+      [
+       [
+        3,
+        12
+       ]
+      ],
+      [
+       [
+        1,
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "time": 1.47447,
+     "notes": [
+      {
+       "start": 1.47447,
+       "end": 1.60218,
+       "pitch": 52,
+       "strength": 0.518,
+       "velocity": 71,
+       "string": 5,
+       "fret": 7,
+       "raw_end": 1.60218
+      },
+      {
+       "start": 1.48608,
+       "end": 1.60218,
+       "pitch": 64,
+       "strength": 0.411,
+       "velocity": 63,
+       "string": 3,
+       "fret": 9,
+       "raw_end": 1.60218
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       7
+      ],
+      [
+       3,
+       9
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        7
+       ],
+       [
+        3,
+        9
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ],
+       [
+        2,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 6,
+     "time": 1.60218,
+     "notes": [
+      {
+       "start": 1.60218,
+       "end": 1.70667,
+       "pitch": 53,
+       "strength": 0.348,
+       "velocity": 58,
+       "string": 5,
+       "fret": 8,
+       "raw_end": 1.70667
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       8
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        8
+       ]
+      ],
+      [
+       [
+        4,
+        3
+       ]
+      ],
+      [
+       [
+        6,
+        13
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 7,
+     "time": 1.7415,
+     "notes": [
+      {
+       "start": 1.7415,
+       "end": 1.83438,
+       "pitch": 54,
+       "strength": 0.511,
+       "velocity": 71,
+       "string": 5,
+       "fret": 9,
+       "raw_end": 1.83438
+      },
+      {
+       "start": 1.77633,
+       "end": 1.90404,
+       "pitch": 57,
+       "strength": 0.501,
+       "velocity": 70,
+       "string": 4,
+       "fret": 7,
+       "raw_end": 1.90404
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       9
+      ],
+      [
+       4,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        9
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      [
+       [
+        6,
+        14
+       ],
+       [
+        5,
+        12
+       ]
+      ],
+      [
+       [
+        4,
+        4
+       ],
+       [
+        3,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 8,
+     "time": 1.92726,
+     "notes": [
+      {
+       "start": 1.92726,
+       "end": 2.03303,
+       "pitch": 61,
+       "strength": 0.546,
+       "velocity": 74,
+       "string": 4,
+       "fret": 11,
+       "raw_end": 2.03303
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       11
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        11
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        3,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 9,
+     "time": 1.9982,
+     "notes": [
+      {
+       "start": 1.9982,
+       "end": 2.16074,
+       "pitch": 66,
+       "strength": 0.445,
+       "velocity": 66,
+       "string": 3,
+       "fret": 11,
+       "raw_end": 2.16074
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       11
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        2
+       ]
+      ],
+      [
+       [
+        2,
+        7
+       ]
+      ],
+      [
+       [
+        3,
+        11
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 10,
+     "time": 2.1143,
+     "notes": [
+      {
+       "start": 2.1143,
+       "end": 2.2304,
+       "pitch": 69,
+       "strength": 0.42,
+       "velocity": 64,
+       "string": 2,
+       "fret": 10,
+       "raw_end": 2.2304
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       10
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        14
+       ]
+      ],
+      [
+       [
+        1,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 11,
+     "time": 2.19557,
+     "notes": [
+      {
+       "start": 2.19557,
+       "end": 2.31167,
+       "pitch": 54,
+       "strength": 0.388,
+       "velocity": 61,
+       "string": 5,
+       "fret": 9,
+       "raw_end": 2.31167
+      },
+      {
+       "start": 2.20718,
+       "end": 2.31167,
+       "pitch": 73,
+       "strength": 0.571,
+       "velocity": 76,
+       "string": 1,
+       "fret": 9,
+       "raw_end": 2.31167
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       9
+      ],
+      [
+       1,
+       9
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        14
+       ],
+       [
+        2,
+        14
+       ]
+      ],
+      [
+       [
+        5,
+        9
+       ],
+       [
+        1,
+        9
+       ]
+      ],
+      [
+       [
+        6,
+        14
+       ],
+       [
+        3,
+        18
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 12,
+     "time": 2.31167,
+     "notes": [
+      {
+       "start": 2.31167,
+       "end": 2.49743,
+       "pitch": 74,
+       "strength": 0.562,
+       "velocity": 75,
+       "string": 1,
+       "fret": 10,
+       "raw_end": 2.49743
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       10
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        15
+       ]
+      ],
+      [
+       [
+        1,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        19
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 13,
+     "time": 2.43938,
+     "notes": [
+      {
+       "start": 2.43938,
+       "end": 2.59031,
+       "pitch": 71,
+       "strength": 0.487,
+       "velocity": 69,
+       "string": 2,
+       "fret": 12,
+       "raw_end": 2.59031
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       12
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        16
+       ]
+      ],
+      [
+       [
+        2,
+        12
+       ]
+      ],
+      [
+       [
+        1,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 14,
+     "time": 3.14759,
+     "notes": [
+      {
+       "start": 3.14759,
+       "end": 3.26369,
+       "pitch": 61,
+       "strength": 0.439,
+       "velocity": 65,
+       "string": 4,
+       "fret": 11,
+       "raw_end": 3.26369
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       11
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        11
+       ]
+      ],
+      [
+       [
+        3,
+        6
+       ]
+      ],
+      [
+       [
+        2,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 15,
+     "time": 3.25208,
+     "notes": [
+      {
+       "start": 3.25208,
+       "end": 3.37979,
+       "pitch": 64,
+       "strength": 0.489,
+       "velocity": 69,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 3.37979
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        9
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 16,
+     "time": 3.33335,
+     "notes": [
+      {
+       "start": 3.33335,
+       "end": 3.51911,
+       "pitch": 69,
+       "strength": 0.488,
+       "velocity": 69,
+       "string": 3,
+       "fret": 14,
+       "raw_end": 3.51911
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       14
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        10
+       ]
+      ],
+      [
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        14
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 17,
+     "time": 3.44945,
+     "notes": [
+      {
+       "start": 3.44945,
+       "end": 3.63521,
+       "pitch": 73,
+       "strength": 0.541,
+       "velocity": 73,
+       "string": 2,
+       "fret": 14,
+       "raw_end": 3.63521
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       14
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        14
+       ]
+      ],
+      [
+       [
+        1,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        18
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 18,
+     "time": 3.54233,
+     "notes": [
+      {
+       "start": 3.54233,
+       "end": 3.68165,
+       "pitch": 76,
+       "strength": 0.586,
+       "velocity": 77,
+       "string": 1,
+       "fret": 12,
+       "raw_end": 3.68165
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       12
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        12
+       ]
+      ],
+      [
+       [
+        2,
+        17
+       ]
+      ],
+      [
+       [
+        3,
+        21
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 19,
+     "time": 3.77453,
+     "notes": [
+      {
+       "start": 3.77453,
+       "end": 3.90224,
+       "pitch": 74,
+       "strength": 0.546,
+       "velocity": 74,
+       "string": 1,
+       "fret": 10,
+       "raw_end": 3.90224
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       10
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        15
+       ]
+      ],
+      [
+       [
+        3,
+        19
+       ]
+      ],
+      [
+       [
+        1,
+        10
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vibrato",
+   "title": "Palm Bay pull-string vibrato",
+   "video": "vibrato.mp4",
+   "videoSha256": "08cd63b2c2f832e500d320d68f452db4f35d876bbf00fa0e6fce7506a0c8dbaf",
+   "start": 0,
+   "end": 7.907,
+   "sourceOffset": 0,
+   "videoView": "original performance view",
+   "capo": 0,
+   "frets": 22,
+   "tuning": [
+    64,
+    59,
+    55,
+    50,
+    45,
+    40
+   ],
+   "events": [
+    {
+     "id": 0,
+     "time": 0.2322,
+     "notes": [
+      {
+       "start": 0.2322,
+       "end": 0.33669,
+       "pitch": 40,
+       "strength": 0.477,
+       "velocity": 68,
+       "string": 6,
+       "fret": 0,
+       "raw_end": 0.33669
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "time": 0.33669,
+     "notes": [
+      {
+       "start": 0.33669,
+       "end": 0.63855,
+       "pitch": 40,
+       "strength": 0.576,
+       "velocity": 76,
+       "string": 6,
+       "fret": 0,
+       "raw_end": 0.63855
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "time": 0.65016,
+     "notes": [
+      {
+       "start": 0.65016,
+       "end": 0.91719,
+       "pitch": 52,
+       "strength": 0.603,
+       "velocity": 78,
+       "string": 4,
+       "fret": 2,
+       "raw_end": 0.91719
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        12
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "time": 0.91719,
+     "notes": [
+      {
+       "start": 0.91719,
+       "end": 1.01007,
+       "pitch": 53,
+       "strength": 0.525,
+       "velocity": 72,
+       "string": 4,
+       "fret": 3,
+       "raw_end": 1.01007
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       3
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        13
+       ]
+      ],
+      [
+       [
+        4,
+        3
+       ]
+      ],
+      [
+       [
+        5,
+        8
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "time": 1.01007,
+     "notes": [
+      {
+       "start": 1.01007,
+       "end": 1.17261,
+       "pitch": 52,
+       "strength": 0.755,
+       "velocity": 90,
+       "string": 4,
+       "fret": 2,
+       "raw_end": 1.17261
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        12
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "time": 1.17261,
+     "notes": [
+      {
+       "start": 1.17261,
+       "end": 1.25388,
+       "pitch": 53,
+       "strength": 0.688,
+       "velocity": 85,
+       "string": 4,
+       "fret": 3,
+       "raw_end": 1.25388
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       3
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        8
+       ]
+      ],
+      [
+       [
+        6,
+        13
+       ]
+      ],
+      [
+       [
+        4,
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 6,
+     "time": 1.25388,
+     "notes": [
+      {
+       "start": 1.25388,
+       "end": 1.45125,
+       "pitch": 52,
+       "strength": 0.671,
+       "velocity": 84,
+       "string": 4,
+       "fret": 2,
+       "raw_end": 1.45125
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        12
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 7,
+     "time": 1.52091,
+     "notes": [
+      {
+       "start": 1.52091,
+       "end": 1.81116,
+       "pitch": 50,
+       "strength": 0.663,
+       "velocity": 83,
+       "string": 4,
+       "fret": 0,
+       "raw_end": 1.81116
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 8,
+     "time": 1.90404,
+     "notes": [
+      {
+       "start": 1.90404,
+       "end": 2.07947,
+       "pitch": 50,
+       "strength": 0.605,
+       "velocity": 78,
+       "string": 4,
+       "fret": 0,
+       "raw_end": 2.07947
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 9,
+     "time": 2.07947,
+     "notes": [
+      {
+       "start": 2.07947,
+       "end": 2.17235,
+       "pitch": 51,
+       "strength": 0.443,
+       "velocity": 65,
+       "string": 4,
+       "fret": 1,
+       "raw_end": 2.17235
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        6
+       ]
+      ],
+      [
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        11
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 10,
+     "time": 2.17235,
+     "notes": [
+      {
+       "start": 2.17235,
+       "end": 2.33489,
+       "pitch": 50,
+       "strength": 0.567,
+       "velocity": 75,
+       "string": 4,
+       "fret": 0,
+       "raw_end": 2.33489
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        5
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 11,
+     "time": 2.33489,
+     "notes": [
+      {
+       "start": 2.33489,
+       "end": 2.43938,
+       "pitch": 51,
+       "strength": 0.468,
+       "velocity": 67,
+       "string": 4,
+       "fret": 1,
+       "raw_end": 2.43938
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        11
+       ]
+      ],
+      [
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        5,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 12,
+     "time": 2.43938,
+     "notes": [
+      {
+       "start": 2.43938,
+       "end": 2.64836,
+       "pitch": 50,
+       "strength": 0.581,
+       "velocity": 77,
+       "string": 4,
+       "fret": 0,
+       "raw_end": 2.78768
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ]
+      ],
+      [
+       [
+        5,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 13,
+     "time": 2.64836,
+     "notes": [
+      {
+       "start": 2.64836,
+       "end": 2.76446,
+       "pitch": 51,
+       "strength": 0.46,
+       "velocity": 67,
+       "string": 4,
+       "fret": 1,
+       "raw_end": 2.76446
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        1
+       ]
+      ],
+      [
+       [
+        5,
+        6
+       ]
+      ],
+      [
+       [
+        6,
+        11
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 14,
+     "time": 2.78768,
+     "notes": [
+      {
+       "start": 2.78768,
+       "end": 3.34496,
+       "pitch": 50,
+       "strength": 0.656,
+       "velocity": 82,
+       "string": 4,
+       "fret": 0,
+       "raw_end": 3.34496
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        10
+       ]
+      ],
+      [
+       [
+        5,
+        5
+       ]
+      ],
+      [
+       [
+        4,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 15,
+     "time": 3.3914,
+     "notes": [
+      {
+       "start": 3.3914,
+       "end": 3.54233,
+       "pitch": 47,
+       "strength": 0.615,
+       "velocity": 79,
+       "string": 5,
+       "fret": 2,
+       "raw_end": 3.54233
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 16,
+     "time": 3.65843,
+     "notes": [
+      {
+       "start": 3.65843,
+       "end": 4.04284,
+       "pitch": 47,
+       "strength": 0.592,
+       "velocity": 77,
+       "string": 5,
+       "fret": 2,
+       "raw_end": 4.04284
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        7
+       ]
+      ],
+      [
+       [
+        5,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 17,
+     "time": 4.60012,
+     "notes": [
+      {
+       "start": 4.60012,
+       "end": 4.73944,
+       "pitch": 47,
+       "strength": 0.639,
+       "velocity": 81,
+       "string": 5,
+       "fret": 2,
+       "raw_end": 4.73944
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 18,
+     "time": 4.73944,
+     "notes": [
+      {
+       "start": 4.73944,
+       "end": 4.93681,
+       "pitch": 46,
+       "strength": 0.645,
+       "velocity": 82,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 4.93681
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        6
+       ]
+      ],
+      [
+       [
+        5,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 19,
+     "time": 4.93681,
+     "notes": [
+      {
+       "start": 4.93681,
+       "end": 5.07613,
+       "pitch": 47,
+       "strength": 0.616,
+       "velocity": 79,
+       "string": 5,
+       "fret": 2,
+       "raw_end": 5.07613
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 20,
+     "time": 5.07613,
+     "notes": [
+      {
+       "start": 5.07613,
+       "end": 5.1574,
+       "pitch": 46,
+       "strength": 0.722,
+       "velocity": 88,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 5.1574
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 21,
+     "time": 5.1574,
+     "notes": [
+      {
+       "start": 5.1574,
+       "end": 5.28511,
+       "pitch": 47,
+       "strength": 0.738,
+       "velocity": 89,
+       "string": 5,
+       "fret": 2,
+       "raw_end": 5.28511
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 22,
+     "time": 5.28511,
+     "notes": [
+      {
+       "start": 5.28511,
+       "end": 5.6218,
+       "pitch": 46,
+       "strength": 0.809,
+       "velocity": 95,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 5.6218
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 23,
+     "time": 5.76112,
+     "notes": [
+      {
+       "start": 5.76112,
+       "end": 5.87722,
+       "pitch": 46,
+       "strength": 0.379,
+       "velocity": 60,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 5.87722
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 24,
+     "time": 5.88883,
+     "notes": [
+      {
+       "start": 5.88883,
+       "end": 6.05265,
+       "pitch": 45,
+       "strength": 0.615,
+       "velocity": 79,
+       "string": 5,
+       "fret": 0,
+       "raw_end": 6.05265
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 25,
+     "time": 6.05265,
+     "notes": [
+      {
+       "start": 6.05265,
+       "end": 6.14553,
+       "pitch": 46,
+       "strength": 0.492,
+       "velocity": 69,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 6.14553
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 26,
+     "time": 6.3429,
+     "notes": [
+      {
+       "start": 6.3429,
+       "end": 6.43578,
+       "pitch": 46,
+       "strength": 0.679,
+       "velocity": 84,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 6.43578
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        1
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 27,
+     "time": 6.43578,
+     "notes": [
+      {
+       "start": 6.43578,
+       "end": 6.64476,
+       "pitch": 45,
+       "strength": 0.69,
+       "velocity": 85,
+       "string": 5,
+       "fret": 0,
+       "raw_end": 6.64476
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 28,
+     "time": 6.64476,
+     "notes": [
+      {
+       "start": 6.64476,
+       "end": 6.72603,
+       "pitch": 46,
+       "strength": 0.56,
+       "velocity": 75,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 6.72603
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        6
+       ]
+      ],
+      [
+       [
+        5,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 29,
+     "time": 6.72603,
+     "notes": [
+      {
+       "start": 6.72603,
+       "end": 7.09755,
+       "pitch": 45,
+       "strength": 0.578,
+       "velocity": 76,
+       "string": 5,
+       "fret": 0,
+       "raw_end": 7.09755
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 30,
+     "time": 7.09755,
+     "notes": [
+      {
+       "start": 7.09755,
+       "end": 7.3878,
+       "pitch": 45,
+       "strength": 0.553,
+       "velocity": 74,
+       "string": 5,
+       "fret": 0,
+       "raw_end": 7.3878
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 31,
+     "time": 7.3878,
+     "notes": [
+      {
+       "start": 7.3878,
+       "end": 7.51551,
+       "pitch": 45,
+       "strength": 0.604,
+       "velocity": 78,
+       "string": 5,
+       "fret": 0,
+       "raw_end": 7.51551
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 32,
+     "time": 7.51551,
+     "notes": [
+      {
+       "start": 7.51551,
+       "end": 7.62,
+       "pitch": 46,
+       "strength": 0.676,
+       "velocity": 84,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 7.62
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        6
+       ]
+      ],
+      [
+       [
+        5,
+        1
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 33,
+     "time": 7.62,
+     "notes": [
+      {
+       "start": 7.62,
+       "end": 7.82898,
+       "pitch": 45,
+       "strength": 0.607,
+       "velocity": 79,
+       "string": 5,
+       "fret": 0,
+       "raw_end": 7.82898
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "romance",
+   "title": "Romance de Amor (Sky Guitar)",
+   "video": "romance.mp4",
+   "videoSha256": "e441da3f842c4f37f5eddf740f7de754f27fd651845a03781444937d01f57fb3",
+   "start": 0,
+   "end": 15,
+   "sourceOffset": 113.18,
+   "videoView": "x0:1280 y78:384 of 1280x720 original; performance-only two-hand view",
+   "capo": 0,
+   "frets": 22,
+   "tuning": [
+    64,
+    59,
+    55,
+    50,
+    45,
+    40
+   ],
+   "events": [
+    {
+     "id": 0,
+     "time": 0.09288,
+     "notes": [
+      {
+       "start": 0.09288,
+       "end": 1.43964,
+       "pitch": 40,
+       "strength": 0.526,
+       "velocity": 72,
+       "string": 6,
+       "fret": 0,
+       "raw_end": 2.78768
+      },
+      {
+       "start": 0.09288,
+       "end": 0.74304,
+       "pitch": 52,
+       "strength": 0.417,
+       "velocity": 63,
+       "string": 5,
+       "fret": 7,
+       "raw_end": 0.74304
+      },
+      {
+       "start": 0.09288,
+       "end": 0.53406,
+       "pitch": 59,
+       "strength": 0.425,
+       "velocity": 64,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 0.53406
+      },
+      {
+       "start": 0.09288,
+       "end": 0.91719,
+       "pitch": 71,
+       "strength": 0.506,
+       "velocity": 71,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 0.91719
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       0
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        2,
+        12
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        1,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "time": 0.53406,
+     "notes": [
+      {
+       "start": 0.53406,
+       "end": 1.8576,
+       "pitch": 59,
+       "strength": 0.56,
+       "velocity": 75,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 1.8576
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "time": 0.98685,
+     "notes": [
+      {
+       "start": 0.98685,
+       "end": 1.82277,
+       "pitch": 55,
+       "strength": 0.665,
+       "velocity": 83,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 1.82277
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "time": 1.43964,
+     "notes": [
+      {
+       "start": 1.43964,
+       "end": 1.81116,
+       "pitch": 43,
+       "strength": 0.388,
+       "velocity": 61,
+       "string": 6,
+       "fret": 3,
+       "raw_end": 1.81116
+      },
+      {
+       "start": 1.45125,
+       "end": 1.61379,
+       "pitch": 52,
+       "strength": 0.378,
+       "velocity": 60,
+       "string": 5,
+       "fret": 7,
+       "raw_end": 1.61379
+      },
+      {
+       "start": 1.45125,
+       "end": 1.9737,
+       "pitch": 71,
+       "strength": 0.725,
+       "velocity": 88,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 1.9737
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       3
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        3
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        1,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "time": 1.61379,
+     "notes": [
+      {
+       "start": 1.61379,
+       "end": 1.90404,
+       "pitch": 52,
+       "strength": 0.506,
+       "velocity": 71,
+       "string": 5,
+       "fret": 7,
+       "raw_end": 1.90404
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        12
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "time": 1.8576,
+     "notes": [
+      {
+       "start": 1.8576,
+       "end": 1.93887,
+       "pitch": 59,
+       "strength": 0.595,
+       "velocity": 78,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 1.93887
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 6,
+     "time": 1.93887,
+     "notes": [
+      {
+       "start": 1.93887,
+       "end": 3.34496,
+       "pitch": 59,
+       "strength": 0.686,
+       "velocity": 85,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 3.34496
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 7,
+     "time": 2.40455,
+     "notes": [
+      {
+       "start": 2.40455,
+       "end": 2.88056,
+       "pitch": 55,
+       "strength": 0.725,
+       "velocity": 88,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 2.88056
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 8,
+     "time": 2.86895,
+     "notes": [
+      {
+       "start": 2.86895,
+       "end": 3.19403,
+       "pitch": 43,
+       "strength": 0.412,
+       "velocity": 63,
+       "string": 6,
+       "fret": 3,
+       "raw_end": 3.19403
+      },
+      {
+       "start": 2.88056,
+       "end": 3.68165,
+       "pitch": 55,
+       "strength": 0.481,
+       "velocity": 68,
+       "string": 4,
+       "fret": 5,
+       "raw_end": 3.68165
+      },
+      {
+       "start": 2.89217,
+       "end": 3.78614,
+       "pitch": 71,
+       "strength": 0.547,
+       "velocity": 74,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 3.78614
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       3
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        6,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        1,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 9,
+     "time": 3.34496,
+     "notes": [
+      {
+       "start": 3.34496,
+       "end": 4.32148,
+       "pitch": 59,
+       "strength": 0.658,
+       "velocity": 83,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 4.32148
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 10,
+     "time": 3.75131,
+     "notes": [
+      {
+       "start": 3.75131,
+       "end": 3.83258,
+       "pitch": 55,
+       "strength": 0.497,
+       "velocity": 70,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 3.83258
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 11,
+     "time": 3.83258,
+     "notes": [
+      {
+       "start": 3.83258,
+       "end": 4.32148,
+       "pitch": 55,
+       "strength": 0.724,
+       "velocity": 88,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 4.32148
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 12,
+     "time": 4.30987,
+     "notes": [
+      {
+       "start": 4.30987,
+       "end": 6.55188,
+       "pitch": 40,
+       "strength": 0.529,
+       "velocity": 72,
+       "string": 6,
+       "fret": 0,
+       "raw_end": 6.55188
+      },
+      {
+       "start": 4.32148,
+       "end": 5.21545,
+       "pitch": 52,
+       "strength": 0.393,
+       "velocity": 61,
+       "string": 5,
+       "fret": 7,
+       "raw_end": 5.21545
+      },
+      {
+       "start": 4.32148,
+       "end": 4.77427,
+       "pitch": 59,
+       "strength": 0.442,
+       "velocity": 65,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 4.77427
+      },
+      {
+       "start": 4.32148,
+       "end": 4.89037,
+       "pitch": 71,
+       "strength": 0.589,
+       "velocity": 77,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 4.89037
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       0
+      ],
+      [
+       5,
+       7
+      ],
+      [
+       2,
+       0
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        2,
+        12
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 13,
+     "time": 4.77427,
+     "notes": [
+      {
+       "start": 4.77427,
+       "end": 5.72629,
+       "pitch": 59,
+       "strength": 0.586,
+       "velocity": 77,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 5.74951
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 14,
+     "time": 5.16901,
+     "notes": [
+      {
+       "start": 5.16901,
+       "end": 5.25028,
+       "pitch": 55,
+       "strength": 0.469,
+       "velocity": 68,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 5.25028
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 15,
+     "time": 5.25028,
+     "notes": [
+      {
+       "start": 5.25028,
+       "end": 6.12231,
+       "pitch": 55,
+       "strength": 0.705,
+       "velocity": 86,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 6.12231
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 16,
+     "time": 5.72629,
+     "notes": [
+      {
+       "start": 5.72629,
+       "end": 7.10916,
+       "pitch": 69,
+       "strength": 0.77,
+       "velocity": 92,
+       "string": 2,
+       "fret": 10,
+       "raw_end": 7.10916
+      },
+      {
+       "start": 5.7379,
+       "end": 5.91205,
+       "pitch": 74,
+       "strength": 0.374,
+       "velocity": 60,
+       "string": 1,
+       "fret": 10,
+       "raw_end": 5.91205
+      },
+      {
+       "start": 5.74951,
+       "end": 6.19197,
+       "pitch": 59,
+       "strength": 0.445,
+       "velocity": 66,
+       "string": 4,
+       "fret": 9,
+       "raw_end": 6.19197
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       4,
+       9
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        10
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        14
+       ],
+       [
+        2,
+        15
+       ],
+       [
+        5,
+        14
+       ]
+      ],
+      [
+       [
+        4,
+        19
+       ],
+       [
+        3,
+        19
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 17,
+     "time": 6.19197,
+     "notes": [
+      {
+       "start": 6.19197,
+       "end": 7.28331,
+       "pitch": 59,
+       "strength": 0.563,
+       "velocity": 75,
+       "string": 4,
+       "fret": 9,
+       "raw_end": 7.28331
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       9
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 18,
+     "time": 6.67959,
+     "notes": [
+      {
+       "start": 6.67959,
+       "end": 7.53873,
+       "pitch": 55,
+       "strength": 0.65,
+       "velocity": 82,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 7.53873
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        10
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 19,
+     "time": 7.16721,
+     "notes": [
+      {
+       "start": 7.16721,
+       "end": 8.29466,
+       "pitch": 67,
+       "strength": 0.645,
+       "velocity": 82,
+       "string": 1,
+       "fret": 3,
+       "raw_end": 8.29466
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       3
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        2,
+        8
+       ]
+      ],
+      [
+       [
+        3,
+        12
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 20,
+     "time": 7.62,
+     "notes": [
+      {
+       "start": 7.62,
+       "end": 8.65457,
+       "pitch": 59,
+       "strength": 0.627,
+       "velocity": 80,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 8.65457
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 21,
+     "time": 8.1089,
+     "notes": [
+      {
+       "start": 8.1089,
+       "end": 8.52686,
+       "pitch": 55,
+       "strength": 0.588,
+       "velocity": 77,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 8.52686
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 22,
+     "time": 8.58491,
+     "notes": [
+      {
+       "start": 8.58491,
+       "end": 10.89658,
+       "pitch": 40,
+       "strength": 0.499,
+       "velocity": 70,
+       "string": 6,
+       "fret": 0,
+       "raw_end": 10.89658
+      },
+      {
+       "start": 8.58491,
+       "end": 9.68786,
+       "pitch": 52,
+       "strength": 0.387,
+       "velocity": 61,
+       "string": 4,
+       "fret": 2,
+       "raw_end": 9.68786
+      },
+      {
+       "start": 8.59652,
+       "end": 9.94456,
+       "pitch": 67,
+       "strength": 0.539,
+       "velocity": 73,
+       "string": 1,
+       "fret": 3,
+       "raw_end": 9.94456
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        2,
+        8
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 23,
+     "time": 9.01448,
+     "notes": [
+      {
+       "start": 9.01448,
+       "end": 9.95617,
+       "pitch": 59,
+       "strength": 0.498,
+       "velocity": 70,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 9.95617
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 24,
+     "time": 9.52532,
+     "notes": [
+      {
+       "start": 9.52532,
+       "end": 10.2232,
+       "pitch": 55,
+       "strength": 0.478,
+       "velocity": 68,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 10.2232
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 25,
+     "time": 10.01422,
+     "notes": [
+      {
+       "start": 10.01422,
+       "end": 11.29132,
+       "pitch": 66,
+       "strength": 0.768,
+       "velocity": 91,
+       "string": 1,
+       "fret": 2,
+       "raw_end": 11.29132
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        11
+       ]
+      ],
+      [
+       [
+        2,
+        7
+       ]
+      ],
+      [
+       [
+        1,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 26,
+     "time": 10.47862,
+     "notes": [
+      {
+       "start": 10.47862,
+       "end": 11.90665,
+       "pitch": 59,
+       "strength": 0.639,
+       "velocity": 81,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 11.90665
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 27,
+     "time": 10.97785,
+     "notes": [
+      {
+       "start": 10.97785,
+       "end": 11.82538,
+       "pitch": 55,
+       "strength": 0.618,
+       "velocity": 79,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 11.82538
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 28,
+     "time": 11.43064,
+     "notes": [
+      {
+       "start": 11.43064,
+       "end": 12.89478,
+       "pitch": 64,
+       "strength": 0.658,
+       "velocity": 83,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 12.89478
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 29,
+     "time": 11.90665,
+     "notes": [
+      {
+       "start": 11.90665,
+       "end": 13.02249,
+       "pitch": 59,
+       "strength": 0.673,
+       "velocity": 84,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 13.02249
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 30,
+     "time": 12.40716,
+     "notes": [
+      {
+       "start": 12.40716,
+       "end": 13.09215,
+       "pitch": 55,
+       "strength": 0.565,
+       "velocity": 75,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 13.09215
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 31,
+     "time": 12.89478,
+     "notes": [
+      {
+       "start": 12.89478,
+       "end": 14.684,
+       "pitch": 40,
+       "strength": 0.546,
+       "velocity": 74,
+       "string": 6,
+       "fret": 0,
+       "raw_end": 14.684
+      },
+      {
+       "start": 12.89478,
+       "end": 14.30087,
+       "pitch": 52,
+       "strength": 0.498,
+       "velocity": 70,
+       "string": 4,
+       "fret": 2,
+       "raw_end": 14.30087
+      },
+      {
+       "start": 12.89478,
+       "end": 14.24282,
+       "pitch": 64,
+       "strength": 0.622,
+       "velocity": 80,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 14.24282
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       0
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      [
+       [
+        6,
+        0
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 32,
+     "time": 13.37079,
+     "notes": [
+      {
+       "start": 13.37079,
+       "end": 14.38214,
+       "pitch": 59,
+       "strength": 0.487,
+       "velocity": 69,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 14.38214
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 33,
+     "time": 13.82358,
+     "notes": [
+      {
+       "start": 13.82358,
+       "end": 14.67239,
+       "pitch": 55,
+       "strength": 0.693,
+       "velocity": 85,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 14.67239
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        5
+       ]
+      ],
+      [
+       [
+        5,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 34,
+     "time": 14.30087,
+     "notes": [
+      {
+       "start": 14.30087,
+       "end": 14.89298,
+       "pitch": 52,
+       "strength": 0.492,
+       "velocity": 69,
+       "string": 4,
+       "fret": 2,
+       "raw_end": 14.89298
+      },
+      {
+       "start": 14.30087,
+       "end": 14.89298,
+       "pitch": 67,
+       "strength": 0.745,
+       "velocity": 90,
+       "string": 1,
+       "fret": 3,
+       "raw_end": 14.89298
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        12
+       ],
+       [
+        3,
+        12
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ],
+       [
+        2,
+        8
+       ]
+      ],
+      [
+       [
+        4,
+        2
+       ],
+       [
+        1,
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 35,
+     "time": 14.73044,
+     "notes": [
+      {
+       "start": 14.73044,
+       "end": 14.77688,
+       "pitch": 59,
+       "strength": 0.701,
+       "velocity": 86,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 14.89298
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 36,
+     "time": 14.77688,
+     "notes": [
+      {
+       "start": 14.77688,
+       "end": 14.89298,
+       "pitch": 59,
+       "strength": 0.796,
+       "velocity": 94,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 14.89298
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nocturne",
+   "title": "Nocturne, Op. 9 No. 2 (Ilona Guitar)",
+   "video": "nocturne.mkv",
+   "videoSha256": "e0c804791a98aa1dd6346354db92ccdab786a3d2d5e45b3e73118574561ef96d",
+   "start": 20,
+   "end": 28,
+   "sourceOffset": 0,
+   "videoView": "original performance view",
+   "capo": 0,
+   "frets": 22,
+   "tuning": [
+    64,
+    59,
+    55,
+    50,
+    45,
+    40
+   ],
+   "events": [
+    {
+     "id": 41,
+     "time": 20.2142,
+     "notes": [
+      {
+       "start": 20.2142,
+       "end": 20.30708,
+       "pitch": 64,
+       "strength": 0.403,
+       "velocity": 62,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 20.30708
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        9
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 42,
+     "time": 20.30708,
+     "notes": [
+      {
+       "start": 20.30708,
+       "end": 21.85249,
+       "pitch": 64,
+       "strength": 0.748,
+       "velocity": 90,
+       "string": 1,
+       "fret": 0,
+       "raw_end": 21.85249
+      },
+      {
+       "start": 20.31869,
+       "end": 21.47969,
+       "pitch": 49,
+       "strength": 0.543,
+       "velocity": 73,
+       "string": 5,
+       "fret": 4,
+       "raw_end": 21.47969
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       0
+      ],
+      [
+       5,
+       4
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        6,
+        9
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        5,
+        4
+       ]
+      ],
+      [
+       [
+        2,
+        5
+       ],
+       [
+        6,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 43,
+     "time": 20.88758,
+     "notes": [
+      {
+       "start": 20.88758,
+       "end": 21.53774,
+       "pitch": 56,
+       "strength": 0.701,
+       "velocity": 86,
+       "string": 3,
+       "fret": 1,
+       "raw_end": 21.53774
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        5,
+        11
+       ]
+      ],
+      [
+       [
+        4,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 44,
+     "time": 21.47969,
+     "notes": [
+      {
+       "start": 21.47969,
+       "end": 21.75833,
+       "pitch": 61,
+       "strength": 0.646,
+       "velocity": 82,
+       "string": 2,
+       "fret": 2,
+       "raw_end": 21.75833
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        4,
+        11
+       ]
+      ],
+      [
+       [
+        3,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 45,
+     "time": 21.53774,
+     "notes": [
+      {
+       "start": 21.53774,
+       "end": 21.78155,
+       "pitch": 56,
+       "strength": 0.584,
+       "velocity": 77,
+       "string": 3,
+       "fret": 1,
+       "raw_end": 21.78155
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       1
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        1
+       ]
+      ],
+      [
+       [
+        5,
+        11
+       ]
+      ],
+      [
+       [
+        4,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 46,
+     "time": 22.08469,
+     "notes": [
+      {
+       "start": 22.08469,
+       "end": 23.28052,
+       "pitch": 46,
+       "strength": 0.572,
+       "velocity": 76,
+       "string": 5,
+       "fret": 1,
+       "raw_end": 23.28052
+      },
+      {
+       "start": 22.08469,
+       "end": 23.28052,
+       "pitch": 61,
+       "strength": 0.608,
+       "velocity": 79,
+       "string": 2,
+       "fret": 2,
+       "raw_end": 23.28052
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        6
+       ],
+       [
+        3,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 47,
+     "time": 22.6768,
+     "notes": [
+      {
+       "start": 22.6768,
+       "end": 23.52433,
+       "pitch": 52,
+       "strength": 0.599,
+       "velocity": 78,
+       "string": 4,
+       "fret": 2,
+       "raw_end": 23.52433
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       2
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        2
+       ]
+      ],
+      [
+       [
+        6,
+        12
+       ]
+      ],
+      [
+       [
+        5,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 48,
+     "time": 23.35018,
+     "notes": [
+      {
+       "start": 23.35018,
+       "end": 23.93196,
+       "pitch": 55,
+       "strength": 0.57,
+       "velocity": 76,
+       "string": 3,
+       "fret": 0,
+       "raw_end": 23.93196
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        4,
+        5
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 49,
+     "time": 24.0945,
+     "notes": [
+      {
+       "start": 24.0945,
+       "end": 24.96525,
+       "pitch": 47,
+       "strength": 0.645,
+       "velocity": 82,
+       "string": 5,
+       "fret": 2,
+       "raw_end": 24.96525
+      },
+      {
+       "start": 24.0945,
+       "end": 25.70829,
+       "pitch": 59,
+       "strength": 0.709,
+       "velocity": 87,
+       "string": 2,
+       "fret": 0,
+       "raw_end": 25.70829
+      }
+     ],
+     "baseline": [
+      [
+       5,
+       2
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        5,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      [
+       [
+        5,
+        2
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        6,
+        7
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 50,
+     "time": 24.14094,
+     "notes": [
+      {
+       "start": 24.14094,
+       "end": 24.43119,
+       "pitch": 43,
+       "strength": 0.394,
+       "velocity": 62,
+       "string": 6,
+       "fret": 3,
+       "raw_end": 24.43119
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       3
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        3
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 51,
+     "time": 24.95364,
+     "notes": [
+      {
+       "start": 24.95364,
+       "end": 25.94177,
+       "pitch": 64,
+       "strength": 0.741,
+       "velocity": 89,
+       "string": 3,
+       "fret": 9,
+       "raw_end": 25.94177
+      },
+      {
+       "start": 24.95364,
+       "end": 25.52253,
+       "pitch": 75,
+       "strength": 0.712,
+       "velocity": 87,
+       "string": 1,
+       "fret": 11,
+       "raw_end": 25.52253
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       9
+      ],
+      [
+       1,
+       11
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        16
+       ]
+      ],
+      [
+       [
+        3,
+        9
+       ],
+       [
+        1,
+        11
+       ]
+      ],
+      [
+       [
+        1,
+        0
+       ],
+       [
+        3,
+        20
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 52,
+     "time": 25.52253,
+     "notes": [
+      {
+       "start": 25.52253,
+       "end": 25.93016,
+       "pitch": 73,
+       "strength": 0.669,
+       "velocity": 84,
+       "string": 1,
+       "fret": 9,
+       "raw_end": 25.93016
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       9
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        14
+       ]
+      ],
+      [
+       [
+        3,
+        18
+       ]
+      ],
+      [
+       [
+        1,
+        9
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 53,
+     "time": 26.03465,
+     "notes": [
+      {
+       "start": 26.03465,
+       "end": 27.19565,
+       "pitch": 47,
+       "strength": 0.583,
+       "velocity": 77,
+       "string": 6,
+       "fret": 7,
+       "raw_end": 27.19565
+      }
+     ],
+     "baseline": [
+      [
+       6,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        6,
+        7
+       ]
+      ],
+      [
+       [
+        5,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 54,
+     "time": 26.16236,
+     "notes": [
+      {
+       "start": 26.16236,
+       "end": 26.87057,
+       "pitch": 57,
+       "strength": 0.523,
+       "velocity": 72,
+       "string": 4,
+       "fret": 7,
+       "raw_end": 26.87057
+      }
+     ],
+     "baseline": [
+      [
+       4,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        2
+       ]
+      ],
+      [
+       [
+        5,
+        12
+       ]
+      ],
+      [
+       [
+        4,
+        7
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 55,
+     "time": 26.30168,
+     "notes": [
+      {
+       "start": 26.30168,
+       "end": 27.35819,
+       "pitch": 63,
+       "strength": 0.505,
+       "velocity": 70,
+       "string": 3,
+       "fret": 8,
+       "raw_end": 27.35819
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       8
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        3,
+        8
+       ]
+      ],
+      [
+       [
+        2,
+        4
+       ]
+      ],
+      [
+       [
+        4,
+        13
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 56,
+     "time": 26.45261,
+     "notes": [
+      {
+       "start": 26.45261,
+       "end": 26.92862,
+       "pitch": 71,
+       "strength": 0.55,
+       "velocity": 74,
+       "string": 1,
+       "fret": 7,
+       "raw_end": 27.17243
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       7
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        7
+       ]
+      ],
+      [
+       [
+        3,
+        16
+       ]
+      ],
+      [
+       [
+        2,
+        12
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 57,
+     "time": 26.92862,
+     "notes": [
+      {
+       "start": 26.92862,
+       "end": 27.20726,
+       "pitch": 69,
+       "strength": 0.647,
+       "velocity": 82,
+       "string": 1,
+       "fret": 5,
+       "raw_end": 27.20726
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       5
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        3,
+        14
+       ]
+      ],
+      [
+       [
+        2,
+        10
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 58,
+     "time": 27.23048,
+     "notes": [
+      {
+       "start": 27.23048,
+       "end": 27.45107,
+       "pitch": 68,
+       "strength": 0.734,
+       "velocity": 89,
+       "string": 1,
+       "fret": 4,
+       "raw_end": 27.45107
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       4
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        9
+       ]
+      ],
+      [
+       [
+        3,
+        13
+       ]
+      ],
+      [
+       [
+        1,
+        4
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 59,
+     "time": 27.45107,
+     "notes": [
+      {
+       "start": 27.45107,
+       "end": 28.23022,
+       "pitch": 69,
+       "strength": 0.462,
+       "velocity": 67,
+       "string": 1,
+       "fret": 5,
+       "raw_end": 28.23022
+      }
+     ],
+     "baseline": [
+      [
+       1,
+       5
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        1,
+        5
+       ]
+      ],
+      [
+       [
+        2,
+        10
+       ]
+      ],
+      [
+       [
+        3,
+        14
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 60,
+     "time": 27.7181,
+     "notes": [
+      {
+       "start": 27.7181,
+       "end": 27.98641,
+       "pitch": 61,
+       "strength": 0.667,
+       "velocity": 83,
+       "string": 3,
+       "fret": 6,
+       "raw_end": 27.98641
+      }
+     ],
+     "baseline": [
+      [
+       3,
+       6
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        2,
+        2
+       ]
+      ],
+      [
+       [
+        4,
+        11
+       ]
+      ],
+      [
+       [
+        3,
+        6
+       ]
+      ]
+     ]
+    },
+    {
+     "id": 61,
+     "time": 27.98641,
+     "notes": [
+      {
+       "start": 27.98641,
+       "end": 28.21861,
+       "pitch": 63,
+       "strength": 0.707,
+       "velocity": 87,
+       "string": 2,
+       "fret": 4,
+       "raw_end": 28.21861
+      }
+     ],
+     "baseline": [
+      [
+       2,
+       4
+      ]
+     ],
+     "candidates": [
+      [
+       [
+        4,
+        13
+       ]
+      ],
+      [
+       [
+        3,
+        8
+       ]
+      ],
+      [
+       [
+        2,
+        4
+       ]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
