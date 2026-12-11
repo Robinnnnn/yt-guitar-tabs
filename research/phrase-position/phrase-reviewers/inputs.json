@@ -1,0 +1,108 @@
+{
+  "packets": {
+    "janKkHWiP38": {
+      "frames.json": "58d8182c4e74d980ada92c9dd420fb8a64650da8b5bd842cce412121a1e32dbb",
+      "prompt.txt": "a8589814ddca692fe1abd9afdf1c6a9a2ae42092ab78faec3ea28421e88754bc",
+      "sheet-00.jpg": "39b790fa536c19fc9239f5af8d3ce9715512e0d925eb740893a54a91bccbdfce",
+      "sheet-01.jpg": "f889c628d135a4100ba892ceec505c53f18f760428c9db7165ecb0a599037971",
+      "sheet-02.jpg": "c45b7cf133b45b99d03288d740c91b181d134e8b2f5f06ab5868158435605754",
+      "sheet-03.jpg": "e4979a1f7894eb0e55f7c886ab7119243d32f4227018b5de069fdb73e4ccc54c",
+      "sheet-04.jpg": "1f19e65fb0d4107bfa5e874ab547d56078918511032992b3c2bf907fc6a55e24",
+      "sheet-05.jpg": "0f13eebea99f5cafb4ecf832c30c9fd51cefc909e42563669b01c749e44bb927",
+      "targets.json": "64503503abf905db325adca2f7c6cdbfde7be8ccbb27c1fc4be23a74030dacba"
+    },
+    "4fuF9uU26X8": {
+      "frames.json": "229bb291df6cdaeade1ecd26c6ab405360cd36953c107484d41a7833bbbec693",
+      "prompt.txt": "e51f2561a0721f5d2fdb9f019fe43144ebec175844cda63779a2d667ba2aa1e8",
+      "sheet-00.jpg": "c8fa90b75f558e8975d98d872f64ed4d81e73e51922339b80b8342803e86368e",
+      "sheet-01.jpg": "cd8013a212d550fb21c147622bde98d5df5edabd907cdefcf374d88ea58cac6e",
+      "sheet-02.jpg": "ecab6e655487cdfc87031d4088fd4b470fad2eeec63031d6e16023dc7bd0576a",
+      "sheet-03.jpg": "cf7faf0ad93818ed676f040b4701a6904abec7476f37b774438e6bcc8ae2e8bb",
+      "sheet-04.jpg": "2eec58a2cc0e722f4c7d670857340fc9477426b6041bc1af7d38b569a0c73c50",
+      "sheet-05.jpg": "93f593e619220f7a488600b88bee9c2ed4d97d8711ead51887950fb9093f1cc8",
+      "sheet-06.jpg": "5b418c4f51d0ed1acdfa45f25acd25eeb1b0075ad57feb4f17ff62f80dc716c4",
+      "sheet-07.jpg": "27b275ea1a6d52dec84debca2a6ae4ddb8d5d8ee4f72adf45e54af585b8d9e07",
+      "sheet-08.jpg": "414541daa32feceb947409063859717ead73303fbac9814c96a19bfa0b37ed19",
+      "targets.json": "ef87db6c51fc0fd6c931778370cdfc74ca3f17eb7ac9b4dedd8f267d5f723a03"
+    },
+    "gIrNZxDOYUY": {
+      "frames.json": "02db98ff45a443e7b38961698c9f1e8389958bc2ca05f2fd7cfc5abdd66060da",
+      "prompt.txt": "b3f79a5bb5f4568d15109bcc388194d7a9c90774bd443930a35ebde16a07e70e",
+      "sheet-00.jpg": "b1467b31eb41324099466b8f7bc9d7115fd47a641bf4a1ed719f706b3c3a9b38",
+      "sheet-01.jpg": "9fadefb7096079702687483c98c12c4dc92efa9707cdc8a5b731ad6491b46631",
+      "sheet-02.jpg": "03344cffbfb5b60aeadb24f27a2de4870401b48a17ba93b903dd8e077c01d54d",
+      "sheet-03.jpg": "c712908bfda3f12dac309268179305eca2d7a489f1df9c773144d38e1f2ccf44",
+      "sheet-04.jpg": "cbba9b535ddf8c832eacc7ec15591a50a0c2eafd70da30b7f7d604e2bde99d24",
+      "sheet-05.jpg": "03f8ab5673749f31e960633c07cd9916beb32a46dac7f87eed7e98ad5ee06d19",
+      "sheet-06.jpg": "e2978d69c19da511ce80ab39e8be8c99920eb6b7fd9a4334e1adaf1f8c6a0b06",
+      "sheet-07.jpg": "3049d36cefed032fc985c6bc528735c393e7984a4cd49b5bec1f0bfe32216048",
+      "sheet-08.jpg": "15c5375b9d1b26f9ec6d9b12323871fc5b35c5411fb30368be192c4985b8feff",
+      "targets.json": "a26c13e627beded14f2970eb989613e1441824980fc91164163c6360f274a68d"
+    }
+  },
+  "sources": {
+    "janKkHWiP38": {
+      "reference_sha256": "5c796ef5c25d49de10c0314fc35eb6be1a6b9c186c75f0d9108f906326409abc",
+      "baseline_sha256": "eab9dc961977594dbe194b8391fcda7259943f0a2377e64c2b9b2f2c99cec1e3"
+    },
+    "4fuF9uU26X8": {
+      "reference_sha256": "99398995f34f9ccb590cd63fa51a3a0aed5ec978776348cf7f4c04a47ff9ae71",
+      "baseline_sha256": "3471f0ffadb8f90a4fa2b957bea0b3bfedb40fc2b657e319b92f1d2cf16320a7"
+    },
+    "gIrNZxDOYUY": {
+      "reference_sha256": "b3bd989b711abd86b5bf505d486354203a4a45cb9af1c76f29813005ee80e270",
+      "baseline_sha256": "ba1c0a07fa361c0a2380ae1e5b5de1a61b73aae09a731cdde6979d7ef984f162"
+    }
+  },
+  "openRouterTiming": {
+    "z-ai/glm-5.3-flash": {
+      "calls": 3,
+      "repairs": 0,
+      "cost_usd": 0.09306221,
+      "sum_request_seconds": 982.5552089214325,
+      "observed_span_seconds": 476.67429184913635,
+      "clip_request_seconds": {
+        "gIrNZxDOYUY": 287.4707329273224,
+        "janKkHWiP38": 218.4123239517212,
+        "4fuF9uU26X8": 476.6721520423889
+      }
+    },
+    "google/gemini-4-neon": {
+      "calls": 3,
+      "repairs": 0,
+      "cost_usd": 1.216704,
+      "sum_request_seconds": 745.4057652950287,
+      "observed_span_seconds": 379.7705991268158,
+      "clip_request_seconds": {
+        "gIrNZxDOYUY": 379.756804227829,
+        "janKkHWiP38": 195.15427112579346,
+        "4fuF9uU26X8": 170.49468994140625
+      }
+    },
+    "anthropic/claude-opus-5.5": {
+      "calls": 5,
+      "repairs": 2,
+      "cost_usd": 0.39042,
+      "sum_request_seconds": 89.64675235748291,
+      "observed_span_seconds": 76.75853633880615,
+      "clip_request_seconds": {
+        "gIrNZxDOYUY": 11.93740200996399,
+        "janKkHWiP38": 38.71663427352905,
+        "4fuF9uU26X8": 38.99271607398987
+      }
+    },
+    "all": {
+      "calls": 11,
+      "repairs": 2,
+      "cost_usd": 1.70018621,
+      "sum_request_seconds": 1817.607726573944,
+      "observed_span_seconds": 476.6768379211426,
+      "clip_request_seconds": {
+        "gIrNZxDOYUY": 679.1649391651154,
+        "janKkHWiP38": 452.2832293510437,
+        "4fuF9uU26X8": 686.159558057785
+      }
+    }
+  },
+  "codexWallSeconds": 277
+}
