@@ -133,37 +133,16 @@
     </div>
   </main>
   <dialog id="remote-dialog" aria-labelledby="remote-title">
-    <header><h2 id="remote-title" tabindex="-1" autofocus>Transcribe Remote</h2><button type="button" id="remote-close" aria-label="Close">×</button></header>
-    <ol class="review-plan" aria-label="Transcription steps">
-      <li id="plan-prepare">
-        <strong>Prepare the video</strong><small class="plan-required">Required</small>
-        <p>Sync the tab to the recording for playback. <span id="download-timing-note" hidden>Full-track download time is projected from short clips.</span></p>
-        <dl class="step-estimates">
-          <div><dt>15 sec preview</dt><dd><b id="prepare-preview-time">—</b><span id="prepare-preview-cost">—</span></dd></div>
-          <div><dt>Full track</dt><dd><b id="prepare-full-time">—</b><span id="prepare-full-cost">—</span></dd></div>
-          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>Playback sync only</dd></div>
-        </dl>
-      </li>
-      <li id="plan-detect">
-        <strong>Build the first tab</strong><small class="plan-required">Required</small>
-        <p>Basic Pitch detects notes and timing. We map them to playable frets. You can read the draft after this step.</p>
-        <dl class="step-estimates">
-          <div><dt>15 sec preview</dt><dd><b id="detect-preview-time">—</b><span id="detect-preview-cost">—</span></dd></div>
-          <div><dt>Full track</dt><dd><b id="detect-full-time">—</b><span id="detect-full-cost">—</span></dd></div>
-          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>Baseline · 62/93 on the correct string and fret</dd></div>
-        </dl>
-      </li>
-      <li id="plan-gemini">
-        <label><input id="plan-primary" type="checkbox" checked>Check fingerings on video</label><small class="skip-label">Skipped</small>
-        <p>Gemini Decisions 1 compares playable fingerings with the video. Its votes appear in Analysis.</p>
-        <dl class="step-estimates">
-          <div><dt>15 sec preview</dt><dd><b id="gemini-preview-time">—</b><span id="gemini-preview-cost">—</span></dd></div>
-          <div><dt>Full track</dt><dd><b id="gemini-full-time">—</b><span id="gemini-full-cost">—</span></dd></div>
-          <div class="accuracy-impact"><dt>Fingering accuracy gain</dt><dd>+0 percentage points in the exported tab</dd></div>
-        </dl>
-      </li>
-    </ol>
-    <p class="charge-note">These figures compare 93 notes against two performers’ scores. AI can miss notes or choose the wrong fret. We’re still refining the transcription.</p>
+    <header><h2 id="remote-title" tabindex="-1" autofocus>Generate tabs</h2><button type="button" id="remote-close" aria-label="Close">×</button></header>
+    <p class="remote-intro">We detect notes in the audio, map them to frets, and sync the tab to your video.</p>
+    <label class="fingering-option">
+      <input id="plan-primary" type="checkbox" aria-labelledby="fingering-option-title" aria-describedby="fingering-option-description" checked>
+      <span><strong id="fingering-option-title">Include video fingering suggestions</strong>
+        <span id="fingering-option-description">Gemini Decisions 1 suggests strings and frets for each note. See them in Analysis.</span>
+      </span>
+    </label>
+    <p class="charge-note">AI can miss notes or choose the wrong fret. We’re still refining the transcription.</p>
+    <p class="estimate-heading">Estimated time and cost</p>
     <p id="remote-limit-note" hidden></p>
     <div class="remote-actions">
       <button id="generate-preview" form="generation-form" type="submit" value="preview" aria-describedby="total-preview-time estimate-preview"><span>15 sec preview</span><small><b id="total-preview-time">—</b><span id="estimate-preview">—</span></small></button>

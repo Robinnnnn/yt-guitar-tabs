@@ -78,27 +78,12 @@ export function mountEstimate(signal, readInput, selectedMode, songs = []) {
     document.dispatchEvent(new CustomEvent('tab-estimates', {detail:costs}));
     byId('local-estimate').textContent = costs.gemini ? 'Est. ' + costs.gemini : '';
     byId('remote-estimate').textContent = fullEstimate ? 'Est. ' + fullEstimate : '';
-    // The step rows show what the user could add. The two buttons sum only
-    // the selected steps, so their difference remains visible after a toggle.
     for (const [mode, input, lengthSeconds] of [['preview', preview, length], ['full', full, seconds]]) {
-      const primaryOn = byId('plan-primary').checked;
-      const priced = input && {...input, primaryReviewEnabled:true};
-      const perMinute = mode === 'full' && !lengthSeconds;
-      const bill = priced && (lengthSeconds > 0 || perMinute) ? projection(lengthSeconds || 60, priced) : null;
-      const catalog = songs.some(song => song.id === input?.videoId);
-      if (mode === 'full') byId('download-timing-note').hidden = !input || catalog || !lengthSeconds;
-      const times = bill && lengthSeconds > 0 ? stageTimes({
-        seconds:lengthSeconds, preview:mode === 'preview', catalog,
-      }) : null;
-      for (const step of ['prepare','detect','gemini']) {
-        const value = times?.[step];
-        byId(step + '-' + mode + '-time').textContent = value ? formatTime(value)
-          : perMinute && bill ? 'Length unknown' : '—';
-        byId(step + '-' + mode + '-cost').textContent = !bill ? '' : step === 'gemini'
-          ? priceRange(bill, perMinute ? '/min' : '') : '$0';
-      }
+      const times = input && lengthSeconds > 0 && stageTimes({
+        seconds:lengthSeconds, preview:mode === 'preview', catalog:songs.some(song => song.id === input.videoId),
+      });
       byId('total-' + mode + '-time').textContent = times
-        ? formatTime(totalTime(times, primaryOn)) : '';
+        ? formatTime(totalTime(times, input.primaryReviewEnabled)) : '';
     }
     const renewal = [];
     for (const [id,input,estimate] of [['preview',preview,previewEstimate], ['full',full,fullEstimate]]) {
