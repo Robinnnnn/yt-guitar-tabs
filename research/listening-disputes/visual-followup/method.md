@@ -1,0 +1,13 @@
+# What the judges saw
+
+Both judges saw the same PNG files. Each row represented one proposed note, with its pitch and target time. The middle dashed line marks the suspected pluck. The four horizontal strips show energy near the target frequency and its next three harmonics, from 400 milliseconds before the proposed pluck to 600 milliseconds after it. A brighter stripe appearing at the marker can support a new attack. A stripe already bright before the marker can be a note that is still ringing. Other strings can also contribute energy at these frequencies.
+
+In the comparison rows, one synthesized version of the passage includes the disputed note and the other omits it. Both versions use the same surrounding notes. The panels identify which version includes the note, and the two previews share a brightness scale. The original recording has its own scale to accommodate the difference in timbre and loudness. Analysis windows range from 44 to 144 milliseconds depending on frequency. The target time and pitch come from the frozen detector output and do not require a person to mark the recording.
+
+Here are the two synthetic checks exactly as the judges saw them, brought together after the run. In the upper original, the A note begins at the marker. In the lower original, the earlier sound has died away and no new note begins. The two previews stay the same. [Open the example at full size](control-examples.png)
+
+![Two guitar-note controls with and without an A note at the marked instant](control-examples.png)
+
+Neither judge received reference answers or the identity of the detector that proposed the note. Each of 70 cases appeared in three forms, giving 210 anonymous rows on 42 sheets. The original appeared by itself once. Two further rows showed both previews, with their positions exchanged. The 70 cases include 64 pickup-annotated disagreements from six players, three disagreements against Sky Guitar's published lesson arrangement, one unscored Nocturne example, and the two synthetic checks.
+
+GPT-6.2 Sol ran at xhigh as a Codex subagent. Its audio tool explicitly rejected WAV input. The subagent inspected multiple sheets in the same session, so its judgments can share context across presentations. Claude Opus 5.5 at xhigh received one fresh OpenRouter image request per sheet. Its OpenRouter route rejected a separate test with a valid WAV. Carbon's earlier experiment sent the waveform to the model. The results compare the end-to-end workflows; the changed input format prevents attributing score differences solely to the model. [Opus model card](https://openrouter.ai/anthropic/claude-opus-5.5) · [Earlier audio study](../README.md) · [Exact judge instructions](judge-instructions.txt) · [Sheet fingerprints](image-sha256.txt)
