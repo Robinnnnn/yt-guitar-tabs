@@ -1,0 +1,505 @@
+model,source,time,note_start,pitch,reference_time,reference,targeted,choice,p_choice,audio,raw,mapped,reason
+clef-omni,prospective,0.12771,0.12771,50,,,True,B,0.4209,"[4, 0]","[5, 5]","[4, 0]",open_neutral
+clef-omni,prospective,0.30186,0.30186,50,,,True,C,0.3835,"[4, 0]","[5, 5]","[4, 0]",open_neutral
+clef-omni,prospective,0.44118,0.44118,54,0.466,"[4, 4]",True,B,0.3874,"[5, 9]","[5, 9]","[5, 9]",agreed
+clef-omni,prospective,0.5805,0.5805,57,0.598,"[3, 2]",True,C,0.3906,"[4, 7]","[4, 7]","[4, 7]",agreed
+clef-omni,prospective,0.88236,0.88236,47,,,True,B,0.4571,"[6, 7]","[6, 7]","[6, 7]",agreed
+clef-omni,prospective,1.02168,1.02168,69,,,True,A,0.4603,"[1, 5]","[2, 10]","[1, 5]",confidence
+clef-omni,prospective,1.17261,1.17261,71,1.178,"[1, 7]",True,A,0.4664,"[1, 7]","[2, 12]","[1, 7]",confidence
+clef-omni,prospective,1.31193,1.31193,67,,,True,A,0.4642,"[2, 8]","[3, 12]","[2, 8]",confidence
+clef-omni,prospective,1.42803,1.42803,64,1.426,"[2, 5]",True,C,0.46,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+clef-omni,prospective,1.54413,1.54413,59,1.566,"[3, 4]",True,A,0.3943,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,prospective,1.83438,1.83438,52,1.838,"[5, 7]",True,C,0.4387,"[5, 7]","[5, 7]","[5, 7]",agreed
+clef-omni,prospective,1.98659,1.98659,54,2.026,"[5, 9]",True,B,0.4004,"[4, 4]","[5, 9]","[4, 4]",confidence
+clef-omni,prospective,2.10269,2.10269,57,2.13,"[4, 7]",True,C,0.4068,"[3, 2]","[4, 7]","[3, 2]",confidence
+clef-omni,prospective,2.24201,2.24201,61,,,True,B,0.3794,"[2, 2]","[3, 6]","[2, 2]",confidence
+clef-omni,prospective,2.39294,2.39294,66,2.406,"[2, 7]",True,C,0.3573,"[1, 2]","[2, 7]","[1, 2]",confidence
+clef-omni,prospective,2.49743,2.49743,69,2.526,"[1, 5]",True,A,0.4863,"[1, 5]","[2, 10]","[1, 5]",confidence
+clef-omni,prospective,2.65997,2.65997,73,2.678,"[1, 9]",True,A,0.3131,"[1, 9]","[3, 18]","[1, 9]",confidence
+clef-omni,prospective,2.78768,2.78768,74,2.798,"[1, 10]",True,A,0.3717,"[1, 10]","[3, 19]","[1, 10]",confidence
+clef-omni,prospective,2.91539,2.91539,71,2.938,"[1, 7]",True,A,0.507,"[2, 12]","[2, 12]","[2, 12]",agreed
+clef-omni,prospective,3.07793,3.07793,67,,,True,C,0.3658,"[3, 12]","[2, 8]","[3, 12]",confidence
+clef-omni,prospective,3.19403,3.19403,62,,,True,A,0.378,"[4, 12]","[4, 12]","[4, 12]",agreed
+clef-omni,prospective,3.37979,3.37979,59,3.434,"[4, 9]",True,A,0.3893,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,prospective,3.47267,3.47267,55,3.494,"[5, 10]",True,A,0.4128,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,prospective,3.61199,3.61199,57,3.618,"[5, 12]",True,A,0.3761,"[5, 12]","[5, 12]","[5, 12]",agreed
+clef-omni,prospective,3.7397,3.7397,45,,,False,,,"[5, 0]",,"[5, 0]",not_targeted
+clef-omni,prospective,3.7397,3.7397,61,3.754,"[4, 11]",False,,,"[4, 11]",,"[4, 11]",not_targeted
+clef-omni,prospective,3.87902,3.87902,64,3.858,"[3, 9]",True,A,0.4047,"[1, 0]","[2, 5]","[1, 0]",open_neutral
+clef-omni,prospective,3.97318,3.97318,69,,,True,B,0.3769,"[2, 10]","[2, 10]","[2, 10]",agreed
+clef-omni,prospective,4.10089,4.10089,73,4.114,"[1, 9]",True,A,0.4379,"[1, 9]","[2, 14]","[1, 9]",confidence
+clef-omni,prospective,4.25182,4.25182,76,4.262,"[1, 12]",True,C,0.2749,"[1, 12]","[1, 12]","[1, 12]",agreed
+clef-omni,prospective,4.37953,4.37953,78,4.394,"[1, 14]",True,A,0.4714,"[1, 14]","[1, 14]","[1, 14]",agreed
+clef-omni,prospective,4.50724,4.50724,74,4.522,"[1, 10]",True,A,0.3606,"[2, 15]","[1, 10]","[2, 15]",confidence
+clef-omni,prospective,4.63495,4.63495,71,4.65,"[2, 12]",True,C,0.3521,"[2, 12]","[2, 12]","[2, 12]",agreed
+clef-omni,prospective,4.99486,4.99486,59,5.014,"[5, 14]",True,C,0.3875,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,prospective,5.23867,5.23867,52,,,False,,,"[6, 12]",,"[6, 12]",not_targeted
+clef-omni,prospective,5.23867,5.25028,64,5.25,"[4, 14]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+clef-omni,prospective,5.5057,5.5057,73,5.51,"[2, 14]",True,A,0.3586,"[2, 14]","[1, 9]","[2, 14]",confidence
+clef-omni,prospective,5.58697,5.58697,76,5.622,"[1, 12]",True,C,0.2691,"[1, 12]","[1, 12]","[1, 12]",agreed
+clef-omni,prospective,5.77273,5.77273,79,5.782,"[1, 15]",True,A,0.4983,"[1, 15]","[1, 15]","[1, 15]",agreed
+clef-omni,prospective,6.00621,6.00621,78,6.022,"[1, 14]",True,A,0.4064,"[1, 14]","[2, 19]","[1, 14]",confidence
+clef-omni,prospective,6.38934,6.38934,66,6.374,"[4, 16]",True,A,0.4683,"[4, 16]","[2, 7]","[4, 16]",confidence
+clef-omni,prospective,6.63315,6.63315,61,6.634,"[5, 16]",True,C,0.33,"[5, 16]","[5, 16]","[5, 16]",agreed
+clef-omni,prospective,6.77247,6.77247,64,6.778,"[4, 14]",True,A,0.3916,"[1, 0]","[2, 5]","[1, 0]",open_neutral
+clef-omni,prospective,7.02789,7.02789,73,7.026,"[2, 14]",True,A,0.2939,"[3, 18]","[3, 18]","[3, 18]",agreed
+clef-omni,prospective,7.13238,7.13238,76,7.138,"[1, 12]",True,B,0.2699,"[2, 17]","[1, 12]","[2, 17]",confidence
+clef-omni,prospective,7.23687,7.23687,79,7.246,"[1, 15]",True,A,0.5148,"[1, 15]","[1, 15]","[1, 15]",agreed
+clef-omni,prospective,7.39941,7.39941,78,7.398,"[1, 14]",True,A,0.4496,"[1, 14]","[1, 14]","[1, 14]",agreed
+clef-omni,prospective,7.51551,7.51551,74,7.55,"[1, 10]",True,A,0.3043,"[2, 15]","[3, 19]","[2, 15]",confidence
+clef-omni,prospective,7.75932,7.75932,66,7.766,"[3, 11]",True,C,0.4136,"[4, 16]","[2, 7]","[4, 16]",confidence
+clef-omni,prospective,8.00441,8.00441,59,8.022,"[5, 14]",True,B,0.4014,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,prospective,8.15534,8.15534,57,8.134,"[5, 12]",True,B,0.3677,"[6, 17]","[4, 7]","[6, 17]",confidence
+clef-omni,prospective,8.28305,8.28305,45,,,True,A,0.4893,"[5, 0]","[6, 5]","[5, 0]",open_neutral
+clef-omni,prospective,8.38754,8.38754,64,8.386,"[3, 9]",True,C,0.3547,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+clef-omni,prospective,8.51525,8.51525,69,8.562,"[2, 10]",True,A,0.4085,"[3, 14]","[2, 10]","[3, 14]",confidence
+clef-omni,prospective,8.61974,8.61974,73,8.622,"[1, 9]",True,A,0.3509,"[2, 14]","[1, 9]","[2, 14]",confidence
+clef-omni,prospective,8.73584,8.73584,76,8.742,"[1, 12]",True,A,0.3019,"[1, 12]","[1, 12]","[1, 12]",agreed
+clef-omni,prospective,8.87516,8.87516,74,8.886,"[1, 10]",True,A,0.4603,"[1, 10]","[2, 15]","[1, 10]",confidence
+clef-omni,prospective,9.35117,9.35117,59,9.37,"[4, 9]",True,A,0.415,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+clef-omni,prospective,9.52532,9.52532,55,9.498,"[5, 10]",True,B,0.366,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,prospective,9.65303,9.65303,54,9.634,"[5, 9]",True,A,0.4094,"[5, 9]","[5, 9]","[5, 9]",agreed
+clef-omni,prospective,9.75752,9.75752,57,9.782,"[4, 7]",True,A,0.5001,"[4, 7]","[4, 7]","[4, 7]",agreed
+clef-omni,prospective,9.92006,9.92006,61,9.882,"[3, 6]",True,A,0.4113,"[3, 6]","[4, 11]","[3, 6]",confidence
+clef-omni,prospective,10.00261,10.00261,66,10.014,"[2, 7]",True,B,0.3812,"[2, 7]","[2, 7]","[2, 7]",agreed
+clef-omni,prospective,10.08388,10.08388,50,,,False,,,"[4, 0]",,"[4, 0]",not_targeted
+clef-omni,prospective,10.08388,10.1071,69,10.126,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+clef-omni,prospective,10.2232,10.2232,73,10.23,"[1, 9]",True,A,0.3268,"[1, 9]","[1, 9]","[1, 9]",agreed
+clef-omni,prospective,10.35091,10.35091,71,10.366,"[1, 7]",True,A,0.4916,"[1, 7]","[2, 12]","[1, 7]",confidence
+clef-omni,prospective,10.47862,10.47862,67,,,True,A,0.4601,"[2, 8]","[3, 12]","[2, 8]",confidence
+clef-omni,prospective,10.58311,10.58311,64,10.586,"[2, 5]",True,C,0.4429,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+clef-omni,prospective,10.6876,10.6876,59,10.702,"[3, 4]",True,A,0.4728,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+clef-omni,prospective,10.87336,10.87336,52,,,True,A,0.4764,"[5, 7]","[5, 7]","[5, 7]",agreed
+clef-omni,prospective,10.90819,10.90819,52,10.922,"[5, 7]",True,A,0.4527,"[5, 7]","[5, 7]","[5, 7]",agreed
+clef-omni,second-performer,0.09288,0.09288,40,0.08923,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+clef-omni,second-performer,0.09288,0.09288,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+clef-omni,second-performer,0.09288,0.09288,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+clef-omni,second-performer,0.09288,0.09288,71,0.09423,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+clef-omni,second-performer,0.53406,0.53406,59,0.548,"[2, 0]",True,A,0.5581,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,0.98685,0.98685,55,0.986,"[3, 0]",True,B,0.4984,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,1.43964,1.43964,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+clef-omni,second-performer,1.43964,1.45125,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+clef-omni,second-performer,1.43964,1.45125,71,1.44727,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+clef-omni,second-performer,1.61379,1.61379,52,,,True,A,0.4732,"[5, 7]","[4, 2]","[5, 7]",confidence
+clef-omni,second-performer,1.8576,1.8576,59,,,True,C,0.4664,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,1.93887,1.93887,59,1.94527,"[2, 0]",True,B,0.4706,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,2.40455,2.40455,55,2.41577,"[3, 0]",True,B,0.4824,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,2.86895,2.86895,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+clef-omni,second-performer,2.86895,2.88056,55,,,False,,,"[4, 5]",,"[4, 5]",not_targeted
+clef-omni,second-performer,2.86895,2.89217,71,2.8879,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+clef-omni,second-performer,3.34496,3.34496,59,3.33503,"[2, 0]",True,B,0.4773,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,3.75131,3.75131,55,,,True,B,0.4505,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,3.83258,3.83258,55,3.82553,"[3, 0]",True,A,0.4857,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,4.30987,4.30987,40,4.32267,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+clef-omni,second-performer,4.30987,4.32148,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+clef-omni,second-performer,4.30987,4.32148,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+clef-omni,second-performer,4.30987,4.32148,71,4.32267,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+clef-omni,second-performer,4.77427,4.77427,59,4.7923,"[2, 0]",True,C,0.4229,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,5.16901,5.16901,55,,,True,C,0.4402,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,5.25028,5.25028,55,5.23443,"[3, 0]",True,B,0.4897,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,5.72629,5.72629,69,5.74657,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+clef-omni,second-performer,5.72629,5.7379,74,,,False,,,"[1, 10]",,"[1, 10]",not_targeted
+clef-omni,second-performer,5.72629,5.74951,59,,,False,,,"[4, 9]",,"[4, 9]",not_targeted
+clef-omni,second-performer,6.19197,6.19197,59,6.19707,"[2, 0]",True,B,0.431,"[4, 9]","[3, 4]","[4, 9]",confidence
+clef-omni,second-performer,6.67959,6.67959,55,6.6742,"[3, 0]",True,B,0.3832,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,7.16721,7.16721,67,7.1647,"[1, 3]",True,A,0.3281,"[1, 3]","[1, 3]","[1, 3]",agreed
+clef-omni,second-performer,7.62,7.62,59,7.61847,"[2, 0]",True,A,0.447,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,8.1089,8.1089,55,8.11483,"[3, 0]",True,B,0.4228,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,8.58491,8.58491,40,8.6036,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+clef-omni,second-performer,8.58491,8.58491,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+clef-omni,second-performer,8.58491,8.59652,67,8.5936,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+clef-omni,second-performer,9.01448,9.01448,59,9.03073,"[2, 0]",True,B,0.3928,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,9.52532,9.52532,55,9.52373,"[3, 0]",True,B,0.4524,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,10.01422,10.01422,66,10.02087,"[1, 2]",True,B,0.3274,"[1, 2]","[2, 7]","[1, 2]",confidence
+clef-omni,second-performer,10.47862,10.47862,59,10.47387,"[2, 0]",True,B,0.3661,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,10.97785,10.97785,55,10.976,"[3, 0]",True,C,0.326,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,11.43064,11.43064,64,11.4265,"[1, 0]",True,B,0.299,"[1, 0]","[2, 5]","[1, 0]",open_neutral
+clef-omni,second-performer,11.90665,11.90665,59,11.90363,"[2, 0]",True,B,0.3583,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,12.40716,12.40716,55,12.41577,"[3, 0]",True,A,0.3914,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,12.89478,12.89478,40,12.90203,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+clef-omni,second-performer,12.89478,12.89478,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+clef-omni,second-performer,12.89478,12.89478,64,12.89203,"[1, 0]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+clef-omni,second-performer,13.37079,13.37079,59,13.3734,"[2, 0]",True,A,0.4086,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,13.82358,13.82358,55,13.81053,"[3, 0]",True,A,0.3688,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+clef-omni,second-performer,14.30087,14.30087,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+clef-omni,second-performer,14.30087,14.30087,67,14.31103,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+clef-omni,second-performer,14.73044,14.73044,59,,,True,C,0.3529,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+clef-omni,second-performer,14.77688,14.77688,59,14.7798,"[2, 0]",True,B,0.4088,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,prospective,0.12771,0.12771,50,,,True,B,0.7800031051939851,"[4, 0]","[5, 5]","[4, 0]",open_neutral
+gemini-decision-1,prospective,0.30186,0.30186,50,,,True,C,0.8290721048717242,"[4, 0]","[5, 5]","[4, 0]",open_neutral
+gemini-decision-1,prospective,0.44118,0.44118,54,0.466,"[4, 4]",True,A,0.6343807037927549,"[5, 9]","[4, 4]","[5, 9]",ringing
+gemini-decision-1,prospective,0.5805,0.5805,57,0.598,"[3, 2]",True,A,0.3318924510312414,"[4, 7]","[3, 2]","[4, 7]",confidence
+gemini-decision-1,prospective,0.88236,0.88236,47,,,True,A,0.6056063654011367,"[6, 7]","[5, 2]","[5, 2]",adopted
+gemini-decision-1,prospective,1.02168,1.02168,69,,,True,B,0.520776996703834,"[1, 5]","[1, 5]","[1, 5]",agreed
+gemini-decision-1,prospective,1.17261,1.17261,71,1.178,"[1, 7]",True,C,0.7125631950935807,"[1, 7]","[1, 7]","[1, 7]",agreed
+gemini-decision-1,prospective,1.31193,1.31193,67,,,True,C,0.5331002658692734,"[2, 8]","[1, 3]","[1, 3]",adopted
+gemini-decision-1,prospective,1.42803,1.42803,64,1.426,"[2, 5]",True,B,0.8306509141528267,"[1, 0]","[2, 5]","[1, 0]",open_neutral
+gemini-decision-1,prospective,1.54413,1.54413,59,1.566,"[3, 4]",True,A,0.7017283274426489,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,prospective,1.83438,1.83438,52,1.838,"[5, 7]",True,C,0.7491518833023628,"[5, 7]","[5, 7]","[5, 7]",agreed
+gemini-decision-1,prospective,1.98659,1.98659,54,2.026,"[5, 9]",True,B,0.42683094081382694,"[4, 4]","[5, 9]","[4, 4]",confidence
+gemini-decision-1,prospective,2.10269,2.10269,57,2.13,"[4, 7]",True,C,0.8424324809834954,"[3, 2]","[4, 7]","[3, 2]",ringing
+gemini-decision-1,prospective,2.24201,2.24201,61,,,True,B,0.4737341772066865,"[2, 2]","[3, 6]","[2, 2]",confidence
+gemini-decision-1,prospective,2.39294,2.39294,66,2.406,"[2, 7]",True,C,0.7006914080062554,"[1, 2]","[2, 7]","[1, 2]",ringing
+gemini-decision-1,prospective,2.49743,2.49743,69,2.526,"[1, 5]",True,B,0.5247753708264489,"[1, 5]","[1, 5]","[1, 5]",agreed
+gemini-decision-1,prospective,2.65997,2.65997,73,2.678,"[1, 9]",True,C,0.8070956122042876,"[1, 9]","[1, 9]","[1, 9]",agreed
+gemini-decision-1,prospective,2.78768,2.78768,74,2.798,"[1, 10]",True,C,0.6793100445920405,"[1, 10]","[1, 10]","[1, 10]",agreed
+gemini-decision-1,prospective,2.91539,2.91539,71,2.938,"[1, 7]",True,C,0.7777018006521085,"[2, 12]","[1, 7]","[2, 12]",ringing
+gemini-decision-1,prospective,3.07793,3.07793,67,,,True,C,0.8572386291751803,"[3, 12]","[2, 8]","[3, 12]",ringing
+gemini-decision-1,prospective,3.19403,3.19403,62,,,True,C,0.697912171582937,"[4, 12]","[3, 7]","[3, 7]",adopted
+gemini-decision-1,prospective,3.37979,3.37979,59,3.434,"[4, 9]",True,C,0.6456340926415085,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,prospective,3.47267,3.47267,55,3.494,"[5, 10]",True,A,0.43631522186713545,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,prospective,3.61199,3.61199,57,3.618,"[5, 12]",True,B,0.4887036896564884,"[5, 12]","[4, 7]","[5, 12]",confidence
+gemini-decision-1,prospective,3.7397,3.7397,45,,,False,,,"[5, 0]",,"[5, 0]",not_targeted
+gemini-decision-1,prospective,3.7397,3.7397,61,3.754,"[4, 11]",False,,,"[4, 11]",,"[4, 11]",not_targeted
+gemini-decision-1,prospective,3.87902,3.87902,64,3.858,"[3, 9]",True,C,0.6549827155555064,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+gemini-decision-1,prospective,3.97318,3.97318,69,,,True,B,0.9132672800538398,"[2, 10]","[2, 10]","[2, 10]",agreed
+gemini-decision-1,prospective,4.10089,4.10089,73,4.114,"[1, 9]",True,C,0.7426981386632883,"[1, 9]","[1, 9]","[1, 9]",agreed
+gemini-decision-1,prospective,4.25182,4.25182,76,4.262,"[1, 12]",True,C,0.5743558287467939,"[1, 12]","[1, 12]","[1, 12]",agreed
+gemini-decision-1,prospective,4.37953,4.37953,78,4.394,"[1, 14]",True,A,0.5639292585869992,"[1, 14]","[1, 14]","[1, 14]",agreed
+gemini-decision-1,prospective,4.50724,4.50724,74,4.522,"[1, 10]",True,A,0.6034913539447414,"[2, 15]","[1, 10]","[2, 15]",ringing
+gemini-decision-1,prospective,4.63495,4.63495,71,4.65,"[2, 12]",True,C,0.6948375267607365,"[2, 12]","[2, 12]","[2, 12]",agreed
+gemini-decision-1,prospective,4.99486,4.99486,59,5.014,"[5, 14]",True,B,0.49832932163619703,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,prospective,5.23867,5.23867,52,,,False,,,"[6, 12]",,"[6, 12]",not_targeted
+gemini-decision-1,prospective,5.23867,5.25028,64,5.25,"[4, 14]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+gemini-decision-1,prospective,5.5057,5.5057,73,5.51,"[2, 14]",True,A,0.4891889761230257,"[2, 14]","[1, 9]","[2, 14]",confidence
+gemini-decision-1,prospective,5.58697,5.58697,76,5.622,"[1, 12]",True,C,0.4760520646492091,"[1, 12]","[1, 12]","[1, 12]",agreed
+gemini-decision-1,prospective,5.77273,5.77273,79,5.782,"[1, 15]",True,A,0.542868681270226,"[1, 15]","[1, 15]","[1, 15]",agreed
+gemini-decision-1,prospective,6.00621,6.00621,78,6.022,"[1, 14]",True,B,0.7155481676002562,"[1, 14]","[1, 14]","[1, 14]",agreed
+gemini-decision-1,prospective,6.38934,6.38934,66,6.374,"[4, 16]",True,A,0.36971792451680885,"[4, 16]","[2, 7]","[4, 16]",confidence
+gemini-decision-1,prospective,6.63315,6.63315,61,6.634,"[5, 16]",True,C,0.4200841792283171,"[5, 16]","[5, 16]","[5, 16]",agreed
+gemini-decision-1,prospective,6.77247,6.77247,64,6.778,"[4, 14]",True,B,0.8000224459538925,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+gemini-decision-1,prospective,7.02789,7.02789,73,7.026,"[2, 14]",True,C,0.7504823381793336,"[3, 18]","[2, 14]","[3, 18]",ringing
+gemini-decision-1,prospective,7.13238,7.13238,76,7.138,"[1, 12]",True,C,0.3882435898937118,"[2, 17]","[2, 17]","[2, 17]",agreed
+gemini-decision-1,prospective,7.23687,7.23687,79,7.246,"[1, 15]",True,A,0.5905710028301367,"[1, 15]","[1, 15]","[1, 15]",agreed
+gemini-decision-1,prospective,7.39941,7.39941,78,7.398,"[1, 14]",True,A,0.6642013035510483,"[1, 14]","[1, 14]","[1, 14]",agreed
+gemini-decision-1,prospective,7.51551,7.51551,74,7.55,"[1, 10]",True,B,0.643898098591997,"[2, 15]","[1, 10]","[2, 15]",ringing
+gemini-decision-1,prospective,7.75932,7.75932,66,7.766,"[3, 11]",True,A,0.42272904888406104,"[4, 16]","[4, 16]","[4, 16]",agreed
+gemini-decision-1,prospective,8.00441,8.00441,59,8.022,"[5, 14]",True,C,0.46186894672961953,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,prospective,8.15534,8.15534,57,8.134,"[5, 12]",True,B,0.7125650151302798,"[6, 17]","[4, 7]","[4, 7]",adopted
+gemini-decision-1,prospective,8.28305,8.28305,45,,,True,A,0.5968224758928355,"[5, 0]","[6, 5]","[5, 0]",open_neutral
+gemini-decision-1,prospective,8.38754,8.38754,64,8.386,"[3, 9]",True,C,0.8354634255517659,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+gemini-decision-1,prospective,8.51525,8.51525,69,8.562,"[2, 10]",True,A,0.8615104593653194,"[3, 14]","[2, 10]","[3, 14]",ringing
+gemini-decision-1,prospective,8.61974,8.61974,73,8.622,"[1, 9]",True,A,0.7620994287094583,"[2, 14]","[1, 9]","[2, 14]",ringing
+gemini-decision-1,prospective,8.73584,8.73584,76,8.742,"[1, 12]",True,A,0.436522802386415,"[1, 12]","[1, 12]","[1, 12]",agreed
+gemini-decision-1,prospective,8.87516,8.87516,74,8.886,"[1, 10]",True,C,0.6653281410510293,"[1, 10]","[1, 10]","[1, 10]",agreed
+gemini-decision-1,prospective,9.35117,9.35117,59,9.37,"[4, 9]",True,A,0.6277478465337439,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,prospective,9.52532,9.52532,55,9.498,"[5, 10]",True,B,0.5659832498270886,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,prospective,9.65303,9.65303,54,9.634,"[5, 9]",True,A,0.624194176533843,"[5, 9]","[5, 9]","[5, 9]",agreed
+gemini-decision-1,prospective,9.75752,9.75752,57,9.782,"[4, 7]",True,A,0.9069367301476904,"[4, 7]","[4, 7]","[4, 7]",agreed
+gemini-decision-1,prospective,9.92006,9.92006,61,9.882,"[3, 6]",True,C,0.5881418973778424,"[3, 6]","[3, 6]","[3, 6]",agreed
+gemini-decision-1,prospective,10.00261,10.00261,66,10.014,"[2, 7]",True,B,0.6906227353504616,"[2, 7]","[2, 7]","[2, 7]",agreed
+gemini-decision-1,prospective,10.08388,10.08388,50,,,False,,,"[4, 0]",,"[4, 0]",not_targeted
+gemini-decision-1,prospective,10.08388,10.1071,69,10.126,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+gemini-decision-1,prospective,10.2232,10.2232,73,10.23,"[1, 9]",True,unclear,0.6220733146223996,"[1, 9]",,"[1, 9]",unclear
+gemini-decision-1,prospective,10.35091,10.35091,71,10.366,"[1, 7]",True,B,0.7425263635400401,"[1, 7]","[1, 7]","[1, 7]",agreed
+gemini-decision-1,prospective,10.47862,10.47862,67,,,True,B,0.4689687736508598,"[2, 8]","[1, 3]","[2, 8]",confidence
+gemini-decision-1,prospective,10.58311,10.58311,64,10.586,"[2, 5]",True,B,0.6054059636569994,"[1, 0]","[2, 5]","[1, 0]",open_neutral
+gemini-decision-1,prospective,10.6876,10.6876,59,10.702,"[3, 4]",True,C,0.5579052389055325,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,prospective,10.87336,10.87336,52,,,True,A,0.7516064272397327,"[5, 7]","[5, 7]","[5, 7]",agreed
+gemini-decision-1,prospective,10.90819,10.90819,52,10.922,"[5, 7]",True,A,0.7141656582385085,"[5, 7]","[5, 7]","[5, 7]",agreed
+gemini-decision-1,second-performer,0.09288,0.09288,40,0.08923,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+gemini-decision-1,second-performer,0.09288,0.09288,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+gemini-decision-1,second-performer,0.09288,0.09288,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+gemini-decision-1,second-performer,0.09288,0.09288,71,0.09423,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+gemini-decision-1,second-performer,0.53406,0.53406,59,0.548,"[2, 0]",True,A,0.6136957659919581,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,0.98685,0.98685,55,0.986,"[3, 0]",True,B,0.8948289608402337,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,1.43964,1.43964,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+gemini-decision-1,second-performer,1.43964,1.45125,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+gemini-decision-1,second-performer,1.43964,1.45125,71,1.44727,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+gemini-decision-1,second-performer,1.61379,1.61379,52,,,True,C,0.751780406860313,"[5, 7]","[5, 7]","[5, 7]",agreed
+gemini-decision-1,second-performer,1.8576,1.8576,59,,,True,B,0.5896525887744735,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,1.93887,1.93887,59,1.94527,"[2, 0]",True,A,0.523524838706044,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,2.40455,2.40455,55,2.41577,"[3, 0]",True,B,0.8666254839721055,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,2.86895,2.86895,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+gemini-decision-1,second-performer,2.86895,2.88056,55,,,False,,,"[4, 5]",,"[4, 5]",not_targeted
+gemini-decision-1,second-performer,2.86895,2.89217,71,2.8879,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+gemini-decision-1,second-performer,3.34496,3.34496,59,3.33503,"[2, 0]",True,B,0.4618592591720553,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,3.75131,3.75131,55,,,True,B,0.6017895165988385,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,3.83258,3.83258,55,3.82553,"[3, 0]",True,A,0.8498191168882847,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,4.30987,4.30987,40,4.32267,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+gemini-decision-1,second-performer,4.30987,4.32148,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+gemini-decision-1,second-performer,4.30987,4.32148,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+gemini-decision-1,second-performer,4.30987,4.32148,71,4.32267,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+gemini-decision-1,second-performer,4.77427,4.77427,59,4.7923,"[2, 0]",True,B,0.4679435779982629,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,5.16901,5.16901,55,,,True,C,0.6420042988890579,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,5.25028,5.25028,55,5.23443,"[3, 0]",True,B,0.8427066001698054,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,5.72629,5.72629,69,5.74657,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+gemini-decision-1,second-performer,5.72629,5.7379,74,,,False,,,"[1, 10]",,"[1, 10]",not_targeted
+gemini-decision-1,second-performer,5.72629,5.74951,59,,,False,,,"[4, 9]",,"[4, 9]",not_targeted
+gemini-decision-1,second-performer,6.19197,6.19197,59,6.19707,"[2, 0]",True,B,0.7165606565894569,"[4, 9]","[3, 4]","[4, 9]",ringing
+gemini-decision-1,second-performer,6.67959,6.67959,55,6.6742,"[3, 0]",True,B,0.8327612619616723,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,7.16721,7.16721,67,7.1647,"[1, 3]",True,A,0.7088925551552074,"[1, 3]","[1, 3]","[1, 3]",agreed
+gemini-decision-1,second-performer,7.62,7.62,59,7.61847,"[2, 0]",True,A,0.7331326674145958,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,8.1089,8.1089,55,8.11483,"[3, 0]",True,B,0.8199065085854064,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,8.58491,8.58491,40,8.6036,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+gemini-decision-1,second-performer,8.58491,8.58491,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+gemini-decision-1,second-performer,8.58491,8.59652,67,8.5936,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+gemini-decision-1,second-performer,9.01448,9.01448,59,9.03073,"[2, 0]",True,B,0.7030658980728197,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,9.52532,9.52532,55,9.52373,"[3, 0]",True,B,0.8250069795185915,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,10.01422,10.01422,66,10.02087,"[1, 2]",True,C,0.5452532818226821,"[1, 2]","[1, 2]","[1, 2]",agreed
+gemini-decision-1,second-performer,10.47862,10.47862,59,10.47387,"[2, 0]",True,B,0.6025985736697362,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,10.97785,10.97785,55,10.976,"[3, 0]",True,C,0.604164103081471,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,11.43064,11.43064,64,11.4265,"[1, 0]",True,B,0.7070062922770102,"[1, 0]","[2, 5]","[1, 0]",open_neutral
+gemini-decision-1,second-performer,11.90665,11.90665,59,11.90363,"[2, 0]",True,B,0.39940930111804657,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,12.40716,12.40716,55,12.41577,"[3, 0]",True,A,0.6049305411762268,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,12.89478,12.89478,40,12.90203,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+gemini-decision-1,second-performer,12.89478,12.89478,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+gemini-decision-1,second-performer,12.89478,12.89478,64,12.89203,"[1, 0]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+gemini-decision-1,second-performer,13.37079,13.37079,59,13.3734,"[2, 0]",True,A,0.6368707486373207,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,13.82358,13.82358,55,13.81053,"[3, 0]",True,A,0.7566358298213662,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+gemini-decision-1,second-performer,14.30087,14.30087,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+gemini-decision-1,second-performer,14.30087,14.30087,67,14.31103,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+gemini-decision-1,second-performer,14.73044,14.73044,59,,,True,A,0.48387474225453486,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+gemini-decision-1,second-performer,14.77688,14.77688,59,14.7798,"[2, 0]",True,B,0.7228003852437702,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,prospective,0.12771,0.12771,50,,,True,C,0.41916214377534267,"[4, 0]","[6, 10]","[4, 0]",open_neutral
+heygen-decision-1,prospective,0.30186,0.30186,50,,,True,A,0.8158315381001126,"[4, 0]","[6, 10]","[4, 0]",open_neutral
+heygen-decision-1,prospective,0.44118,0.44118,54,0.466,"[4, 4]",True,B,0.5045404983864054,"[5, 9]","[5, 9]","[5, 9]",agreed
+heygen-decision-1,prospective,0.5805,0.5805,57,0.598,"[3, 2]",True,B,0.454784698481214,"[4, 7]","[5, 12]","[4, 7]",confidence
+heygen-decision-1,prospective,0.88236,0.88236,47,,,True,B,0.5122626854994002,"[6, 7]","[6, 7]","[6, 7]",agreed
+heygen-decision-1,prospective,1.02168,1.02168,69,,,True,A,0.7645963025454323,"[1, 5]","[2, 10]","[2, 10]",adopted
+heygen-decision-1,prospective,1.17261,1.17261,71,1.178,"[1, 7]",True,A,0.4956219926132537,"[1, 7]","[2, 12]","[1, 7]",confidence
+heygen-decision-1,prospective,1.31193,1.31193,67,,,True,B,0.4065058740298266,"[2, 8]","[2, 8]","[2, 8]",agreed
+heygen-decision-1,prospective,1.42803,1.42803,64,1.426,"[2, 5]",True,C,0.4509742434360347,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1,prospective,1.54413,1.54413,59,1.566,"[3, 4]",True,A,0.3672766904603997,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,prospective,1.83438,1.83438,52,1.838,"[5, 7]",True,C,0.5470856988431556,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1,prospective,1.98659,1.98659,54,2.026,"[5, 9]",True,B,0.6366677129527611,"[4, 4]","[5, 9]","[4, 4]",ringing
+heygen-decision-1,prospective,2.10269,2.10269,57,2.13,"[4, 7]",True,A,0.36815856345072534,"[3, 2]","[5, 12]","[3, 2]",confidence
+heygen-decision-1,prospective,2.24201,2.24201,61,,,True,B,0.37286420319786495,"[2, 2]","[3, 6]","[2, 2]",confidence
+heygen-decision-1,prospective,2.39294,2.39294,66,2.406,"[2, 7]",True,C,0.39344467577681724,"[1, 2]","[2, 7]","[1, 2]",confidence
+heygen-decision-1,prospective,2.49743,2.49743,69,2.526,"[1, 5]",True,A,0.7319364934990662,"[1, 5]","[2, 10]","[2, 10]",adopted
+heygen-decision-1,prospective,2.65997,2.65997,73,2.678,"[1, 9]",True,B,0.6035369201040306,"[1, 9]","[2, 14]","[2, 14]",adopted
+heygen-decision-1,prospective,2.78768,2.78768,74,2.798,"[1, 10]",True,B,0.5416482522291076,"[1, 10]","[2, 15]","[1, 10]",ringing
+heygen-decision-1,prospective,2.91539,2.91539,71,2.938,"[1, 7]",True,A,0.4745338900985261,"[2, 12]","[2, 12]","[2, 12]",agreed
+heygen-decision-1,prospective,3.07793,3.07793,67,,,True,C,0.48626406767045927,"[3, 12]","[2, 8]","[3, 12]",confidence
+heygen-decision-1,prospective,3.19403,3.19403,62,,,True,C,0.3435930871752334,"[4, 12]","[3, 7]","[4, 12]",confidence
+heygen-decision-1,prospective,3.37979,3.37979,59,3.434,"[4, 9]",True,A,0.43241137285022485,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,prospective,3.47267,3.47267,55,3.494,"[5, 10]",True,A,0.5954319171664835,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1,prospective,3.61199,3.61199,57,3.618,"[5, 12]",True,A,0.3287145937103622,"[5, 12]","[5, 12]","[5, 12]",agreed
+heygen-decision-1,prospective,3.7397,3.7397,45,,,False,,,"[5, 0]",,"[5, 0]",not_targeted
+heygen-decision-1,prospective,3.7397,3.7397,61,3.754,"[4, 11]",False,,,"[4, 11]",,"[4, 11]",not_targeted
+heygen-decision-1,prospective,3.87902,3.87902,64,3.858,"[3, 9]",True,C,0.4316359042738089,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1,prospective,3.97318,3.97318,69,,,True,B,0.40979328935674264,"[2, 10]","[2, 10]","[2, 10]",agreed
+heygen-decision-1,prospective,4.10089,4.10089,73,4.114,"[1, 9]",True,A,0.39188404643862323,"[1, 9]","[2, 14]","[1, 9]",confidence
+heygen-decision-1,prospective,4.25182,4.25182,76,4.262,"[1, 12]",True,B,0.47506906633065293,"[1, 12]","[2, 17]","[1, 12]",confidence
+heygen-decision-1,prospective,4.37953,4.37953,78,4.394,"[1, 14]",True,A,0.4668987420720957,"[1, 14]","[1, 14]","[1, 14]",agreed
+heygen-decision-1,prospective,4.50724,4.50724,74,4.522,"[1, 10]",True,B,0.3441286985584952,"[2, 15]","[2, 15]","[2, 15]",agreed
+heygen-decision-1,prospective,4.63495,4.63495,71,4.65,"[2, 12]",True,C,0.38603625887814164,"[2, 12]","[2, 12]","[2, 12]",agreed
+heygen-decision-1,prospective,4.99486,4.99486,59,5.014,"[5, 14]",True,C,0.4324113874790989,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,prospective,5.23867,5.23867,52,,,False,,,"[6, 12]",,"[6, 12]",not_targeted
+heygen-decision-1,prospective,5.23867,5.25028,64,5.25,"[4, 14]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+heygen-decision-1,prospective,5.5057,5.5057,73,5.51,"[2, 14]",True,B,0.3819336543651322,"[2, 14]","[2, 14]","[2, 14]",agreed
+heygen-decision-1,prospective,5.58697,5.58697,76,5.622,"[1, 12]",True,B,0.32479161563275305,"[1, 12]","[2, 17]","[1, 12]",confidence
+heygen-decision-1,prospective,5.77273,5.77273,79,5.782,"[1, 15]",True,A,0.5254471783597718,"[1, 15]","[1, 15]","[1, 15]",agreed
+heygen-decision-1,prospective,6.00621,6.00621,78,6.022,"[1, 14]",True,B,0.5908308109054464,"[1, 14]","[1, 14]","[1, 14]",agreed
+heygen-decision-1,prospective,6.38934,6.38934,66,6.374,"[4, 16]",True,A,0.6264764499985735,"[4, 16]","[2, 7]","[2, 7]",adopted
+heygen-decision-1,prospective,6.63315,6.63315,61,6.634,"[5, 16]",True,B,0.5272991272212283,"[5, 16]","[3, 6]","[3, 6]",adopted
+heygen-decision-1,prospective,6.77247,6.77247,64,6.778,"[4, 14]",True,B,0.477672647417573,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1,prospective,7.02789,7.02789,73,7.026,"[2, 14]",True,B,0.4544130833598741,"[3, 18]","[1, 9]","[3, 18]",confidence
+heygen-decision-1,prospective,7.13238,7.13238,76,7.138,"[1, 12]",True,B,0.4619154283166679,"[2, 17]","[1, 12]","[2, 17]",confidence
+heygen-decision-1,prospective,7.23687,7.23687,79,7.246,"[1, 15]",True,A,0.5682187584497899,"[1, 15]","[1, 15]","[1, 15]",agreed
+heygen-decision-1,prospective,7.39941,7.39941,78,7.398,"[1, 14]",True,A,0.5066384646382608,"[1, 14]","[1, 14]","[1, 14]",agreed
+heygen-decision-1,prospective,7.51551,7.51551,74,7.55,"[1, 10]",True,C,0.3994861107250142,"[2, 15]","[2, 15]","[2, 15]",agreed
+heygen-decision-1,prospective,7.75932,7.75932,66,7.766,"[3, 11]",True,C,0.7201578723308697,"[4, 16]","[2, 7]","[2, 7]",adopted
+heygen-decision-1,prospective,8.00441,8.00441,59,8.022,"[5, 14]",True,B,0.4227611334008299,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,prospective,8.15534,8.15534,57,8.134,"[5, 12]",True,B,0.4269327006952489,"[6, 17]","[4, 7]","[6, 17]",confidence
+heygen-decision-1,prospective,8.28305,8.28305,45,,,True,A,0.8552710196603566,"[5, 0]","[6, 5]","[5, 0]",open_neutral
+heygen-decision-1,prospective,8.38754,8.38754,64,8.386,"[3, 9]",True,C,0.41584221951874717,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1,prospective,8.51525,8.51525,69,8.562,"[2, 10]",True,A,0.4389239695699302,"[3, 14]","[2, 10]","[3, 14]",confidence
+heygen-decision-1,prospective,8.61974,8.61974,73,8.622,"[1, 9]",True,B,0.5292563570923206,"[2, 14]","[2, 14]","[2, 14]",agreed
+heygen-decision-1,prospective,8.73584,8.73584,76,8.742,"[1, 12]",True,C,0.48280111371476736,"[1, 12]","[2, 17]","[1, 12]",confidence
+heygen-decision-1,prospective,8.87516,8.87516,74,8.886,"[1, 10]",True,A,0.41760074083740045,"[1, 10]","[2, 15]","[1, 10]",confidence
+heygen-decision-1,prospective,9.35117,9.35117,59,9.37,"[4, 9]",True,A,0.38671799645090926,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,prospective,9.52532,9.52532,55,9.498,"[5, 10]",True,C,0.5132583971336683,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1,prospective,9.65303,9.65303,54,9.634,"[5, 9]",True,A,0.43697971609420455,"[5, 9]","[5, 9]","[5, 9]",agreed
+heygen-decision-1,prospective,9.75752,9.75752,57,9.782,"[4, 7]",True,A,0.5113041678545609,"[4, 7]","[4, 7]","[4, 7]",agreed
+heygen-decision-1,prospective,9.92006,9.92006,61,9.882,"[3, 6]",True,A,0.4663306355047982,"[3, 6]","[4, 11]","[3, 6]",confidence
+heygen-decision-1,prospective,10.00261,10.00261,66,10.014,"[2, 7]",True,B,0.5349680218432725,"[2, 7]","[2, 7]","[2, 7]",agreed
+heygen-decision-1,prospective,10.08388,10.08388,50,,,False,,,"[4, 0]",,"[4, 0]",not_targeted
+heygen-decision-1,prospective,10.08388,10.1071,69,10.126,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+heygen-decision-1,prospective,10.2232,10.2232,73,10.23,"[1, 9]",True,C,0.45478492283511723,"[1, 9]","[2, 14]","[1, 9]",confidence
+heygen-decision-1,prospective,10.35091,10.35091,71,10.366,"[1, 7]",True,A,0.5574087329634704,"[1, 7]","[2, 12]","[2, 12]",adopted
+heygen-decision-1,prospective,10.47862,10.47862,67,,,True,A,0.48626406767045927,"[2, 8]","[3, 12]","[2, 8]",confidence
+heygen-decision-1,prospective,10.58311,10.58311,64,10.586,"[2, 5]",True,C,0.4706646634564347,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1,prospective,10.6876,10.6876,59,10.702,"[3, 4]",True,A,0.4991427962448356,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,prospective,10.87336,10.87336,52,,,True,A,0.7675860227972424,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1,prospective,10.90819,10.90819,52,10.922,"[5, 7]",True,A,0.8029194932772353,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1,second-performer,0.09288,0.09288,40,0.08923,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1,second-performer,0.09288,0.09288,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+heygen-decision-1,second-performer,0.09288,0.09288,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+heygen-decision-1,second-performer,0.09288,0.09288,71,0.09423,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1,second-performer,0.53406,0.53406,59,0.548,"[2, 0]",True,A,0.37106890620496596,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,0.98685,0.98685,55,0.986,"[3, 0]",True,C,0.3875481148006279,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,1.43964,1.43964,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+heygen-decision-1,second-performer,1.43964,1.45125,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+heygen-decision-1,second-performer,1.43964,1.45125,71,1.44727,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1,second-performer,1.61379,1.61379,52,,,True,C,0.5633482731585857,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1,second-performer,1.8576,1.8576,59,,,True,C,0.3277078348765934,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,1.93887,1.93887,59,1.94527,"[2, 0]",True,A,0.583830020525783,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,2.40455,2.40455,55,2.41577,"[3, 0]",True,C,0.41238110527738897,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,2.86895,2.86895,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+heygen-decision-1,second-performer,2.86895,2.88056,55,,,False,,,"[4, 5]",,"[4, 5]",not_targeted
+heygen-decision-1,second-performer,2.86895,2.89217,71,2.8879,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1,second-performer,3.34496,3.34496,59,3.33503,"[2, 0]",True,B,0.3615085256056106,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,3.75131,3.75131,55,,,True,A,0.37844634112255027,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,3.83258,3.83258,55,3.82553,"[3, 0]",True,A,0.5838300060434918,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,4.30987,4.30987,40,4.32267,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1,second-performer,4.30987,4.32148,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+heygen-decision-1,second-performer,4.30987,4.32148,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+heygen-decision-1,second-performer,4.30987,4.32148,71,4.32267,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1,second-performer,4.77427,4.77427,59,4.7923,"[2, 0]",True,C,0.3118033757242152,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,5.16901,5.16901,55,,,True,C,0.2866128117777278,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,5.25028,5.25028,55,5.23443,"[3, 0]",True,B,0.33868744828619657,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,5.72629,5.72629,69,5.74657,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+heygen-decision-1,second-performer,5.72629,5.7379,74,,,False,,,"[1, 10]",,"[1, 10]",not_targeted
+heygen-decision-1,second-performer,5.72629,5.74951,59,,,False,,,"[4, 9]",,"[4, 9]",not_targeted
+heygen-decision-1,second-performer,6.19197,6.19197,59,6.19707,"[2, 0]",True,B,0.32214924075518697,"[4, 9]","[3, 4]","[4, 9]",confidence
+heygen-decision-1,second-performer,6.67959,6.67959,55,6.6742,"[3, 0]",True,B,0.38336773256430384,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,7.16721,7.16721,67,7.1647,"[1, 3]",True,B,0.44064790574498663,"[1, 3]","[2, 8]","[1, 3]",confidence
+heygen-decision-1,second-performer,7.62,7.62,59,7.61847,"[2, 0]",True,B,0.3788721596190015,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,8.1089,8.1089,55,8.11483,"[3, 0]",True,C,0.3818183045785905,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,8.58491,8.58491,40,8.6036,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1,second-performer,8.58491,8.58491,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+heygen-decision-1,second-performer,8.58491,8.59652,67,8.5936,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+heygen-decision-1,second-performer,9.01448,9.01448,59,9.03073,"[2, 0]",True,A,0.6365283496265225,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,9.52532,9.52532,55,9.52373,"[3, 0]",True,C,0.4597164964856666,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,10.01422,10.01422,66,10.02087,"[1, 2]",True,A,0.2925894411256113,"[1, 2]","[3, 11]","[1, 2]",confidence
+heygen-decision-1,second-performer,10.47862,10.47862,59,10.47387,"[2, 0]",True,A,0.5512254464841422,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,10.97785,10.97785,55,10.976,"[3, 0]",True,A,0.6094598857405309,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,11.43064,11.43064,64,11.4265,"[1, 0]",True,B,0.32366164660718005,"[1, 0]","[2, 5]","[1, 0]",open_neutral
+heygen-decision-1,second-performer,11.90665,11.90665,59,11.90363,"[2, 0]",True,A,0.3331832353540621,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,12.40716,12.40716,55,12.41577,"[3, 0]",True,A,0.5011174645119834,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,12.89478,12.89478,40,12.90203,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1,second-performer,12.89478,12.89478,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+heygen-decision-1,second-performer,12.89478,12.89478,64,12.89203,"[1, 0]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+heygen-decision-1,second-performer,13.37079,13.37079,59,13.3734,"[2, 0]",True,B,0.325455072595945,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,13.82358,13.82358,55,13.81053,"[3, 0]",True,A,0.6013265376226135,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1,second-performer,14.30087,14.30087,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+heygen-decision-1,second-performer,14.30087,14.30087,67,14.31103,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+heygen-decision-1,second-performer,14.73044,14.73044,59,,,True,A,0.412457863135201,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1,second-performer,14.77688,14.77688,59,14.7798,"[2, 0]",True,A,0.5941354548043298,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,prospective,0.12771,0.12771,50,,,True,C,0.4035500310458326,"[4, 0]","[6, 10]","[4, 0]",open_neutral
+heygen-decision-1-turbo,prospective,0.30186,0.30186,50,,,True,A,0.8053041589064085,"[4, 0]","[6, 10]","[4, 0]",open_neutral
+heygen-decision-1-turbo,prospective,0.44118,0.44118,54,0.466,"[4, 4]",True,B,0.551338984902183,"[5, 9]","[5, 9]","[5, 9]",agreed
+heygen-decision-1-turbo,prospective,0.5805,0.5805,57,0.598,"[3, 2]",True,B,0.46027290510069097,"[4, 7]","[5, 12]","[4, 7]",confidence
+heygen-decision-1-turbo,prospective,0.88236,0.88236,47,,,True,B,0.5761168847658291,"[6, 7]","[6, 7]","[6, 7]",agreed
+heygen-decision-1-turbo,prospective,1.02168,1.02168,69,,,True,A,0.7863471775549269,"[1, 5]","[2, 10]","[2, 10]",adopted
+heygen-decision-1-turbo,prospective,1.17261,1.17261,71,1.178,"[1, 7]",True,A,0.5229793119368916,"[1, 7]","[2, 12]","[2, 12]",adopted
+heygen-decision-1-turbo,prospective,1.31193,1.31193,67,,,True,A,0.38797403658066,"[2, 8]","[3, 12]","[2, 8]",confidence
+heygen-decision-1-turbo,prospective,1.42803,1.42803,64,1.426,"[2, 5]",True,C,0.45294444921373417,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1-turbo,prospective,1.54413,1.54413,59,1.566,"[3, 4]",True,A,0.3672766904603997,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,prospective,1.83438,1.83438,52,1.838,"[5, 7]",True,C,0.532807695020946,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1-turbo,prospective,1.98659,1.98659,54,2.026,"[5, 9]",True,B,0.6072888357068648,"[4, 4]","[5, 9]","[4, 4]",ringing
+heygen-decision-1-turbo,prospective,2.10269,2.10269,57,2.13,"[4, 7]",True,A,0.388345155295472,"[3, 2]","[5, 12]","[3, 2]",confidence
+heygen-decision-1-turbo,prospective,2.24201,2.24201,61,,,True,B,0.4227611334008299,"[2, 2]","[3, 6]","[2, 2]",confidence
+heygen-decision-1-turbo,prospective,2.39294,2.39294,66,2.406,"[2, 7]",True,C,0.4305970900568666,"[1, 2]","[2, 7]","[1, 2]",confidence
+heygen-decision-1-turbo,prospective,2.49743,2.49743,69,2.526,"[1, 5]",True,A,0.7319364926182331,"[1, 5]","[2, 10]","[2, 10]",adopted
+heygen-decision-1-turbo,prospective,2.65997,2.65997,73,2.678,"[1, 9]",True,B,0.6197193300843672,"[1, 9]","[2, 14]","[2, 14]",adopted
+heygen-decision-1-turbo,prospective,2.78768,2.78768,74,2.798,"[1, 10]",True,B,0.5954319245109281,"[1, 10]","[2, 15]","[1, 10]",ringing
+heygen-decision-1-turbo,prospective,2.91539,2.91539,71,2.938,"[1, 7]",True,A,0.5057615504596514,"[2, 12]","[2, 12]","[2, 12]",agreed
+heygen-decision-1-turbo,prospective,3.07793,3.07793,67,,,True,C,0.49171754409682655,"[3, 12]","[2, 8]","[3, 12]",confidence
+heygen-decision-1-turbo,prospective,3.19403,3.19403,62,,,True,C,0.3466892061295826,"[4, 12]","[3, 7]","[4, 12]",confidence
+heygen-decision-1-turbo,prospective,3.37979,3.37979,59,3.434,"[4, 9]",True,A,0.44064790574498663,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,prospective,3.47267,3.47267,55,3.494,"[5, 10]",True,A,0.5977709964227157,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1-turbo,prospective,3.61199,3.61199,57,3.618,"[5, 12]",True,A,0.32205625344145955,"[5, 12]","[5, 12]","[5, 12]",agreed
+heygen-decision-1-turbo,prospective,3.7397,3.7397,45,,,False,,,"[5, 0]",,"[5, 0]",not_targeted
+heygen-decision-1-turbo,prospective,3.7397,3.7397,61,3.754,"[4, 11]",False,,,"[4, 11]",,"[4, 11]",not_targeted
+heygen-decision-1-turbo,prospective,3.87902,3.87902,64,3.858,"[3, 9]",True,C,0.42802871288617284,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1-turbo,prospective,3.97318,3.97318,69,,,True,B,0.40870095898383446,"[2, 10]","[2, 10]","[2, 10]",agreed
+heygen-decision-1-turbo,prospective,4.10089,4.10089,73,4.114,"[1, 9]",True,A,0.42570985231628306,"[1, 9]","[2, 14]","[1, 9]",confidence
+heygen-decision-1-turbo,prospective,4.25182,4.25182,76,4.262,"[1, 12]",True,B,0.5011174347098099,"[1, 12]","[2, 17]","[2, 17]",adopted
+heygen-decision-1-turbo,prospective,4.37953,4.37953,78,4.394,"[1, 14]",True,A,0.48102426325336967,"[1, 14]","[1, 14]","[1, 14]",agreed
+heygen-decision-1-turbo,prospective,4.50724,4.50724,74,4.522,"[1, 10]",True,B,0.3287145937103622,"[2, 15]","[2, 15]","[2, 15]",agreed
+heygen-decision-1-turbo,prospective,4.63495,4.63495,71,4.65,"[2, 12]",True,C,0.3632122848838467,"[2, 12]","[2, 12]","[2, 12]",agreed
+heygen-decision-1-turbo,prospective,4.99486,4.99486,59,5.014,"[5, 14]",True,C,0.43363430882835424,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,prospective,5.23867,5.23867,52,,,False,,,"[6, 12]",,"[6, 12]",not_targeted
+heygen-decision-1-turbo,prospective,5.23867,5.25028,64,5.25,"[4, 14]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+heygen-decision-1-turbo,prospective,5.5057,5.5057,73,5.51,"[2, 14]",True,A,0.3883451636168905,"[2, 14]","[1, 9]","[2, 14]",confidence
+heygen-decision-1-turbo,prospective,5.58697,5.58697,76,5.622,"[1, 12]",True,B,0.3527809287490976,"[1, 12]","[2, 17]","[1, 12]",confidence
+heygen-decision-1-turbo,prospective,5.77273,5.77273,79,5.782,"[1, 15]",True,A,0.49421945642690573,"[1, 15]","[1, 15]","[1, 15]",agreed
+heygen-decision-1-turbo,prospective,6.00621,6.00621,78,6.022,"[1, 14]",True,B,0.6044545015671744,"[1, 14]","[1, 14]","[1, 14]",agreed
+heygen-decision-1-turbo,prospective,6.38934,6.38934,66,6.374,"[4, 16]",True,A,0.5896104085915327,"[4, 16]","[2, 7]","[2, 7]",adopted
+heygen-decision-1-turbo,prospective,6.63315,6.63315,61,6.634,"[5, 16]",True,B,0.5338118781225338,"[5, 16]","[3, 6]","[3, 6]",adopted
+heygen-decision-1-turbo,prospective,6.77247,6.77247,64,6.778,"[4, 14]",True,B,0.450722397102564,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1-turbo,prospective,7.02789,7.02789,73,7.026,"[2, 14]",True,B,0.46147264940900035,"[3, 18]","[1, 9]","[3, 18]",confidence
+heygen-decision-1-turbo,prospective,7.13238,7.13238,76,7.138,"[1, 12]",True,B,0.431033945941338,"[2, 17]","[1, 12]","[2, 17]",confidence
+heygen-decision-1-turbo,prospective,7.23687,7.23687,79,7.246,"[1, 15]",True,A,0.5985885120946492,"[1, 15]","[1, 15]","[1, 15]",agreed
+heygen-decision-1-turbo,prospective,7.39941,7.39941,78,7.398,"[1, 14]",True,A,0.5066384646382608,"[1, 14]","[1, 14]","[1, 14]",agreed
+heygen-decision-1-turbo,prospective,7.51551,7.51551,74,7.55,"[1, 10]",True,C,0.3994861107250142,"[2, 15]","[2, 15]","[2, 15]",agreed
+heygen-decision-1-turbo,prospective,7.75932,7.75932,66,7.766,"[3, 11]",True,C,0.7201578741137818,"[4, 16]","[2, 7]","[2, 7]",adopted
+heygen-decision-1-turbo,prospective,8.00441,8.00441,59,8.022,"[5, 14]",True,B,0.4535223255317176,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,prospective,8.15534,8.15534,57,8.134,"[5, 12]",True,B,0.4045257140067991,"[6, 17]","[4, 7]","[6, 17]",confidence
+heygen-decision-1-turbo,prospective,8.28305,8.28305,45,,,True,A,0.8552710196603566,"[5, 0]","[6, 5]","[5, 0]",open_neutral
+heygen-decision-1-turbo,prospective,8.38754,8.38754,64,8.386,"[3, 9]",True,C,0.41584223617048127,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1-turbo,prospective,8.51525,8.51525,69,8.562,"[2, 10]",True,A,0.40841291419207737,"[3, 14]","[2, 10]","[3, 14]",confidence
+heygen-decision-1-turbo,prospective,8.61974,8.61974,73,8.622,"[1, 9]",True,B,0.5104934369984531,"[2, 14]","[2, 14]","[2, 14]",agreed
+heygen-decision-1-turbo,prospective,8.73584,8.73584,76,8.742,"[1, 12]",True,C,0.45961514132177633,"[1, 12]","[2, 17]","[1, 12]",confidence
+heygen-decision-1-turbo,prospective,8.87516,8.87516,74,8.886,"[1, 10]",True,A,0.47935416249760615,"[1, 10]","[2, 15]","[1, 10]",confidence
+heygen-decision-1-turbo,prospective,9.35117,9.35117,59,9.37,"[4, 9]",True,A,0.3967757430609375,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,prospective,9.52532,9.52532,55,9.498,"[5, 10]",True,C,0.5283089827898382,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1-turbo,prospective,9.65303,9.65303,54,9.634,"[5, 9]",True,A,0.45518183272079943,"[5, 9]","[5, 9]","[5, 9]",agreed
+heygen-decision-1-turbo,prospective,9.75752,9.75752,57,9.782,"[4, 7]",True,A,0.4890223473100957,"[4, 7]","[4, 7]","[4, 7]",agreed
+heygen-decision-1-turbo,prospective,9.92006,9.92006,61,9.882,"[3, 6]",True,C,0.4410985496498246,"[3, 6]","[3, 6]","[3, 6]",agreed
+heygen-decision-1-turbo,prospective,10.00261,10.00261,66,10.014,"[2, 7]",True,B,0.5425782529570012,"[2, 7]","[2, 7]","[2, 7]",agreed
+heygen-decision-1-turbo,prospective,10.08388,10.08388,50,,,False,,,"[4, 0]",,"[4, 0]",not_targeted
+heygen-decision-1-turbo,prospective,10.08388,10.1071,69,10.126,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+heygen-decision-1-turbo,prospective,10.2232,10.2232,73,10.23,"[1, 9]",True,C,0.5117503658446427,"[1, 9]","[2, 14]","[2, 14]",adopted
+heygen-decision-1-turbo,prospective,10.35091,10.35091,71,10.366,"[1, 7]",True,A,0.5009020128018543,"[1, 7]","[2, 12]","[2, 12]",adopted
+heygen-decision-1-turbo,prospective,10.47862,10.47862,67,,,True,A,0.46550947740974663,"[2, 8]","[3, 12]","[2, 8]",confidence
+heygen-decision-1-turbo,prospective,10.58311,10.58311,64,10.586,"[2, 5]",True,C,0.4809557480586804,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1-turbo,prospective,10.6876,10.6876,59,10.702,"[3, 4]",True,A,0.46793683914590584,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,prospective,10.87336,10.87336,52,,,True,A,0.7783518882898142,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1-turbo,prospective,10.90819,10.90819,52,10.922,"[5, 7]",True,A,0.7959347626780677,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1-turbo,second-performer,0.09288,0.09288,40,0.08923,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1-turbo,second-performer,0.09288,0.09288,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+heygen-decision-1-turbo,second-performer,0.09288,0.09288,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+heygen-decision-1-turbo,second-performer,0.09288,0.09288,71,0.09423,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1-turbo,second-performer,0.53406,0.53406,59,0.548,"[2, 0]",True,A,0.38812073416459414,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,0.98685,0.98685,55,0.986,"[3, 0]",True,C,0.380601784162156,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,1.43964,1.43964,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+heygen-decision-1-turbo,second-performer,1.43964,1.45125,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+heygen-decision-1-turbo,second-performer,1.43964,1.45125,71,1.44727,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1-turbo,second-performer,1.61379,1.61379,52,,,True,C,0.5421114574041944,"[5, 7]","[5, 7]","[5, 7]",agreed
+heygen-decision-1-turbo,second-performer,1.8576,1.8576,59,,,True,C,0.3392357547465047,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,1.93887,1.93887,59,1.94527,"[2, 0]",True,A,0.5589294450415401,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,2.40455,2.40455,55,2.41577,"[3, 0]",True,C,0.36871012387349295,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,2.86895,2.86895,43,,,False,,,"[6, 3]",,"[6, 3]",not_targeted
+heygen-decision-1-turbo,second-performer,2.86895,2.88056,55,,,False,,,"[4, 5]",,"[4, 5]",not_targeted
+heygen-decision-1-turbo,second-performer,2.86895,2.89217,71,2.8879,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1-turbo,second-performer,3.34496,3.34496,59,3.33503,"[2, 0]",True,B,0.30601362565976303,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,3.75131,3.75131,55,,,True,A,0.40826368010181235,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,3.83258,3.83258,55,3.82553,"[3, 0]",True,A,0.5778375529872067,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,4.30987,4.30987,40,4.32267,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1-turbo,second-performer,4.30987,4.32148,52,,,False,,,"[5, 7]",,"[5, 7]",not_targeted
+heygen-decision-1-turbo,second-performer,4.30987,4.32148,59,,,False,,,"[2, 0]",,"[2, 0]",not_targeted
+heygen-decision-1-turbo,second-performer,4.30987,4.32148,71,4.32267,"[1, 7]",False,,,"[1, 7]",,"[1, 7]",not_targeted
+heygen-decision-1-turbo,second-performer,4.77427,4.77427,59,4.7923,"[2, 0]",True,C,0.329854426985402,"[2, 0]","[3, 4]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,5.16901,5.16901,55,,,True,C,0.2866128117777278,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,5.25028,5.25028,55,5.23443,"[3, 0]",True,B,0.34671647917417475,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,5.72629,5.72629,69,5.74657,"[1, 5]",False,,,"[2, 10]",,"[2, 10]",not_targeted
+heygen-decision-1-turbo,second-performer,5.72629,5.7379,74,,,False,,,"[1, 10]",,"[1, 10]",not_targeted
+heygen-decision-1-turbo,second-performer,5.72629,5.74951,59,,,False,,,"[4, 9]",,"[4, 9]",not_targeted
+heygen-decision-1-turbo,second-performer,6.19197,6.19197,59,6.19707,"[2, 0]",True,B,0.31649016643535544,"[4, 9]","[3, 4]","[4, 9]",confidence
+heygen-decision-1-turbo,second-performer,6.67959,6.67959,55,6.6742,"[3, 0]",True,B,0.4275872838609673,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,7.16721,7.16721,67,7.1647,"[1, 3]",True,B,0.4101046003501243,"[1, 3]","[2, 8]","[1, 3]",confidence
+heygen-decision-1-turbo,second-performer,7.62,7.62,59,7.61847,"[2, 0]",True,B,0.4324113874790989,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,8.1089,8.1089,55,8.11483,"[3, 0]",True,C,0.36617639865290497,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,8.58491,8.58491,40,8.6036,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1-turbo,second-performer,8.58491,8.58491,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+heygen-decision-1-turbo,second-performer,8.58491,8.59652,67,8.5936,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+heygen-decision-1-turbo,second-performer,9.01448,9.01448,59,9.03073,"[2, 0]",True,A,0.6941791061712363,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,9.52532,9.52532,55,9.52373,"[3, 0]",True,C,0.4145085576820955,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,10.01422,10.01422,66,10.02087,"[1, 2]",True,A,0.2925894411256113,"[1, 2]","[3, 11]","[1, 2]",confidence
+heygen-decision-1-turbo,second-performer,10.47862,10.47862,59,10.47387,"[2, 0]",True,A,0.5593087420180604,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,10.97785,10.97785,55,10.976,"[3, 0]",True,A,0.5729373795740661,"[3, 0]","[5, 10]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,11.43064,11.43064,64,11.4265,"[1, 0]",True,C,0.3118033794868356,"[1, 0]","[3, 9]","[1, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,11.90665,11.90665,59,11.90363,"[2, 0]",True,A,0.35347162922091135,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,12.40716,12.40716,55,12.41577,"[3, 0]",True,A,0.5011174496108967,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,12.89478,12.89478,40,12.90203,"[6, 0]",False,,,"[6, 0]",,"[6, 0]",not_targeted
+heygen-decision-1-turbo,second-performer,12.89478,12.89478,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+heygen-decision-1-turbo,second-performer,12.89478,12.89478,64,12.89203,"[1, 0]",False,,,"[1, 0]",,"[1, 0]",not_targeted
+heygen-decision-1-turbo,second-performer,13.37079,13.37079,59,13.3734,"[2, 0]",True,B,0.3331832353540621,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,13.82358,13.82358,55,13.81053,"[3, 0]",True,A,0.5636743584840146,"[3, 0]","[4, 5]","[3, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,14.30087,14.30087,52,,,False,,,"[4, 2]",,"[4, 2]",not_targeted
+heygen-decision-1-turbo,second-performer,14.30087,14.30087,67,14.31103,"[1, 3]",False,,,"[1, 3]",,"[1, 3]",not_targeted
+heygen-decision-1-turbo,second-performer,14.73044,14.73044,59,,,True,A,0.37106890620496596,"[2, 0]","[4, 9]","[2, 0]",open_neutral
+heygen-decision-1-turbo,second-performer,14.77688,14.77688,59,14.7798,"[2, 0]",True,A,0.6238889014215926,"[2, 0]","[4, 9]","[2, 0]",open_neutral
