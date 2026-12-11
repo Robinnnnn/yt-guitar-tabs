@@ -1,0 +1,13 @@
+# Prospective test of video-assisted fingering
+
+Use Chopin's Nocturne and previously scored recordings for development. The entire Nocturne has already been scored. Treat every result on it as development, including any new prompt. Do not tune on prospective outcomes.
+
+Collect new recordings by existing dataset order, file availability and the availability of a usable same-performance reference. Record eligibility, exclusions, player, work, source, tuning, duration and the relationship of the reference to the actual performance. Remove visible tablature before inference. A performance from the same person as a development recording provides a new-recording check only. Report previously unseen players separately.
+
+Freeze the GAPS notes and baseline string/fret exports. Give Decisions 1 silent, unmarked video around each attack and the target time. The first question estimates the fretting hand's location independently of pitch and candidate answers. Fret zero remains playable at any hand position. Demand a playable output that keeps every baseline pitch, onset and duration. No person supplies a fret ruler or per-note correction.
+
+Select one primary rule using development evidence. Before scoring new recordings, save its settings, the recording list, the predictions and their SHA-256 hashes. Score all eligible test recordings together. Compare three tab exports on the same notes: the production GAPS baseline, the selected rule with the correct video, and the same rule with the visual input withheld. As an additional diagnostic, swap the visual evidence in time within each recording and measure the outcome.
+
+Pair equal-pitch notes one to one within 60 milliseconds, maximizing pair count and then minimizing timing error. For every recording report how many exported fingerings match, how many changes fix or spoil a match, answers available, and retained open strings. Distinguish published arrangements from performance-specific labels. Include actual model charges and elapsed processing time.
+
+Count a descriptive verification only if the locked rule gains more matches than it loses against both controls on the prospective batch, with gains on more than one recording. Report loss-making recordings and the uncertainty across independent performers. A result on one instrument, player or family of recordings is specific to that setting. Any failed batch can become development material only if the next confirmation uses fresh recordings, with every attempt disclosed.
