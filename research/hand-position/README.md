@@ -1,36 +1,46 @@
 # Does the fretting hand improve the exported tab?
 
-Gemini Decisions 1 added **four exact string/fret matches** across five excerpts from three player setups. The audio mapper matched 54 of 101 aligned notes and the Gemini-assisted mapper matched 58. All six gains came from one high-register electric exercise. Both losses came from open strings in a classical lesson. The automatic MediaPipe and fretboard tracker also matched 54/101. It gave a range on just seven attacks.
+**Looking at the guitarist’s hand helped on one electric exercise. Across all five excerpts, Gemini fixed six fingerings and introduced two mistakes.** Both mistakes were in a classical piece where an open string rang while the hand was farther up the neck.
 
-On the **same two Palm Bay excerpts** where hand-marking the fretboard once per take had helped, both automatic versions finished at **9/20**, the audio-only score. The earlier calibrated selector scored 12/20. Its selection rule also differed, so the gap cannot be attributed entirely to calibration. These results do not support enabling automatic hand-position edits across players and camera angles. [Earlier experiment](../selective-review.md#can-the-footage-place-the-hand)
+A guitar can play the same note in several places. In the electric exercise, for example, the audio identified a B. The first tab told the player to use the thinnest string at fret 7. After Gemini looked at the hand, the tab said to use the second string at fret 12. Both positions sound the same B. The exercise’s own tab calls for the second string at fret 12, so we counted that change as one fix.
 
-## Results by recording
+We could check **101 notes** where the software heard the same pitch at about the same time as a note in the reference tab. Using sound alone, the software chose the string and fret shown in the reference for **54 notes**. With Gemini’s help, it did so for **58 notes**. All three methods started with the same detected notes. The separate tool that tracked fingertips and counted frets also finished at 54.
 
-An exact match requires the reference string **and** fret at an aligned pitch and onset. Each visual cell gives the exact-match count followed by fingerings fixed and spoiled relative to audio. Coverage counts usable ranges over all attack groups, including those with unaligned detections. A chord can contribute several scored notes and one range.
+On the two Palm Bay excerpts, sound alone and both automatic video methods each got **9 of the 20 fingerings** to agree with the reference. An earlier test got 12 when a person marked the fretboard once per take. That test also used a different rule for choosing between fingerings. The automatic results so far do not justify turning on video-based edits for every performance. [Earlier experiment](../selective-review.md#can-the-footage-place-the-hand)
 
-| Recording and window | Detected / aligned notes | Audio exact | Geometry exact (+fixed/−spoiled) | Geometry coverage | Gemini exact (+fixed/−spoiled) | Gemini coverage |
+## Which fingerings changed?
+
+“Correct” here means the exported tab gives the same string and fret as the reference tab. A fix changes a wrong fingering to the reference position. A new mistake changes a previously correct fingering to a different position.
+
+| Recording and window | Notes detected | Notes we could check | Correct using sound alone | Fixed by Gemini | New mistakes from Gemini | Correct with Gemini |
 |---|---:|---:|---:|---:|---:|---:|
-| RWG alternate picking, 0–3.466 s | 25 / 21 | 3 | 3 (+0/−0) | 0/25 | 9 (+6/−0) | 21/25 |
-| Palm Bay sweep, 0–4 s | 23 / 17 | 8 | 8 (+0/−0) | 0/20 | 8 (+0/−0) | 8/20 |
-| Palm Bay vibrato, 0–7.907 s | 34 / 3 | 1 | 1 (+0/−0) | 0/34 | 1 (+0/−0) | 0/34 |
-| Sky Guitar, Romance de Amor, 15 s | 54 / 36 | 34 | 34 (+0/−0) | 0/37 | 32 (+0/−2) | 28/37 |
-| Ilona Guitar, Nocturne, 20–28 s | 25 / 24 | 8 | 8 (+0/−0) | 7/21 | 8 (+0/−0) | 0/21 |
-| **Total** | **161 / 101** | **54** | **54 (+0/−0)** | **7/137** | **58 (+6/−2)** | **57/137** |
+| RWG alternate picking, first 3.466 seconds | 25 | 21 | 3 | 6 | 0 | 9 |
+| Palm Bay sweep, first 4 seconds | 23 | 17 | 8 | 0 | 0 | 8 |
+| Palm Bay vibrato, first 7.907 seconds | 34 | 3 | 1 | 0 | 0 | 1 |
+| Sky Guitar, Romance de Amor, 15 seconds | 54 | 36 | 34 | 0 | 2 | 32 |
+| Ilona Guitar, Nocturne, seconds 20–28 | 25 | 24 | 8 | 0 | 0 | 8 |
+| **Total** | **161** | **101** | **54** | **6** | **2** | **58** |
 
-Geometry abstained on 130 groups and Gemini on 80. Eight aligned reference positions were missing from every frozen candidate for that note. Sixty detected notes had no alignment. Across those sixty, Gemini changed one and geometry changed none.
+The fingertip tracker fixed zero fingerings and introduced zero new mistakes on every recording. It changed three Nocturne fingerings that already disagreed with the reference. All three still disagreed afterward.
 
-### Where a visual method gave a range
+Of the 60 detected notes we could not pair with the reference tab, Gemini changed one fingering and the tracker changed none. Even among the 101 notes we could check, eight had no proposed fingering that matched the reference. Five were in RWG, one was in Romance and two were in Nocturne.
 
-Each cell shows the audio-only exact count → assisted exact count, over aligned notes with a usable range. A dash means zero such notes.
+## How often could the video locate the hand?
 
-| Recording | Geometry on answered notes | Gemini on answered notes | Reference missing from candidates | Correct reference opens, audio → geometry → Gemini |
-|---|---:|---:|---:|---:|
-| RWG alternate picking | — | 1 → 7 of 17 | 5 | — |
-| Palm Bay sweep | — | 3 → 3 of 6 | 0 | — |
-| Palm Bay vibrato | — | — | 0 | 1 → 1 → 1 of 1 |
-| Romance de Amor | — | 28 → 26 of 30 | 1 | 26 → 26 → 24 of 27 |
-| Nocturne | 0 → 0 of 8 | — | 2 | — |
-| **Total** | **0 → 0 of 8** | **32 → 36 of 53** | **8** | **27 → 27 → 25 of 28** |
+We checked the video when notes began. Notes that started together shared one check, so the number of video checks differs from the number of notes. When a method could not place the hand confidently, the tab kept the audio choice.
+
+| Recording | Video checks | Tracker gave a fret range | Tracker could not tell | Gemini gave a fret range | Gemini could not tell |
+|---|---:|---:|---:|---:|---:|
+| RWG alternate picking | 25 | 0 | 25 | 21 | 4 |
+| Palm Bay sweep | 20 | 0 | 20 | 8 | 12 |
+| Palm Bay vibrato | 34 | 0 | 34 | 0 | 34 |
+| Romance de Amor | 37 | 0 | 37 | 28 | 9 |
+| Nocturne | 21 | 7 | 14 | 0 | 21 |
+| **Total** | **137** | **7** | **130** | **57** | **80** |
+
+Gemini gave a range for 53 notes we could check. On those notes, sound alone got 32 fingerings correct and Gemini got 36. In RWG the count rose from 1 to 7 across 17 notes. In the Palm Bay sweep it stayed at 3 across 6 notes. In Romance it fell from 28 to 26 across 30 notes. The tracker gave a range for eight notes we could check, all in Nocturne. Neither the audio tab nor the tracker-assisted tab matched the written fingering on any of those eight.
+
+The references called for 28 open-string notes. Sound alone got 27 correct, the tracker kept all 27, and Gemini kept 25. All three methods got the single open-string note in the vibrato excerpt correct. The remaining 27 open-string notes were in Romance.
 
 - **High position.** Every usable RWG estimate put the hand at frets 9–12. All six fixes landed on fret 12. At 1.219 s the mapper moved B4 from first-string fret 7 to second-string fret 12, as written. The same estimate also moved three aligned notes between two incorrect positions. Only 7 of 17 answered stopped notes had their written fret inside the band.
 - **Open strings.** On Romance, the hand could be located while a different string rang open. At clip time 2.405 s an authored open G became D-string fret 5. At 14.777 s an authored open B became G-string fret 4. Each open candidate remained available and had zero visual cost. The small reward for a nearby stopped candidate was enough to beat it. On all eight answered stopped notes in the lesson, the written fret lay inside the model's range.
@@ -42,7 +52,7 @@ We froze existing Basic Pitch detections, reproduced the released audio-only `ma
 
 The local arm acquired absolute fret rulers from the performance images and required agreement across frames in the same shot, then placed MediaPipe fingertips on a supported ruler. It found no absolute anchor on the three electric excerpts. Romance supplied one anchor, below the same-shot consensus requirement. Gemini saw one performance-only JPEG at the group's onset, with four-fret regions and an unclear option. It received no pitches, candidate grips, tab or song identity. We accepted a range at a probability of at least 0.50 and a lead of at least 0.10. Fourteen notes began later than the first note in their group, by at most 35 ms, and shared that group's frame. The hand region was the only additional input to fingering selection. [Geometry implementation](geometry/) · [Gemini prompt and decision rule](gemini/PROTOCOL.md)
 
-Both visual arms used the released sequence mapper with the same frozen preference for nearby stopped frets. An abstention locked the group to audio. Every output preserved the detected pitches and exported times, belonged to the frozen candidate set and passed same-string overlap checks. We wrote all 15 excerpt/arm combinations as ASCII tab, GP5 and MIDI and checked them against the chosen positions. The reference join used one-to-one alignment by equal pitch within 60 ms. The five windows contained 126 reference notes, of which 101 aligned. The weights and the windows were published before scoring. [Frozen protocol](protocol.md)
+Both visual arms used the released sequence mapper with the same frozen preference for nearby stopped frets. An abstention locked the group to audio. Every output preserved the detected pitches and exported times, belonged to the frozen candidate set and passed same-string overlap checks. We wrote all 15 combinations of excerpt and method as ASCII tab, GP5 and MIDI and checked them against the chosen positions. The reference join used one-to-one alignment by equal pitch within 60 ms. The five windows contained 126 reference notes, of which 101 aligned. The weights and the windows were published before scoring. [Frozen protocol](protocol.md)
 
 The electric references are the exercises' companion MuseScore TAB with archived, same-take timing. Sky Guitar's reference is the performer's synchronized instructional TAB. For inference we reused the performance-only crop of source time 1:53.180–2:08.180, with the notation and animated diagram removed. The Nocturne reference is the app's **previously published arrangement**. None of the five excerpts has direct per-string sensor measurements. These previously studied excerpts provide a retrospective transfer check. [MagCIL dataset, Antonia Petrogianni et al., CC BY 4.0](https://zenodo.org/records/10075352) · [Sky Guitar performance](https://www.youtube.com/watch?v=GA4mMvBHTAc&t=113s) · [Nocturne performance](https://www.youtube.com/watch?v=gIrNZxDOYUY&t=20s)
 
@@ -61,7 +71,7 @@ These measured times start from cached detections and media. The audio baseline 
 
 Audio and geometry made zero provider calls. The first geometry run took **126.86 s** end to end, including 112.76 s in shared cold initialization. A separately built warm run reproduced every range and abstention in 20.41 s including startup.
 
-The two delayed video streams on RWG and Romance started 33 ms after audio. Correcting frame selection required 60 discarded paid images in addition to the 137 retained. RWG took 16.57 s and Romance 17.65 s of song-stage time including their first passes. The five songs used 112.47 summed stage-seconds including repeats, about **96.4 s elapsed** with correction work overlapping the Nocturne run. The Nocturne pass spent 50.46 s on preprocessing including a full-file timestamp probe. All retained images were checked against source presentation timestamps and JPEG hashes. Itemized generation records matched the response costs for **197/197 requests**. The model resolved to `google/gemini-decision-1-20261111`.
+The two delayed video streams on RWG and Romance started 33 ms after audio. Correcting frame selection required 60 discarded paid images in addition to the 137 retained. RWG took 16.57 s and Romance 17.65 s of song-stage time including their first passes. The five songs used 112.47 summed stage-seconds including repeats, about **96.4 s elapsed** with correction work overlapping the Nocturne run. The Nocturne pass spent 50.46 s on preprocessing including a full-file timestamp probe. All retained images were checked against source presentation timestamps and JPEG hashes. Itemized generation records matched the response costs for **all 197 requests**. The model resolved to `google/gemini-decision-1-20261111`.
 
 ## Replay the comparison
 
