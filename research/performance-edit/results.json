@@ -1,0 +1,1324 @@
+{
+  "Neon": [
+    {
+      "cohort": "showcase",
+      "id": "clip03",
+      "referencePitchNotes": 20,
+      "referencePositionNotes": 20,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 20,
+        "pitchMatches": 20,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 6,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 20,
+        "pitchMatches": 20,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 18,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 12,
+      "placementsSpoiled": 0,
+      "window": [
+        0.5,
+        10
+      ],
+      "proposed": 14,
+      "applicationCounts": {
+        "applied": 14
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 1.498,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 3.705,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 7.109,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 8.794,
+          "matched": true,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 1.498,
+          "matched": true,
+          "actual": [
+            [
+              59,
+              4,
+              9,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 3.705,
+          "matched": true,
+          "actual": [
+            [
+              59,
+              4,
+              9,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 7.109,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              4,
+              9,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 8.794,
+          "matched": true,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        }
+      ],
+      "usd": 0.647703,
+      "wallSeconds": 361.58738750003977,
+      "audioTokens": 275,
+      "videoTokens": 950
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip08",
+      "referencePitchNotes": 45,
+      "referencePositionNotes": 45,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 36,
+        "pitchMatches": 34,
+        "missingFromExport": 11,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 23,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 33,
+        "pitchMatches": 31,
+        "missingFromExport": 14,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 23,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 3,
+      "placementsFixed": 1,
+      "placementsSpoiled": 1,
+      "window": [
+        30,
+        38
+      ],
+      "proposed": 14,
+      "applicationCounts": {
+        "applied": 4,
+        "rejected": 10
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 33.935,
+          "matched": true,
+          "actual": [
+            [
+              48,
+              5,
+              3,
+              null
+            ],
+            [
+              52,
+              4,
+              2,
+              null
+            ],
+            [
+              57,
+              3,
+              2,
+              null
+            ],
+            [
+              60,
+              2,
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 33.935,
+          "matched": true,
+          "actual": [
+            [
+              48,
+              5,
+              3,
+              null
+            ],
+            [
+              52,
+              4,
+              2,
+              null
+            ],
+            [
+              57,
+              3,
+              2,
+              null
+            ],
+            [
+              60,
+              2,
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "usd": 0.580284,
+      "wallSeconds": 334.32799841597443,
+      "audioTokens": 234,
+      "videoTokens": 908
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip14",
+      "referencePitchNotes": 45,
+      "referencePositionNotes": 45,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 41,
+        "pitchMatches": 39,
+        "missingFromExport": 6,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 30,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 41,
+        "pitchMatches": 39,
+        "missingFromExport": 6,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 38,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 8,
+      "placementsSpoiled": 0,
+      "window": [
+        77,
+        86
+      ],
+      "proposed": 10,
+      "applicationCounts": {
+        "applied": 9,
+        "rejected": 1
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 81.356,
+          "matched": false,
+          "actual": [
+            [
+              55,
+              5,
+              10,
+              null
+            ],
+            [
+              60,
+              4,
+              10,
+              null
+            ],
+            [
+              64,
+              1,
+              0,
+              null
+            ],
+            [
+              71,
+              2,
+              12,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 81.356,
+          "matched": true,
+          "actual": [
+            [
+              55,
+              4,
+              5,
+              null
+            ],
+            [
+              60,
+              3,
+              5,
+              null
+            ],
+            [
+              64,
+              2,
+              5,
+              null
+            ],
+            [
+              71,
+              1,
+              7,
+              null
+            ]
+          ]
+        }
+      ],
+      "usd": 0.470826,
+      "wallSeconds": 244.37906979199033,
+      "audioTokens": 258,
+      "videoTokens": 1008
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip21",
+      "referencePitchNotes": 29,
+      "referencePositionNotes": 29,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 30,
+        "pitchMatches": 28,
+        "missingFromExport": 1,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 16,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 29,
+        "pitchMatches": 28,
+        "missingFromExport": 1,
+        "unmatchedInExport": 1,
+        "stringFretMatches": 16,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 0,
+      "placementsSpoiled": 0,
+      "window": [
+        37,
+        45
+      ],
+      "proposed": 12,
+      "applicationCounts": {
+        "rejected": 11,
+        "applied": 1
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 41.14,
+          "matched": true,
+          "actual": [
+            [
+              63,
+              4,
+              13,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 41.14,
+          "matched": true,
+          "actual": [
+            [
+              63,
+              4,
+              13,
+              null
+            ]
+          ]
+        }
+      ],
+      "usd": 0.415191,
+      "wallSeconds": 258.76883254095446,
+      "audioTokens": 234,
+      "videoTokens": 854
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip29",
+      "referencePitchNotes": 8,
+      "referencePositionNotes": 8,
+      "labeledTouches": 2,
+      "before": {
+        "notes": 7,
+        "pitchMatches": 7,
+        "missingFromExport": 1,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 4,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 8,
+        "pitchMatches": 8,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 8,
+        "touchMatches": 2
+      },
+      "pitchRecovered": 1,
+      "pitchLost": 0,
+      "placementsFixed": 4,
+      "placementsSpoiled": 0,
+      "window": [
+        84,
+        93
+      ],
+      "proposed": 4,
+      "applicationCounts": {
+        "applied": 4
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 89.326,
+          "matched": false,
+          "actual": [
+            [
+              79,
+              1,
+              15,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 90.093,
+          "matched": false,
+          "actual": []
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 89.326,
+          "matched": true,
+          "actual": [
+            [
+              79,
+              2,
+              8,
+              20
+            ]
+          ]
+        },
+        {
+          "time": 90.093,
+          "matched": true,
+          "actual": [
+            [
+              83,
+              1,
+              7,
+              19
+            ]
+          ]
+        }
+      ],
+      "usd": 0.324696,
+      "wallSeconds": 147.79969183303183,
+      "audioTokens": 258,
+      "videoTokens": 948
+    },
+    {
+      "cohort": "newPlayer",
+      "id": "q17",
+      "referencePitchNotes": 23,
+      "referencePositionNotes": 22,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 21,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 21,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 0,
+      "placementsSpoiled": 0,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 1,
+      "applicationCounts": {
+        "rejected": 1
+      },
+      "invalidResponseEdits": 0,
+      "usd": 0.371454,
+      "wallSeconds": 187.78810695803259,
+      "audioTokens": 236,
+      "videoTokens": 915
+    },
+    {
+      "cohort": "newPlayer",
+      "id": "q42",
+      "referencePitchNotes": 38,
+      "referencePositionNotes": 37,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 40,
+        "pitchMatches": 38,
+        "missingFromExport": 0,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 32,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 38,
+        "pitchMatches": 38,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 36,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 4,
+      "placementsSpoiled": 0,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 6,
+      "applicationCounts": {
+        "applied": 6
+      },
+      "invalidResponseEdits": 0,
+      "usd": 0.441294,
+      "wallSeconds": 226.63202708301833,
+      "audioTokens": 236,
+      "videoTokens": 915
+    },
+    {
+      "cohort": "newPlayer",
+      "id": "q68",
+      "referencePitchNotes": 34,
+      "referencePositionNotes": 34,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 34,
+        "pitchMatches": 34,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 34,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 34,
+        "pitchMatches": 34,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 34,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 0,
+      "placementsSpoiled": 0,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 0,
+      "applicationCounts": {},
+      "invalidResponseEdits": 0,
+      "usd": 0.228291,
+      "wallSeconds": 116.41999783396022,
+      "audioTokens": 236,
+      "videoTokens": 915
+    },
+    {
+      "cohort": "tuningControl",
+      "id": "z50",
+      "referencePitchNotes": 23,
+      "referencePositionNotes": 22,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 20,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 21,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 1,
+      "placementsSpoiled": 0,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 3,
+      "applicationCounts": {
+        "rejected": 2,
+        "applied": 1
+      },
+      "invalidResponseEdits": 0,
+      "usd": 0.385383,
+      "wallSeconds": 212.34807333396748,
+      "audioTokens": 236,
+      "videoTokens": 915
+    }
+  ],
+  "Astra": [
+    {
+      "cohort": "showcase",
+      "id": "clip03",
+      "referencePitchNotes": 20,
+      "referencePositionNotes": 20,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 20,
+        "pitchMatches": 20,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 6,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 20,
+        "pitchMatches": 20,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 16,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 10,
+      "placementsSpoiled": 0,
+      "window": [
+        0.5,
+        10
+      ],
+      "proposed": 11,
+      "applicationCounts": {
+        "rejected": 1,
+        "applied": 10
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 1.498,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 3.705,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 7.109,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 8.794,
+          "matched": true,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 1.498,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 3.705,
+          "matched": false,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 7.109,
+          "matched": true,
+          "actual": [
+            [
+              59,
+              3,
+              4,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 8.794,
+          "matched": true,
+          "actual": [
+            [
+              59,
+              2,
+              0,
+              null
+            ]
+          ]
+        }
+      ],
+      "decisionsUSD": 0.00132,
+      "decisionsRequests": 16,
+      "packetAndDecisionsSeconds": 4.177104333008174
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip08",
+      "referencePitchNotes": 45,
+      "referencePositionNotes": 45,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 36,
+        "pitchMatches": 34,
+        "missingFromExport": 11,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 23,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 36,
+        "pitchMatches": 34,
+        "missingFromExport": 11,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 24,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 1,
+      "placementsSpoiled": 0,
+      "window": [
+        30,
+        38
+      ],
+      "proposed": 14,
+      "applicationCounts": {
+        "rejected": 13,
+        "applied": 1
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 33.935,
+          "matched": true,
+          "actual": [
+            [
+              48,
+              5,
+              3,
+              null
+            ],
+            [
+              52,
+              4,
+              2,
+              null
+            ],
+            [
+              57,
+              3,
+              2,
+              null
+            ],
+            [
+              60,
+              2,
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 33.935,
+          "matched": true,
+          "actual": [
+            [
+              48,
+              5,
+              3,
+              null
+            ],
+            [
+              52,
+              4,
+              2,
+              null
+            ],
+            [
+              57,
+              3,
+              2,
+              null
+            ],
+            [
+              60,
+              2,
+              1,
+              null
+            ]
+          ]
+        }
+      ],
+      "decisionsUSD": 0.001734,
+      "decisionsRequests": 20,
+      "packetAndDecisionsSeconds": 5.245501666038763
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip14",
+      "referencePitchNotes": 45,
+      "referencePositionNotes": 45,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 41,
+        "pitchMatches": 39,
+        "missingFromExport": 6,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 30,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 41,
+        "pitchMatches": 39,
+        "missingFromExport": 6,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 38,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 8,
+      "placementsSpoiled": 0,
+      "window": [
+        77,
+        86
+      ],
+      "proposed": 10,
+      "applicationCounts": {
+        "applied": 9,
+        "rejected": 1
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 81.356,
+          "matched": false,
+          "actual": [
+            [
+              55,
+              5,
+              10,
+              null
+            ],
+            [
+              60,
+              4,
+              10,
+              null
+            ],
+            [
+              64,
+              1,
+              0,
+              null
+            ],
+            [
+              71,
+              2,
+              12,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 81.356,
+          "matched": true,
+          "actual": [
+            [
+              55,
+              4,
+              5,
+              null
+            ],
+            [
+              60,
+              3,
+              5,
+              null
+            ],
+            [
+              64,
+              2,
+              5,
+              null
+            ],
+            [
+              71,
+              1,
+              7,
+              null
+            ]
+          ]
+        }
+      ],
+      "decisionsUSD": 0.0019421000000000002,
+      "decisionsRequests": 24,
+      "packetAndDecisionsSeconds": 5.4249276670161635
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip21",
+      "referencePitchNotes": 29,
+      "referencePositionNotes": 29,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 30,
+        "pitchMatches": 28,
+        "missingFromExport": 1,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 16,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 30,
+        "pitchMatches": 28,
+        "missingFromExport": 1,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 16,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 0,
+      "placementsSpoiled": 0,
+      "window": [
+        37,
+        45
+      ],
+      "proposed": 11,
+      "applicationCounts": {
+        "rejected": 11
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 41.14,
+          "matched": true,
+          "actual": [
+            [
+              63,
+              4,
+              13,
+              null
+            ]
+          ]
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 41.14,
+          "matched": true,
+          "actual": [
+            [
+              63,
+              4,
+              13,
+              null
+            ]
+          ]
+        }
+      ],
+      "decisionsUSD": 0.00231,
+      "decisionsRequests": 28,
+      "packetAndDecisionsSeconds": 7.946575874986593
+    },
+    {
+      "cohort": "showcase",
+      "id": "clip29",
+      "referencePitchNotes": 8,
+      "referencePositionNotes": 8,
+      "labeledTouches": 2,
+      "before": {
+        "notes": 7,
+        "pitchMatches": 7,
+        "missingFromExport": 1,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 4,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 8,
+        "pitchMatches": 8,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 8,
+        "touchMatches": 2
+      },
+      "pitchRecovered": 1,
+      "pitchLost": 0,
+      "placementsFixed": 4,
+      "placementsSpoiled": 0,
+      "window": [
+        84,
+        93
+      ],
+      "proposed": 4,
+      "applicationCounts": {
+        "applied": 4
+      },
+      "invalidResponseEdits": 0,
+      "diagnosticBefore": [
+        {
+          "time": 89.326,
+          "matched": false,
+          "actual": [
+            [
+              79,
+              1,
+              15,
+              null
+            ]
+          ]
+        },
+        {
+          "time": 90.093,
+          "matched": false,
+          "actual": []
+        }
+      ],
+      "diagnosticAfter": [
+        {
+          "time": 89.326,
+          "matched": true,
+          "actual": [
+            [
+              79,
+              2,
+              8,
+              20
+            ]
+          ]
+        },
+        {
+          "time": 90.093,
+          "matched": true,
+          "actual": [
+            [
+              83,
+              1,
+              7,
+              19
+            ]
+          ]
+        }
+      ],
+      "decisionsUSD": 0.0005775,
+      "decisionsRequests": 7,
+      "packetAndDecisionsSeconds": 4.241795291949529
+    },
+    {
+      "cohort": "newPlayer",
+      "id": "q17",
+      "referencePitchNotes": 23,
+      "referencePositionNotes": 22,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 21,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 21,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 0,
+      "placementsSpoiled": 0,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 2,
+      "applicationCounts": {
+        "rejected": 2
+      },
+      "invalidResponseEdits": 0,
+      "decisionsUSD": 0.0010240000000000002,
+      "decisionsRequests": 14,
+      "packetAndDecisionsSeconds": 5.373951916990336
+    },
+    {
+      "cohort": "newPlayer",
+      "id": "q42",
+      "referencePitchNotes": 38,
+      "referencePositionNotes": 37,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 40,
+        "pitchMatches": 38,
+        "missingFromExport": 0,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 32,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 40,
+        "pitchMatches": 38,
+        "missingFromExport": 0,
+        "unmatchedInExport": 2,
+        "stringFretMatches": 35,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 4,
+      "placementsSpoiled": 1,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 6,
+      "applicationCounts": {
+        "applied": 5,
+        "rejected": 1
+      },
+      "invalidResponseEdits": 0,
+      "decisionsUSD": 0.0025691000000000004,
+      "decisionsRequests": 33,
+      "packetAndDecisionsSeconds": 12.10538520803675
+    },
+    {
+      "cohort": "newPlayer",
+      "id": "q68",
+      "referencePitchNotes": 34,
+      "referencePositionNotes": 34,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 34,
+        "pitchMatches": 34,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 34,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 34,
+        "pitchMatches": 34,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 34,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 0,
+      "placementsSpoiled": 0,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 0,
+      "applicationCounts": {},
+      "invalidResponseEdits": 0,
+      "decisionsUSD": 0.0014146,
+      "decisionsRequests": 18,
+      "packetAndDecisionsSeconds": 7.981846416951157
+    },
+    {
+      "cohort": "tuningControl",
+      "id": "z50",
+      "referencePitchNotes": 23,
+      "referencePositionNotes": 22,
+      "labeledTouches": 0,
+      "before": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 20,
+        "touchMatches": 0
+      },
+      "after": {
+        "notes": 23,
+        "pitchMatches": 23,
+        "missingFromExport": 0,
+        "unmatchedInExport": 0,
+        "stringFretMatches": 21,
+        "touchMatches": 0
+      },
+      "pitchRecovered": 0,
+      "pitchLost": 0,
+      "placementsFixed": 1,
+      "placementsSpoiled": 0,
+      "window": [
+        0,
+        9
+      ],
+      "proposed": 3,
+      "applicationCounts": {
+        "rejected": 2,
+        "applied": 1
+      },
+      "invalidResponseEdits": 0,
+      "decisionsUSD": 0.0010240000000000002,
+      "decisionsRequests": 14,
+      "packetAndDecisionsSeconds": 4.418593082984444
+    }
+  ]
+}

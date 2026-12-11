@@ -1,0 +1,3315 @@
+{
+  "Astra": {
+    "clip03": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 2.177178382873535,
+            "pitch": 68,
+            "string": 2,
+            "fret": 9,
+            "touch": null,
+            "end": null,
+            "evidence": "The rectified frame puts the outer fingers around frets 8–9 at the attack, well bodyward of fret 4. The high G sharp peaks clearly over the bass."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 5.4477739334106445,
+            "pitch": 68,
+            "string": 2,
+            "fret": 9,
+            "touch": null,
+            "end": null,
+            "evidence": "The rectified frame puts the outer fingers around frets 8–9 at the attack, well bodyward of fret 4. The high G sharp peaks clearly over the bass."
+          },
+          "status": "applied",
+          "before": {
+            "start": 5.4477739334106445,
+            "end": 5.98511266708374,
+            "pitch": 68,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 4
+          },
+          "after": {
+            "start": 5.4477739334106445,
+            "end": 5.98511266708374,
+            "pitch": 68,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 9
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 3.0828986167907715,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "The G sharp enters while the fretting fingers remain around fret 6. There is no reach to the first fret, and fret 11 lies past this shape."
+          },
+          "status": "applied",
+          "before": {
+            "start": 3.0828986167907715,
+            "end": 3.672159194946289,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 1
+          },
+          "after": {
+            "start": 3.0828986167907715,
+            "end": 3.672159194946289,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 6
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 6.558032512664795,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "The G sharp enters while the fretting fingers remain around fret 6. There is no reach to the first fret, and fret 11 lies past this shape."
+          },
+          "status": "applied",
+          "before": {
+            "start": 6.558032512664795,
+            "end": 7.085611343383789,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 1
+          },
+          "after": {
+            "start": 6.558032512664795,
+            "end": 7.085611343383789,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 6
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 8.226840019226074,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "The G sharp enters while the fretting fingers remain around fret 6. There is no reach to the first fret, and fret 11 lies past this shape."
+          },
+          "status": "applied",
+          "before": {
+            "start": 8.226840019226074,
+            "end": 8.77096939086914,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 1
+          },
+          "after": {
+            "start": 8.226840019226074,
+            "end": 8.77096939086914,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 6
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.7673468589782715,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The three closely spaced attacks ring as an arpeggio. The hand forms a compact voicing around frets 5–7 throughout the sweep; frets 1–2 remain clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.7673468589782715,
+            "end": 5.421457767486572,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 2
+          },
+          "after": {
+            "start": 4.7673468589782715,
+            "end": 5.421457767486572,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.8344645500183105,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The three closely spaced attacks ring as an arpeggio. The hand forms a compact voicing around frets 5–7 throughout the sweep; frets 1–2 remain clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.8344645500183105,
+            "end": 6.0,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 1
+          },
+          "after": {
+            "start": 4.8344645500183105,
+            "end": 6.0,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.910549163818359,
+            "pitch": 66,
+            "string": 2,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The three closely spaced attacks ring as an arpeggio. The hand forms a compact voicing around frets 5–7 throughout the sweep; frets 1–2 remain clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.910549163818359,
+            "end": 5.424577713012695,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 2
+          },
+          "after": {
+            "start": 4.910549163818359,
+            "end": 5.424577713012695,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 6.005370616912842,
+            "pitch": 66,
+            "string": 2,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "F sharp enters over the open low E while the fretting fingers are still in the middle of the neck. The second-string seventh fret lies under that grip."
+          },
+          "status": "applied",
+          "before": {
+            "start": 6.006457328796387,
+            "end": 7.666839122772217,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 2
+          },
+          "after": {
+            "start": 6.006457328796387,
+            "end": 7.666839122772217,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.108832836151123,
+            "pitch": 59,
+            "string": 3,
+            "fret": 4,
+            "touch": null,
+            "end": null,
+            "evidence": "The previously struck F sharp still rings on string two beneath the new B. The extended index reaches fret 4 for the third-string B."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.108832836151123,
+            "end": 7.645883083343506,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 0
+          },
+          "after": {
+            "start": 7.108832836151123,
+            "end": 7.645883083343506,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 4
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.665010452270508,
+            "pitch": 51,
+            "string": 5,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "The newly attacked low D sharp has a clear fundamental, and the hand is positioned near frets 5–7 with no contact at fret 1."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.665010452270508,
+            "end": 9.390000343322754,
+            "pitch": 51,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 1
+          },
+          "after": {
+            "start": 7.665010452270508,
+            "end": 9.390000343322754,
+            "pitch": 51,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 5,
+            "fret": 6
+          }
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 699,
+        "notes": 923,
+        "unchangedOutsideWindowEvents": 683,
+        "midiMaxTimingErrorSeconds": 0.0002604166666628771,
+        "gp5": {
+          "firstAttackSeconds": 1.4942913055419922,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.023279190063476562,
+          "maxReleaseErrorSeconds": 0.023279190063476562
+        }
+      },
+      "files": {
+        "tab.txt": "616ac0f95a4a60ee6a1ec2f91e9257380a1708aa53ec50c2adf35a1cb0bd1627",
+        "score.json": "2b766505c984658ed0b9044f0f5e43c9ca47ba45a85d9f253bea17ad6edcb24f",
+        "tab.gp5": "5b18ca12c35e87463ac759db260923e8942f8d9aabf6d081ad1151e374cc8bcb",
+        "performance.mid": "f4b28bf39e406c420f86bd47bbbb515d8865f15a8c882bfb2a40f4ce321eb089"
+      },
+      "proposalSha256": "79a9d7cf39f2619d523f83ddbf9e5bbaa5a2f7f723db5256bfedd998c29672d3",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip08": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 34.64147186279297,
+            "pitch": 55,
+            "string": 3,
+            "fret": 0,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand holds a near-nut chord at 34.64, visibly short of the fifth fret. The G attack rings with the two open higher strings."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 35.054054260253906,
+            "pitch": 45,
+            "string": 5,
+            "fret": 0,
+            "touch": null,
+            "end": null,
+            "evidence": "A low A sounds through the large shift from the near-nut chord to the grip at frets 8–10. The hand is in transit or already high up when this bass is struck, away from fret 5."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 35.50400924682617,
+            "pitch": 45,
+            "string": 5,
+            "fret": 0,
+            "touch": null,
+            "end": null,
+            "evidence": "A low A sounds through the large shift from the near-nut chord to the grip at frets 8–10. The hand is in transit or already high up when this bass is struck, away from fret 5."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 35.50400924682617,
+            "pitch": 60,
+            "string": 4,
+            "fret": 10,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand has landed on the 8–10 voicing at 35.50. Neither fret 3 nor fret 5 lies within the grip, and the C and G sound together."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 35.50400924682617,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand has landed on the 8–10 voicing at 35.50. Neither fret 3 nor fret 5 lies within the grip, and the C and G sound together."
+          },
+          "status": "applied",
+          "before": {
+            "start": 35.50511932373047,
+            "end": 36.44308853149414,
+            "pitch": 67,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 3
+          },
+          "after": {
+            "start": 35.50511932373047,
+            "end": 36.44308853149414,
+            "pitch": 67,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 8
+          }
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 35.50400924682617,
+            "pitch": 64,
+            "string": 3,
+            "fret": 9,
+            "touch": null,
+            "end": 36.35,
+            "evidence": "E4 increases about 10 dB with the C and G attack and remains present over the following bass. The third finger contact completes the 10/9/8 shape."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 52,
+            "string": 5,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The four-note attack coincides with the visible compact grip around frets 6–8, before the same grip moves a semitone bodyward. The near-nut frets are unoccupied."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "The four-note attack coincides with the visible compact grip around frets 6–8, before the same grip moves a semitone bodyward. The near-nut frets are unoccupied."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 63,
+            "string": 3,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "The four-note attack coincides with the visible compact grip around frets 6–8, before the same grip moves a semitone bodyward. The near-nut frets are unoccupied."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 66,
+            "string": 2,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The four-note attack coincides with the visible compact grip around frets 6–8, before the same grip moves a semitone bodyward. The near-nut frets are unoccupied."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.27536392211914,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "The upper note moves F sharp to G as the whole four-finger grip slides bodyward. The next frame shows contact around frets 7–9 and no finger at fret 3."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 37.27536392211914,
+            "pitch": 53,
+            "string": 5,
+            "fret": 8,
+            "touch": null,
+            "end": 38.0,
+            "evidence": "The complete shape slides up at 37.27. F3, A3, E4 and G4 then remain distinct in successive spectra while the earlier E3/G sharp3/D sharp4/F sharp4 group falls away."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 37.27536392211914,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": 38.0,
+            "evidence": "The complete shape slides up at 37.27. F3, A3, E4 and G4 then remain distinct in successive spectra while the earlier E3/G sharp3/D sharp4/F sharp4 group falls away."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 37.27536392211914,
+            "pitch": 64,
+            "string": 3,
+            "fret": 9,
+            "touch": null,
+            "end": 38.0,
+            "evidence": "The complete shape slides up at 37.27. F3, A3, E4 and G4 then remain distinct in successive spectra while the earlier E3/G sharp3/D sharp4/F sharp4 group falls away."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 303,
+        "notes": 517,
+        "unchangedOutsideWindowEvents": 283,
+        "midiMaxTimingErrorSeconds": 0.00025990804036268855,
+        "gp5": {
+          "firstAttackSeconds": 4.867798328399658,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03728437423706055,
+          "maxReleaseErrorSeconds": 0.03615903854370117
+        }
+      },
+      "files": {
+        "tab.txt": "c9f9653998bbac31859de667aae5052d1ee880a57a760f086b6386955a5efa23",
+        "score.json": "b25e49722d4831248742f959e0eac990beab8853e57dc747a99a5f4168df154c",
+        "tab.gp5": "b7c2a6d72fa4b9cd30201e6f6dfb33c809ae800b55f10180e0bc1cba74994e37",
+        "performance.mid": "4955eda5a67512ad0bd1354ffd061ea8c35f7631b2efb882d53832c20e5c748b"
+      },
+      "proposalSha256": "731459393db9d9f024abbb174126f10a37b1f49d29f32da9fc749e1d5fdebaa6",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip14": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 77.74747467041016,
+            "pitch": 69,
+            "string": 2,
+            "fret": 10,
+            "touch": null,
+            "end": null,
+            "evidence": "A4 sounds within the upper-position 7–10 grip. The little finger reaches the tenth-fret area while fret 5 is visibly clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 77.74747467041016,
+            "end": 77.98912811279297,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          },
+          "after": {
+            "start": 77.74747467041016,
+            "end": 77.98912811279297,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 78.35906982421875,
+            "pitch": 69,
+            "string": 2,
+            "fret": 10,
+            "touch": null,
+            "end": null,
+            "evidence": "A4 sounds within the upper-position 7–10 grip. The little finger reaches the tenth-fret area while fret 5 is visibly clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 78.35906982421875,
+            "end": 78.6172866821289,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          },
+          "after": {
+            "start": 78.35906982421875,
+            "end": 78.6172866821289,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 80.9857177734375,
+            "pitch": 69,
+            "string": 1,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand moves toward the nut for the A and the next chord; the fingers now occupy approximately frets 5–7, and have left fret 10."
+          },
+          "status": "applied",
+          "before": {
+            "start": 80.9857177734375,
+            "end": 81.32095336914062,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          },
+          "after": {
+            "start": 80.9857177734375,
+            "end": 81.32095336914062,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 55,
+            "string": 4,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The chord at 81.34 and its reattack at 81.74 use a fifth-position grip. The index spans fret 5 while the treble finger moves B to C on the high string; the tenth and twelfth frets stay clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.34320831298828,
+            "end": 82.15168762207031,
+            "pitch": 55,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 5,
+            "fret": 10
+          },
+          "after": {
+            "start": 81.34320831298828,
+            "end": 82.15168762207031,
+            "pitch": 55,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The chord at 81.34 and its reattack at 81.74 use a fifth-position grip. The index spans fret 5 while the treble finger moves B to C on the high string; the tenth and twelfth frets stay clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.3443374633789,
+            "end": 81.73999786376953,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 10
+          },
+          "after": {
+            "start": 81.3443374633789,
+            "end": 81.73999786376953,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The chord at 81.34 and its reattack at 81.74 use a fifth-position grip. The index spans fret 5 while the treble finger moves B to C on the high string; the tenth and twelfth frets stay clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.34492492675781,
+            "end": 81.7300033569336,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 0
+          },
+          "after": {
+            "start": 81.34492492675781,
+            "end": 81.7300033569336,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 71,
+            "string": 1,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The chord at 81.34 and its reattack at 81.74 use a fifth-position grip. The index spans fret 5 while the treble finger moves B to C on the high string; the tenth and twelfth frets stay clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.3456802368164,
+            "end": 81.72673797607422,
+            "pitch": 71,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 12
+          },
+          "after": {
+            "start": 81.3456802368164,
+            "end": 81.72673797607422,
+            "pitch": 71,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.74288177490234,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The chord at 81.34 and its reattack at 81.74 use a fifth-position grip. The index spans fret 5 while the treble finger moves B to C on the high string; the tenth and twelfth frets stay clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.74633026123047,
+            "end": 82.14807891845703,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 10
+          },
+          "after": {
+            "start": 81.74633026123047,
+            "end": 82.14807891845703,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.74288177490234,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The chord at 81.34 and its reattack at 81.74 use a fifth-position grip. The index spans fret 5 while the treble finger moves B to C on the high string; the tenth and twelfth frets stay clear."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.74288177490234,
+            "end": 82.16000366210938,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 9
+          },
+          "after": {
+            "start": 81.74288177490234,
+            "end": 82.16000366210938,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 82.167236328125,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "On the move back into the 7–10 grip the A bass stays within reach at the fourth-string seventh fret. No finger reaches the fifth-string twelfth fret."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 303,
+        "notes": 517,
+        "unchangedOutsideWindowEvents": 279,
+        "midiMaxTimingErrorSeconds": 0.00025990804036268855,
+        "gp5": {
+          "firstAttackSeconds": 4.867798328399658,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03728437423706055,
+          "maxReleaseErrorSeconds": 0.03615903854370117
+        }
+      },
+      "files": {
+        "tab.txt": "244a3541448fe6409f23c6ebfa3cc36213ff76efd006c63a18a3a9c9760f454d",
+        "score.json": "eab37ae794fcac9633e71de310b469b4655928cd036686b75d3f63001c64348a",
+        "tab.gp5": "6f0b8978d304ef5f2bbae9f30928d37480a2aec2e706ae96cc63bb34dc5b4c07",
+        "performance.mid": "c21d8fac27e4dc164d488b5dac28fd9513b3ffa965ed4c36593e79dfae40eb8a"
+      },
+      "proposalSha256": "6268705c51f3be2e9005a7ae4949013511e123b9f2855b24763642a18265aaa3",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip21": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.15507888793945,
+            "pitch": 50,
+            "string": 5,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The swept four-note shape is fully stopped in fifth position, between the fifth and seventh inlays. The hand holds that shape across the successive bass and treble attacks."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.23223114013672,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "The swept four-note shape is fully stopped in fifth position, between the fifth and seventh inlays. The hand holds that shape across the successive bass and treble attacks."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.2950439453125,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The swept four-note shape is fully stopped in fifth position, between the fifth and seventh inlays. The hand holds that shape across the successive bass and treble attacks."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.2950439453125,
+            "pitch": 65,
+            "string": 2,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "The swept four-note shape is fully stopped in fifth position, between the fifth and seventh inlays. The hand holds that shape across the successive bass and treble attacks."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.7039794921875,
+            "pitch": 55,
+            "string": 4,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand shifts the grip down for the C-root arpeggio, with three fingers still holding the adjacent 5/4/5 inner-string shape. All three voices ring together."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.754032135009766,
+            "pitch": 59,
+            "string": 3,
+            "fret": 4,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand shifts the grip down for the C-root arpeggio, with three fingers still holding the adjacent 5/4/5 inner-string shape. All three voices ring together."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.8029670715332,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand shifts the grip down for the C-root arpeggio, with three fingers still holding the adjacent 5/4/5 inner-string shape. All three voices ring together."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 39.44411849975586,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The entire arpeggio and C-to-B melody are played in a grip extending from frets 5 to 8. The hand remains there until the next shift near 41.17; the high string carries the moving melody."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 39.49235153198242,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The entire arpeggio and C-to-B melody are played in a grip extending from frets 5 to 8. The hand remains there until the next shift near 41.17; the high string carries the moving melody."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 39.57805252075195,
+            "pitch": 72,
+            "string": 1,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "The entire arpeggio and C-to-B melody are played in a grip extending from frets 5 to 8. The hand remains there until the next shift near 41.17; the high string carries the moving melody."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 40.73051452636719,
+            "pitch": 71,
+            "string": 1,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The entire arpeggio and C-to-B melody are played in a grip extending from frets 5 to 8. The hand remains there until the next shift near 41.17; the high string carries the moving melody."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 243,
+        "notes": 262,
+        "unchangedOutsideWindowEvents": 215,
+        "midiMaxTimingErrorSeconds": 0.0002574920654296875,
+        "gp5": {
+          "firstAttackSeconds": 2.6634340286254883,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03601360321044922,
+          "maxReleaseErrorSeconds": 0.02843189239501953
+        }
+      },
+      "files": {
+        "tab.txt": "869e64bd57f6816433ac4b6671f5bdbfa8ff3a0224655ef1f632fe7f273c09a4",
+        "score.json": "d3f35cedb54c5f4ee27170bc4c87bb69cd731eb84472b12374e86fcfdbdf5f29",
+        "tab.gp5": "6f0745a58bf0b9b60526a656c58bcbd42f667f3f5a99335f136685592ac1c02c",
+        "performance.mid": "32c712a9769dafc3d1509a23128d9490482eb8e88cc6d5c2f14aa62e619920a0"
+      },
+      "proposalSha256": "38e733fbd6f8c9cc6a26d82a94f6742255b7b2472d39f6180ea789fe2c04aeb6",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip29": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 87.92293548583984,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand settles into the C-bass grip around frets 7–8 and stays there as these adjacent-string notes ring. Fret 12 is clearly unoccupied."
+          },
+          "status": "applied",
+          "before": {
+            "start": 87.92293548583984,
+            "end": 89.3499984741211,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 5,
+            "fret": 12
+          },
+          "after": {
+            "start": 87.92293548583984,
+            "end": 89.3499984741211,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 88.63927459716797,
+            "pitch": 62,
+            "string": 3,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand settles into the C-bass grip around frets 7–8 and stays there as these adjacent-string notes ring. Fret 12 is clearly unoccupied."
+          },
+          "status": "applied",
+          "before": {
+            "start": 88.63927459716797,
+            "end": 92.5,
+            "pitch": 62,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 12
+          },
+          "after": {
+            "start": 88.63927459716797,
+            "end": 92.5,
+            "pitch": 62,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "harmonic",
+            "time": 89.35515594482422,
+            "pitch": 79,
+            "string": 2,
+            "fret": 8,
+            "touch": 20,
+            "end": null,
+            "evidence": "Right index contacts the second string high on the neck while the left hand maintains the G at fret 8. The spectrum jumps at 79 and 91 with only a much weaker 67 component."
+          },
+          "status": "applied",
+          "before": {
+            "start": 89.35515594482422,
+            "end": 92.5,
+            "pitch": 79,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 15
+          },
+          "after": {
+            "start": 89.35515594482422,
+            "end": 92.5,
+            "pitch": 79,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 8,
+            "harmonic_touch_fret": 20
+          }
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 90.134,
+            "pitch": 83,
+            "string": 1,
+            "fret": 7,
+            "touch": 19,
+            "end": 93.0,
+            "evidence": "A separate transient at 90.13 brings in sustained B5, rising more than 50 dB. The right index touches the high string at the octave node while the left hand holds the seventh-fret B; the stopped B4 is much weaker."
+          },
+          "status": "applied",
+          "before": null,
+          "after": {
+            "start": 90.134,
+            "end": 93.0,
+            "pitch": 83,
+            "velocity": 80,
+            "string": 1,
+            "fret": 7,
+            "harmonic_touch_fret": 19
+          }
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 244,
+        "notes": 263,
+        "unchangedOutsideWindowEvents": 236,
+        "midiMaxTimingErrorSeconds": 0.0002574920654296875,
+        "gp5": {
+          "firstAttackSeconds": 2.6634340286254883,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03601360321044922,
+          "maxReleaseErrorSeconds": 0.02843189239501953
+        }
+      },
+      "files": {
+        "tab.txt": "82033a38cd8ffe42d00a41f2d200726e86040e791ae9b87d9c704aeb799ecebe",
+        "score.json": "37ce9647520ee88b81fd3f9750a39992532f726ab8e9a44a8109c3d71b3b44e0",
+        "tab.gp5": "ddf9ed518d5887d370397ea408cfdcb8956810e4f260338f0cf8c4d2cc689910",
+        "performance.mid": "adbeda6ff34e27217160c3a10a9c0652aebe8d43c4ccd8dde30a5e2c5793d7b9"
+      },
+      "proposalSha256": "75680609d32b3b0dbfc577fe21dafbd7e1d6489c6c3347dc6cfd41ee289b5eb9",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "q17": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 2.4938416481018066,
+            "pitch": 62,
+            "string": 3,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "The D attacks beside the high B in the held fifth-to-ninth-position shape. The third fret is clear, while fret 7 is under the fingers."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.244245529174805,
+            "pitch": 59,
+            "string": 3,
+            "fret": 4,
+            "touch": null,
+            "end": null,
+            "evidence": "The hand contracts into fourth position for the simultaneous B and G sharp. The index lies over the middle-to-treble strings at fret 4, and the next C/A grip moves one fret higher."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 14,
+        "notes": 23,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.0002560714880625592,
+        "gp5": {
+          "firstAttackSeconds": 0.2867144048213959,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.014533668756484985,
+          "maxReleaseErrorSeconds": 0.015518337488174438
+        }
+      },
+      "files": {
+        "tab.txt": "add2a58779359c2ea22da09500735f9d8cc7022822709f8457ee9ab95dcdde61",
+        "score.json": "4e6368ba221b71c77688c3143d251570d769e4180b0a856405296b738b540877",
+        "tab.gp5": "1cf41c482adb7f5264ca25c25f1e39440bfe93647855d93b496eb6f8ab306123",
+        "performance.mid": "b1f587c8debb8d05863f051a648528fd1f38c240095d104a634532926afc27d7"
+      },
+      "proposalSha256": "53f212a3c387ae04d15cb44c24bae4c6f99ec683b1a1ffcbf807ff025bbf30cc",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "q42": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.448180675506592,
+            "pitch": 69,
+            "string": 1,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "At this A attack the fingers are again around the fifth fret, with the tenth fret clear. The sequence departs for or returns from the high-position run."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.448180675506592,
+            "end": 4.852975368499756,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          },
+          "after": {
+            "start": 4.448180675506592,
+            "end": 4.852975368499756,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 5.755882740020752,
+            "pitch": 69,
+            "string": 1,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "At this A attack the fingers are again around the fifth fret, with the tenth fret clear. The sequence departs for or returns from the high-position run."
+          },
+          "status": "applied",
+          "before": {
+            "start": 5.755882740020752,
+            "end": 5.955511093139648,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          },
+          "after": {
+            "start": 5.755882740020752,
+            "end": 5.955511093139648,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 6.6387410163879395,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "The little finger visibly stretches to fret 8 for this G while the index remains near fret 5. The third fret on the first string is unoccupied."
+          },
+          "status": "applied",
+          "before": {
+            "start": 6.6387410163879395,
+            "end": 6.843332767486572,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 3
+          },
+          "after": {
+            "start": 6.6387410163879395,
+            "end": 6.843332767486572,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 8
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.282495975494385,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "The little finger visibly stretches to fret 8 for this G while the index remains near fret 5. The third fret on the first string is unoccupied."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.282495975494385,
+            "end": 7.4958815574646,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 3
+          },
+          "after": {
+            "start": 7.282495975494385,
+            "end": 7.4958815574646,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 8
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 6.213904857635498,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The E occurs within the same second-string F/G figure. The index returns to the fifth-fret region, and the fretted voice continues through the neighboring F."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.506772041320801,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "The E occurs within the same second-string F/G figure. The index returns to the fifth-fret region, and the fretted voice continues through the neighboring F."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.506772041320801,
+            "end": 7.980000019073486,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 0
+          },
+          "after": {
+            "start": 7.506772041320801,
+            "end": 7.980000019073486,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 5
+          }
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 33,
+        "notes": 40,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.0002568244934080255,
+        "gp5": {
+          "firstAttackSeconds": 0.3551695942878723,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.01550382375717163,
+          "maxReleaseErrorSeconds": 0.015538036823272705
+        }
+      },
+      "files": {
+        "tab.txt": "19c12d44a9e4ee6f42e14f4202af7c4a023915f0bdda7dcd698474bf737a60a3",
+        "score.json": "dd673503e1e7266644a55ffd2d8ad75c1ef783efdd7e2d345972376ee7d6980e",
+        "tab.gp5": "ea7eff0bb7aa40c0b26907f2994f50542a49ec955065b4bf4c7ecf9080b774f5",
+        "performance.mid": "e22eda62f0590f5fd5d297a11df5d5589ba077e67f6e3ca38a3abca5e896977a"
+      },
+      "proposalSha256": "ab0b39e1b8e5c7523baaae60460cc268f236007d1ea0b52373d93e0a41ccc6ab",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "q68": {
+      "edits": [],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 18,
+        "notes": 34,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.00025008519490565817,
+        "gp5": {
+          "firstAttackSeconds": 0.2527672052383423,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.016170382499694824,
+          "maxReleaseErrorSeconds": 0.015267252922058105
+        }
+      },
+      "files": {
+        "tab.txt": "f2a574a00aa411c650bf620d1edc4ede57a13143372704ac3aa4b620897b591b",
+        "score.json": "00e647ae66bdcea061e1e1a8513b6cc943ad1d31c7d8ffc8088875a389045920",
+        "tab.gp5": "dbd1423e0a8ab414e7da1d6a522b5f26736d849bd8bfc31eedc55ecb0283742a",
+        "performance.mid": "9b2f57b1a65be39fdb51c7e5364ab1c96c63720246489ffc6c3c62cd34856acd"
+      },
+      "proposalSha256": "4e50a9d08038901a05dd50e30280e1307ff526a974e2114e612df280da5f12cb",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "z50": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 2.4938416481018066,
+            "pitch": 62,
+            "string": 3,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "At the A–D–B pluck the fretting hand stays around frets 5–8, with a fingertip on the middle strings at fret 7. No finger reaches fret 3. The D4 and its octave rise together, and the simultaneous B4 can use the first string at fret 7."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.244245529174805,
+            "pitch": 45,
+            "string": 5,
+            "fret": 0,
+            "touch": null,
+            "end": null,
+            "evidence": "The thumb reattacks A2 while the left fingertips stay on the treble side of the neck. The A2 partials closely match the open fifth-string attacks at 2.49 and 6.33, particularly the balance of the first, second, third and fifth partials."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.245081424713135,
+            "end": 6.320000171661377,
+            "pitch": 45,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 6,
+            "fret": 5
+          },
+          "after": {
+            "start": 4.245081424713135,
+            "end": 6.320000171661377,
+            "pitch": 45,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 5,
+            "fret": 0
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.244245529174805,
+            "pitch": 59,
+            "string": 3,
+            "fret": 4,
+            "touch": null,
+            "end": null,
+            "evidence": "The left hand shifts the preceding C4/A4 shape one fret toward the nut. Two fingertips occupy the fourth-fret area, with contact across the middle and treble strings. B3 and G-sharp4 sound together, and B3 falls abruptly as the hand changes back for C4/A4."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 14,
+        "notes": 23,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.0002560714880625592,
+        "gp5": {
+          "firstAttackSeconds": 0.2867144048213959,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.014533668756484985,
+          "maxReleaseErrorSeconds": 0.015518337488174438
+        }
+      },
+      "files": {
+        "tab.txt": "9040bb9bd9dc7d3580d9bf8b7c9a1acb456c30363b3ab4342bb70210ef40cc6e",
+        "score.json": "b0ceb279be9691f7bcf446d4760fa725736c233ab57ed8e4bde3e545f2b9f0d1",
+        "tab.gp5": "d4b2dbd9ebb979e93ca55dde544725a25e7d4c9bde3e77750fca25c7dcc770ac",
+        "performance.mid": "b1f587c8debb8d05863f051a648528fd1f38c240095d104a634532926afc27d7"
+      },
+      "proposalSha256": "e6560b1c8bcb9bef29be713d4cc8b302e7d2593def3abe3f40be0e437a759a84",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    }
+  },
+  "Neon": {
+    "clip03": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 1.4942913055419922,
+            "pitch": 59,
+            "string": 4,
+            "fret": 9,
+            "touch": null,
+            "end": null,
+            "evidence": "Left-hand index finger is already planted in a half-barre at fret 9 from 1.300 s through 2.175 s (8 empty frets from nut, 3 to 12th-fret body joint), stopping string 2 so open B is blocked; right hand plucks string 4 and audio shows warm fundamental-dominant wound-string timbre (2nd harmonic -10 dB vs +1 dB on open B at 8.788 s)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 1.4942913055419922,
+            "end": 2.165966033935547,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 0
+          },
+          "after": {
+            "start": 1.4942913055419922,
+            "end": 2.165966033935547,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 9
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 2.177178382873535,
+            "pitch": 68,
+            "string": 2,
+            "fret": 9,
+            "touch": null,
+            "end": null,
+            "evidence": "Frets 1-8 are empty at 2.175-2.925 s while left-hand index finger holds fret 9 across string 2 (59+9=68) with warm B-string timbre; open string 6 E2 is plucked simultaneously by thumb."
+          },
+          "status": "applied",
+          "before": {
+            "start": 2.179502010345459,
+            "end": 4.849999904632568,
+            "pitch": 68,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 4
+          },
+          "after": {
+            "start": 2.179502010345459,
+            "end": 4.849999904632568,
+            "pitch": 68,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 9
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 3.0828986167907715,
+            "pitch": 56,
+            "string": 5,
+            "fret": 11,
+            "touch": null,
+            "end": null,
+            "evidence": "Frets 1-8 remain empty; at 2.925-3.550 s left-hand ring finger visibly presses string 5 at fret 11 (one fret above the 12th-fret body joint, 45+11=56) while index finger holds fret 9."
+          },
+          "status": "applied",
+          "before": {
+            "start": 3.0828986167907715,
+            "end": 3.672159194946289,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 1
+          },
+          "after": {
+            "start": 3.0828986167907715,
+            "end": 3.672159194946289,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 5,
+            "fret": 11
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 3.6956446170806885,
+            "pitch": 59,
+            "string": 4,
+            "fret": 9,
+            "touch": null,
+            "end": null,
+            "evidence": "G#4 (68) on string 2 fret 9 continues ringing past 3.696 s to ~4.5 s, ruling out open string 2; at 3.675-4.175 s ring finger lifts from fret 11 while index finger remains barred at fret 9 on string 4 (50+9=59) with warm wound-string timbre."
+          },
+          "status": "applied",
+          "before": {
+            "start": 3.6956446170806885,
+            "end": 4.760000228881836,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 0
+          },
+          "after": {
+            "start": 3.6956446170806885,
+            "end": 4.760000228881836,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 9
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.7673468589782715,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "At 4.675-5.175 s left hand sits in 5th-7th position (frets 1-4 empty, 5 empty frets 8-12 to body joint) with middle finger pressing string 4 fret 7 (50+7=57) as the lowest voice of the rolled 7-5-7 triad."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.7673468589782715,
+            "end": 5.421457767486572,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 2
+          },
+          "after": {
+            "start": 4.7673468589782715,
+            "end": 5.421457767486572,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.8344645500183105,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "In the same 4.675-5.175 s chord shape (frets 1-4 empty), left-hand index finger clearly stops string 3 at fret 5 (55+5=60)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.8344645500183105,
+            "end": 6.0,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 1
+          },
+          "after": {
+            "start": 4.8344645500183105,
+            "end": 6.0,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.910549163818359,
+            "pitch": 66,
+            "string": 2,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "In the same 4.675-5.175 s chord shape (frets 1-4 empty, frets 8-12 empty), left-hand ring finger presses string 2 at fret 7 (59+7=66) for the top voice of the rolled triad."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.910549163818359,
+            "end": 5.424577713012695,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 2
+          },
+          "after": {
+            "start": 4.910549163818359,
+            "end": 5.424577713012695,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 5.4477739334106445,
+            "pitch": 68,
+            "string": 2,
+            "fret": 9,
+            "touch": null,
+            "end": null,
+            "evidence": "At 5.300-5.675 s left hand slides down two frets from fret 7 to fret 9 (frets 1-6 empty, 3 frets 10-12 to body joint) with ring finger pressing string 2 fret 9 (59+9=68) and an audible portamento from F#4 to G#4."
+          },
+          "status": "applied",
+          "before": {
+            "start": 5.4477739334106445,
+            "end": 5.98511266708374,
+            "pitch": 68,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 4
+          },
+          "after": {
+            "start": 5.4477739334106445,
+            "end": 5.98511266708374,
+            "pitch": 68,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 9
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 6.005370616912842,
+            "pitch": 66,
+            "string": 2,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "At 5.925-6.425 s left hand shifts back up two frets to fret 7 (frets 1-5 empty, 5 frets 8-12 to body joint) with middle finger holding string 2 fret 7 (59+7=66) over open string 6 E2."
+          },
+          "status": "applied",
+          "before": {
+            "start": 6.006457328796387,
+            "end": 7.666839122772217,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 2
+          },
+          "after": {
+            "start": 6.006457328796387,
+            "end": 7.666839122772217,
+            "pitch": 66,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 6.558032512664795,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "At 6.425-6.925 s frets 1-5 remain empty; while middle finger holds string 2 fret 7, index finger clearly presses string 4 at fret 6 (50+6=56)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 6.558032512664795,
+            "end": 7.085611343383789,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 1
+          },
+          "after": {
+            "start": 6.558032512664795,
+            "end": 7.085611343383789,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 6
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.108832836151123,
+            "pitch": 59,
+            "string": 4,
+            "fret": 9,
+            "touch": null,
+            "end": null,
+            "evidence": "F#4 (66) on string 2 fret 7 continues ringing through 7.48 s while G#3 (56) on string 4 stops at 7.109 s; at 7.050-7.425 s frets 1-5 are empty and left-hand pinky reaches to string 4 fret 9 (50+9=59) while middle finger remains at fret 7."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.108832836151123,
+            "end": 7.645883083343506,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 0
+          },
+          "after": {
+            "start": 7.108832836151123,
+            "end": 7.645883083343506,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 9
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.665010452270508,
+            "pitch": 51,
+            "string": 5,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "At 7.675-8.550 s frets 1-4 are completely empty; left-hand middle finger clearly presses string 5 at fret 6 (45+6=51)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.665010452270508,
+            "end": 9.390000343322754,
+            "pitch": 51,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 1
+          },
+          "after": {
+            "start": 7.665010452270508,
+            "end": 9.390000343322754,
+            "pitch": 51,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 5,
+            "fret": 6
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.665010452270508,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "At 7.675-8.550 s left-hand index finger is visibly planted one fret above the fret-6 fingers at fret 5 on string 2 (59+5=64), and when the left hand lifts off at 8.675 s before the 8.788 s attack, E4 (64) immediately cuts off at 8.712 s with an open-B release transient."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.666839122772217,
+            "end": 8.773615837097168,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 0
+          },
+          "after": {
+            "start": 7.666839122772217,
+            "end": 8.773615837097168,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 8.226840019226074,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "At 8.175-8.550 s frets 1-4 remain empty; while index finger holds string 2 fret 5 and middle finger holds string 5 fret 6, ring finger drops onto string 4 at fret 6 (50+6=56)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 8.226840019226074,
+            "end": 8.77096939086914,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 1
+          },
+          "after": {
+            "start": 8.226840019226074,
+            "end": 8.77096939086914,
+            "pitch": 56,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 6
+          }
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 699,
+        "notes": 923,
+        "unchangedOutsideWindowEvents": 683,
+        "midiMaxTimingErrorSeconds": 0.0002604166666628771,
+        "gp5": {
+          "firstAttackSeconds": 1.4942913055419922,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.023279190063476562,
+          "maxReleaseErrorSeconds": 0.023279190063476562
+        }
+      },
+      "files": {
+        "tab.txt": "ab4b17359c107990970b9ff47b41687fa6f9662a6196de99bf86a14db80054f8",
+        "score.json": "a60cb6d1c0af3886c7fe9ab3e605577ae1a551ddd2557ba87e8595ed8722306e",
+        "tab.gp5": "d9f975801d4319b74486994f549ee1e814fc981984aef92c3e589cd3ae993036",
+        "performance.mid": "9f2384d660e95e3911127764756799d9dc55a078e41f5b18645810b656232e4e"
+      },
+      "proposalSha256": "238759e3d9d98f5fce739bd1d8273c0339bc3e44da1099aeede2ff6e1cc05995",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip08": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "remove",
+            "time": 33.48133087158203,
+            "pitch": 59,
+            "string": 3,
+            "fret": 4,
+            "touch": null,
+            "end": null,
+            "evidence": "By 33.425 s the left hand has already lifted off frets 3-4 to shift toward open position, and only the right thumb plucks the open 6th string E2; the 59.2 (-12 dB) peak is the 3rd harmonic of E2 (40.2, 2nd harmonic 51.9 at 0 dB) and vanishes by 33.797 s."
+          },
+          "status": "applied",
+          "before": {
+            "start": 33.48133087158203,
+            "end": 33.919944763183594,
+            "pitch": 59,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 4
+          },
+          "after": null
+        },
+        {
+          "proposal": {
+            "op": "remove",
+            "time": 34.302955627441406,
+            "pitch": 48,
+            "string": 5,
+            "fret": 3,
+            "touch": null,
+            "end": null,
+            "evidence": "The right hand makes no attack between the 33.934 s C6 chord and the 34.641 s Cmaj7 chord, and no re-attack is heard; peak 48.1 stays steady/decaying at -7 dB (from -6 dB at 33.934 s and -7 dB at 34.121 s), indicating a spurious ringing-bass onset."
+          },
+          "status": "applied",
+          "before": {
+            "start": 34.302955627441406,
+            "end": 34.630001068115234,
+            "pitch": 48,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 5,
+            "fret": 3
+          },
+          "after": null
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 34.64147186279297,
+            "pitch": 55,
+            "string": 3,
+            "fret": 0,
+            "touch": null,
+            "end": null,
+            "evidence": "At 34.675-34.925 s the left hand stays in open position holding only string 5 fret 3 with fret 5 completely empty, and G3 (55) continues ringing with open B3 and E4 while the left hand lifts off the neck at 35.050 s; G3 is played on open string 3."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 35.054054260253906,
+            "pitch": 45,
+            "string": 5,
+            "fret": 0,
+            "touch": null,
+            "end": null,
+            "evidence": "At 35.050 s the left hand is blurred in mid-air shifting from fret 3 up to fret 5 and cannot fret string 6 fret 5; releasing string 5 fret 3 stops C3 (48) as the right thumb plucks open string 5 A2 (45)."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "remove",
+            "time": 35.50400924682617,
+            "pitch": 45,
+            "string": 6,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "No left-hand finger touches string 6 at fret 5, and at 35.504 s only the upper dyad (C4, G4) is plucked while the open A2 from 35.054 s keeps ringing quietly (45.1 at -18 dB, 57.1 at -12 dB) until the audible thumb re-attack at 36.026 s (45.1 at -9 dB, 57.1 at -2 dB)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 35.50400924682617,
+            "end": 36.02000045776367,
+            "pitch": 45,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 6,
+            "fret": 5
+          },
+          "after": null
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 35.50400924682617,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "At 35.550-36.300 s fret 3 is completely empty while the left hand spans frets 5-8 with index on string 3 fret 5 (C4) and pinky on string 2 fret 8 (G4), directly adjacent to the pinky's move across to string 1 fret 8 (C5) at 36.467 s."
+          },
+          "status": "applied",
+          "before": {
+            "start": 35.50511932373047,
+            "end": 36.44308853149414,
+            "pitch": 67,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 3
+          },
+          "after": {
+            "start": 35.50511932373047,
+            "end": 36.44308853149414,
+            "pitch": 67,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 8
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 66,
+            "string": 2,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "At 37.050-37.175 s frets 1-4 are empty and the left hand forms the Emaj9 shape x-7-6-8-7-x at frets 6-8, with the ring finger stopping F#4 (66) on string 2 fret 7."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 63,
+            "string": 3,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "At 37.050-37.175 s frets 1-4 are empty and the left hand forms the Emaj9 shape x-7-6-8-7-x at frets 6-8, with the pinky stopping D#4 (63) on string 3 fret 8."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 52,
+            "string": 5,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "At 37.050-37.175 s frets 1-4 are empty and the left hand forms the Emaj9 shape x-7-6-8-7-x at frets 6-8, with the middle finger stopping E3 (52) on string 5 fret 7."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.135528564453125,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "At 37.050-37.175 s frets 1-4 are empty and the left hand forms the Emaj9 shape x-7-6-8-7-x at frets 6-8, with the index finger stopping G#3 (56) on string 4 fret 6."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.27536392211914,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "Between 37.175 s and 37.300 s the entire Emaj9 shape x-7-6-8-7-x slides up one fret to Fmaj9 x-8-7-9-8-x (frets 1-5 remain empty), placing the ring finger on string 2 fret 8 for G4 (67)."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 37.275,
+            "pitch": 53,
+            "string": 5,
+            "fret": 8,
+            "touch": null,
+            "end": 38.087,
+            "evidence": "The whole Emaj9 voicing slides up one fret to Fmaj9 x-8-7-9-8-x at 37.275 s (middle finger on string 5 fret 8); F3 (53) is clearly heard and rises to 0 dB at 37.369-37.878 s (with 2nd harmonic 65.0) while E3 (52) drops away."
+          },
+          "status": "rejected",
+          "reason": "added note duration outside reviewed window"
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 37.275,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": 38.087,
+            "evidence": "The whole Emaj9 voicing slides up one fret to Fmaj9 x-8-7-9-8-x at 37.275 s (index finger on string 4 fret 7); A3 (57) is heard in the sustaining chord and appears consistently at 57.1 (-9 to -11 dB) from 37.275 to 37.878 s after G#3 (56) disappears."
+          },
+          "status": "rejected",
+          "reason": "added note duration outside reviewed window"
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 37.275,
+            "pitch": 64,
+            "string": 3,
+            "fret": 9,
+            "touch": null,
+            "end": 38.087,
+            "evidence": "The whole Emaj9 voicing slides up one fret to Fmaj9 x-8-7-9-8-x at 37.275 s (pinky on string 3 fret 9); E4 (64) is heard in the sustaining chord and appears at 63.9-64.1 (-11 to -16 dB) from 37.275 to 37.878 s after D#4 (63) disappears."
+          },
+          "status": "rejected",
+          "reason": "added note duration outside reviewed window"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 302,
+        "notes": 514,
+        "unchangedOutsideWindowEvents": 283,
+        "midiMaxTimingErrorSeconds": 0.00025990804036268855,
+        "gp5": {
+          "firstAttackSeconds": 4.867798328399658,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03728437423706055,
+          "maxReleaseErrorSeconds": 0.03615903854370117
+        }
+      },
+      "files": {
+        "tab.txt": "549f9c6199864b90ebba762071ff8735216ee02865608221e48969f43cbab22b",
+        "score.json": "bc20fe10e63212b9f0dd7bcaa0033c08e25c2024e64b15cb13e44c0dafed36b7",
+        "tab.gp5": "c1bc87a82f10a25a30a4ae752fbde7d9eb78d586a4f9a381c2e0ecb05f4d664f",
+        "performance.mid": "d9a71df2d7d3261f8556d7326255f736b925c13a76e75c59e94417ac9dc85bd7"
+      },
+      "proposalSha256": "ec04fb0cd5c1f5611a91d988cb1d2c4ca68ba80e1887279c62a64475b48b46d1",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip14": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 77.74747467041016,
+            "pitch": 69,
+            "string": 2,
+            "fret": 10,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 77.675-77.925 s the left hand remains anchored in 7th position with the fret-5 block inlay and fret 6 completely uncovered; the pinky reaches to fret 10 (dark fret left of fret-9 inlay) on string 2 to sound A4 (69)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 77.74747467041016,
+            "end": 77.98912811279297,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          },
+          "after": {
+            "start": 77.74747467041016,
+            "end": 77.98912811279297,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 78.35906982421875,
+            "pitch": 69,
+            "string": 2,
+            "fret": 10,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 78.300-78.425 s the index remains barred at fret 7 and ring on string 4 fret 9 holding the ringing Em7 chord while fret 5 is completely open; the pinky presses string 2 fret 10 for A4 (69)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 78.35906982421875,
+            "end": 78.6172866821289,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          },
+          "after": {
+            "start": 78.35906982421875,
+            "end": 78.6172866821289,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 80.9857177734375,
+            "pitch": 69,
+            "string": 1,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 80.925-81.175 s frets 9 and 10 are completely empty and clearly visible; after releasing fret 8, the index presses string 1 at the fret-5 block inlay for A4 (69), setting up the fret-5 barre for the next chord."
+          },
+          "status": "applied",
+          "before": {
+            "start": 80.9857177734375,
+            "end": 81.32095336914062,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          },
+          "after": {
+            "start": 80.9857177734375,
+            "end": 81.32095336914062,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 55,
+            "string": 4,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 81.300-81.675 s frets 9-12 are completely empty; the index barres across the fret-5 block inlay (strings 4-2) with pinky on string 1 fret 7, placing G3 (55) on string 4 fret 5."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.34320831298828,
+            "end": 82.15168762207031,
+            "pitch": 55,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 5,
+            "fret": 10
+          },
+          "after": {
+            "start": 81.34320831298828,
+            "end": 82.15168762207031,
+            "pitch": 55,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 81.300-81.675 s frets 9-12 are completely empty; the index barres fret 5 across strings 4-2 for the Cmaj7/G shape (x-x-5-5-5-7), placing C4 (60) on string 3 fret 5."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.3443374633789,
+            "end": 81.73999786376953,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 10
+          },
+          "after": {
+            "start": 81.3443374633789,
+            "end": 81.73999786376953,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 81.300-81.675 s string 1 is stopped at fret 7 for B4 (71) so string 1 cannot sound open E4; the index barre at fret 5 plays E4 (64) on string 2 fret 5."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.34492492675781,
+            "end": 81.7300033569336,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 0
+          },
+          "after": {
+            "start": 81.34492492675781,
+            "end": 81.7300033569336,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.34320831298828,
+            "pitch": 71,
+            "string": 1,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 81.300-81.675 s the fret-12 block inlay is completely empty; the pinky stops string 1 at the fret-7 block inlay above the fret-5 barre to sound B4 (71)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.3456802368164,
+            "end": 81.72673797607422,
+            "pitch": 71,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 12
+          },
+          "after": {
+            "start": 81.3456802368164,
+            "end": 81.72673797607422,
+            "pitch": 71,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.74288177490234,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 81.800-81.925 s frets 9-12 remain completely empty while the index holds the fret-5 barre and the pinky slides to string 1 fret 8 (C5), placing C4 (60) on string 3 fret 5."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.74633026123047,
+            "end": 82.14807891845703,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 10
+          },
+          "after": {
+            "start": 81.74633026123047,
+            "end": 82.14807891845703,
+            "pitch": 60,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 81.74288177490234,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 81.800-81.925 s fret 9 is completely empty while the index holds the fret-5 barre with pinky on string 1 fret 8 (x-x-5-5-5-8), placing E4 (64) on string 2 fret 5."
+          },
+          "status": "applied",
+          "before": {
+            "start": 81.74288177490234,
+            "end": 82.16000366210938,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 3,
+            "fret": 9
+          },
+          "after": {
+            "start": 81.74288177490234,
+            "end": 82.16000366210938,
+            "pitch": 64,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 82.167236328125,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 82.175-82.425 s the fret-12 block inlay and fret 11 are completely empty; the index stops string 4 at the fret-7 block inlay as part of the x-x-7-9-8-10 shape, sounding A3 (57)."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 303,
+        "notes": 517,
+        "unchangedOutsideWindowEvents": 279,
+        "midiMaxTimingErrorSeconds": 0.00025990804036268855,
+        "gp5": {
+          "firstAttackSeconds": 4.867798328399658,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03728437423706055,
+          "maxReleaseErrorSeconds": 0.03615903854370117
+        }
+      },
+      "files": {
+        "tab.txt": "244a3541448fe6409f23c6ebfa3cc36213ff76efd006c63a18a3a9c9760f454d",
+        "score.json": "eab37ae794fcac9633e71de310b469b4655928cd036686b75d3f63001c64348a",
+        "tab.gp5": "6f0b8978d304ef5f2bbae9f30928d37480a2aec2e706ae96cc63bb34dc5b4c07",
+        "performance.mid": "c21d8fac27e4dc164d488b5dac28fd9513b3ffa965ed4c36593e79dfae40eb8a"
+      },
+      "proposalSha256": "abd6edc7badc84dbe80f3596e4531fdaf690ed5cffbb10c6e78827dc90b0d133",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip21": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.15507888793945,
+            "pitch": 50,
+            "string": 5,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 37.175-37.425s show the left hand in 5th position holding a closed Dm7b5 shape (x-5-6-5-6-x) with the index finger on string 5 fret 5; string 4 is simultaneously stopped at fret 6 for pitch 56."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.23223114013672,
+            "pitch": 56,
+            "string": 4,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 37.175-37.425s show the left hand at frets 5-6 (not fret 1) forming the closed Dm7b5 voicing x-5-6-5-6-x, stopping pitch 56 on string 4 fret 6."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.2950439453125,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 37.175-37.425s show the left hand at frets 5-6 (not fret 1) holding the closed Dm7b5 voicing x-5-6-5-6-x, stopping pitch 60 on string 3 fret 5."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.2950439453125,
+            "pitch": 65,
+            "string": 2,
+            "fret": 6,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 37.175-37.425s show the left hand at frets 5-6 (not fret 1) holding the closed Dm7b5 voicing x-5-6-5-6-x, with the pinky stopping pitch 65 on string 2 fret 6."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.7039794921875,
+            "pitch": 55,
+            "string": 4,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 37.675-38.175s show a closed Cmaj7 shape (x-3-5-4-5-x) with the ring finger on string 4 fret 5 while string 3 is fretted at fret 4 for pitch 59, matching the warm fretted timbre in the audio."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.754032135009766,
+            "pitch": 59,
+            "string": 3,
+            "fret": 4,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 37.675-38.175s show the middle finger clearly on string 3 fret 4 in the closed Cmaj7 voicing x-3-5-4-5-x, while the pinky stops string 2 at fret 5 for pitch 64."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 37.8029670715332,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 37.675-38.175s show the pinky firmly stopping string 2 at fret 5 in the closed Cmaj7 voicing x-3-5-4-5-x, matching the warm fretted tone and middle-four-string right-hand sweep."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 39.44411849975586,
+            "pitch": 60,
+            "string": 3,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 39.300-40.800s show the left hand in 5th position (not fret 10), with the index finger barring fret 5 across the treble strings to stop pitch 60 on string 3 fret 5."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 39.49235153198242,
+            "pitch": 64,
+            "string": 2,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 39.425-40.550s show the index finger barring fret 5 on strings 3 and 2 while the pinky already stops string 1 at fret 8 for simultaneous pitch 72, so pitch 64 is played on string 2 fret 5."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 39.57805252075195,
+            "pitch": 72,
+            "string": 1,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 39.425-40.550s show the left hand in 5th position (not fret 13) with the pinky clearly stopping string 1 at fret 8 for pitch 72."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 40.73051452636719,
+            "pitch": 71,
+            "string": 1,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 40.675-40.800s show the left hand remaining in 5th position (not fret 12) as the pinky lifts and the ring finger presses string 1 at the 7th fret inlay for pitch 71."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "remove",
+            "time": 42.50446319580078,
+            "pitch": 69,
+            "string": 2,
+            "fret": 10,
+            "touch": null,
+            "end": null,
+            "evidence": "Audio and right-hand motion at 42.50-42.90s show a clean three-note ascending arpeggio (66 -> 69 -> 74); at 42.504s only string 3 fret 11 (66) is plucked while pitch 69 remains at its decaying -13 dB tail until its real attack at 42.708s."
+          },
+          "status": "applied",
+          "before": {
+            "start": 42.50446319580078,
+            "end": 42.70000076293945,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          },
+          "after": null
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 243,
+        "notes": 261,
+        "unchangedOutsideWindowEvents": 215,
+        "midiMaxTimingErrorSeconds": 0.0002574920654296875,
+        "gp5": {
+          "firstAttackSeconds": 2.6634340286254883,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03601360321044922,
+          "maxReleaseErrorSeconds": 0.02843189239501953
+        }
+      },
+      "files": {
+        "tab.txt": "3848d4af3971c30be0e61fcb473b0a3faa1719a20a8de491d606eaa3d97f9bf0",
+        "score.json": "f3bbf37f1fea42d4946016b93fcbd10d129e7d67408281af195237148bed1965",
+        "tab.gp5": "caa2d05850e83b9bef9bbdffa14ae0e3e10674a2a840f90887b5f6f86b2d605c",
+        "performance.mid": "dc6e4a7582960ea335a0677f112cc1d15faac3fee1bd1cb8ae55014946f86a5e"
+      },
+      "proposalSha256": "b6a4011bf12a6da86fb5c2a3eb2d157735aa249de79c807703b1d6e6207f6ad6",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "clip29": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 87.92293548583984,
+            "pitch": 57,
+            "string": 4,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "Left hand holds a static fret 7-8 chord shape (middle on string 6 fret 8, index barring fret 7, ring on string 2 fret 8) and neither hand approaches fret 12; right hand plucks string 4 normally near the neck pickup at 87.925 s, sounding a warm fretted A3 at string 4 fret 7."
+          },
+          "status": "applied",
+          "before": {
+            "start": 87.92293548583984,
+            "end": 89.3499984741211,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 5,
+            "fret": 12
+          },
+          "after": {
+            "start": 87.92293548583984,
+            "end": 89.3499984741211,
+            "pitch": 57,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 88.63927459716797,
+            "pitch": 62,
+            "string": 3,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "Left hand remains stationary at frets 7-8 with index barring fret 7 and neither hand approaches fret 12; right hand plucks string 3 normally near the neck pickup at 88.675 s while A3 (57) on string 4 continues ringing smoothly through the attack."
+          },
+          "status": "applied",
+          "before": {
+            "start": 88.63927459716797,
+            "end": 92.5,
+            "pitch": 62,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 4,
+            "fret": 12
+          },
+          "after": {
+            "start": 88.63927459716797,
+            "end": 92.5,
+            "pitch": 62,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 3,
+            "fret": 7
+          }
+        },
+        {
+          "proposal": {
+            "op": "harmonic",
+            "time": 89.35515594482422,
+            "pitch": 79,
+            "string": 2,
+            "fret": 8,
+            "touch": 20,
+            "end": null,
+            "evidence": "Left hand stays at frets 7-8 with the ring finger stopping string 2 at fret 8 (G4) and never reaches fret 15; at 89.175-89.425 s the right-hand index extends to touch the 20th fret wire at the fretboard edge while the thumb plucks string 2, producing a bell-like octave artificial harmonic G5 (with faint G4 fundamental around 67.0 in the spectrum)."
+          },
+          "status": "applied",
+          "before": {
+            "start": 89.35515594482422,
+            "end": 92.5,
+            "pitch": 79,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 1,
+            "fret": 15
+          },
+          "after": {
+            "start": 89.35515594482422,
+            "end": 92.5,
+            "pitch": 79,
+            "velocity": 99,
+            "strength": 0.7795275590551181,
+            "string": 2,
+            "fret": 8,
+            "harmonic_touch_fret": 20
+          }
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 90.127,
+            "pitch": 83,
+            "string": 1,
+            "fret": 7,
+            "touch": 19,
+            "end": 93.0,
+            "evidence": "Clear bell-like high artificial harmonic B5 missing from draft; spectral peak 83.0 jumps to 0 dB at 90.127 s and rings to the end of the clip. Left-hand index remains barred at fret 7 on string 1 (B4) while the right-hand index shifts to touch the 19th fret wire and thumb plucks string 1 at 90.050-90.175 s."
+          },
+          "status": "applied",
+          "before": null,
+          "after": {
+            "start": 90.127,
+            "end": 93.0,
+            "pitch": 83,
+            "velocity": 80,
+            "string": 1,
+            "fret": 7,
+            "harmonic_touch_fret": 19
+          }
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 244,
+        "notes": 263,
+        "unchangedOutsideWindowEvents": 236,
+        "midiMaxTimingErrorSeconds": 0.0002574920654296875,
+        "gp5": {
+          "firstAttackSeconds": 2.6634340286254883,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.03601360321044922,
+          "maxReleaseErrorSeconds": 0.02843189239501953
+        }
+      },
+      "files": {
+        "tab.txt": "51f1842e38e3789849302d02d7d8f6b27ab42509425a0d5b978c8f137347a7d5",
+        "score.json": "bce0046d10c23ae77b26b660bab791f21c8ed14094109e25b36da97364714e57",
+        "tab.gp5": "ddf9ed518d5887d370397ea408cfdcb8956810e4f260338f0cf8c4d2cc689910",
+        "performance.mid": "1cafb31fd7e08281e0ad2793a8c70daa6131b5077a325dacaa8d9cadedc0d5fe"
+      },
+      "proposalSha256": "70219f475f601d79434bff0bee1c9ffd33c833eeda503ae2a80cb1e5332683e7",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "q17": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.244245529174805,
+            "pitch": 59,
+            "string": 3,
+            "fret": 4,
+            "touch": null,
+            "end": null,
+            "evidence": "In frames 4.125s-5.000s, the player shifts the two-finger shape from fret 5 (3.375s-3.875s) down one fret to fret 4, visibly stopping string 3 fret 4 (B3) with the middle finger and string 1 fret 4 (G#4) with the ring finger, then slides both fingers back up to fret 5 at 5.125s-5.250s. B3 matches the warm fretted string-3 timbre of the adjacent C4 notes and cuts off completely by 5.115s when sliding up to C4, ruling out open string 2."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 14,
+        "notes": 23,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.0002560714880625592,
+        "gp5": {
+          "firstAttackSeconds": 0.2867144048213959,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.014533668756484985,
+          "maxReleaseErrorSeconds": 0.015518337488174438
+        }
+      },
+      "files": {
+        "tab.txt": "add2a58779359c2ea22da09500735f9d8cc7022822709f8457ee9ab95dcdde61",
+        "score.json": "4e6368ba221b71c77688c3143d251570d769e4180b0a856405296b738b540877",
+        "tab.gp5": "1cf41c482adb7f5264ca25c25f1e39440bfe93647855d93b496eb6f8ab306123",
+        "performance.mid": "b1f587c8debb8d05863f051a648528fd1f38c240095d104a634532926afc27d7"
+      },
+      "proposalSha256": "5169137f43d1bd70311f8ef27aa4a05ddb11225fd9433faf963594cc177e5c60",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "q42": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "remove",
+            "time": 1.4451857805252075,
+            "pitch": 69,
+            "string": 1,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "No note is plucked between the D4 at 1.277s and the A4 pickup at 1.695s; the right hand remains still across frames 1.375s-1.500s, and spectral peak 69.0 decays from -6 dB at 1.277s to -9 dB at 1.369s and -14 dB at 1.445s before re-attacking at 1.695s."
+          },
+          "status": "applied",
+          "before": {
+            "start": 1.4451857805252075,
+            "end": 1.690000057220459,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          },
+          "after": null
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.448180675506592,
+            "pitch": 69,
+            "string": 1,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 4.375s and 4.500s show the left hand still holding the 5th-position Dm shape with the index finger on string 1 fret 5; the upward shift toward frets 9-10 only occurs afterward at 4.625s (blurred motion) and arrives at 4.750s, while D4 on string 3 fret 7 rings through 4.566s."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.448180675506592,
+            "end": 4.852975368499756,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          },
+          "after": {
+            "start": 4.448180675506592,
+            "end": 4.852975368499756,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 5.755882740020752,
+            "pitch": 69,
+            "string": 1,
+            "fret": 5,
+            "touch": null,
+            "end": null,
+            "evidence": "Frame 5.625s captures the left hand shifting down from 10th position, and frames 5.750s and 5.875s clearly show the hand back in 5th position with the index finger pressing string 1 fret 5 (far from fret 10) before the middle finger frets F4 on string 2 fret 6 at 6.000s."
+          },
+          "status": "applied",
+          "before": {
+            "start": 5.755882740020752,
+            "end": 5.955511093139648,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 10
+          },
+          "after": {
+            "start": 5.755882740020752,
+            "end": 5.955511093139648,
+            "pitch": 69,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 5
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 6.6387410163879395,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 6.625s and 6.750s show the left hand remaining in 5th position (frets 5-8) with the pinky pressing string 2 fret 8 rather than shifting down to fret 3, while the open string 1 E4 partial (75.9) still lingers at 6.639s."
+          },
+          "status": "applied",
+          "before": {
+            "start": 6.6387410163879395,
+            "end": 6.843332767486572,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 3
+          },
+          "after": {
+            "start": 6.6387410163879395,
+            "end": 6.843332767486572,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 8
+          }
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 7.282495975494385,
+            "pitch": 67,
+            "string": 2,
+            "fret": 8,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 7.250s and 7.375s show the left hand still in 5th position with the pinky pressing string 2 fret 8 (not shifting down to fret 3 until 7.625s), and the preceding Bb4 (70.0) on string 1 fret 6 rings through the 7.282s attack, confirming G4 is on string 2."
+          },
+          "status": "applied",
+          "before": {
+            "start": 7.282495975494385,
+            "end": 7.4958815574646,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 1,
+            "fret": 3
+          },
+          "after": {
+            "start": 7.282495975494385,
+            "end": 7.4958815574646,
+            "pitch": 67,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 2,
+            "fret": 8
+          }
+        },
+        {
+          "proposal": {
+            "op": "remove",
+            "time": 8.471061706542969,
+            "pitch": 52,
+            "string": 4,
+            "fret": 2,
+            "touch": null,
+            "end": null,
+            "evidence": "Frames 8.375s-8.625s show frets 1 and 2 completely empty with fingers only on fret 3 (string 2) and fret 4 (strings 6 and 3), the right hand plucks a 4-note p-i-m-a chord matching the 7.986s voicing, and spectral measurements at 8.471s-8.857s show G#2/B3/D4/E4 with zero energy at MIDI 52."
+          },
+          "status": "applied",
+          "before": {
+            "start": 8.474455833435059,
+            "end": 9.0026875,
+            "pitch": 52,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 4,
+            "fret": 2
+          },
+          "after": null
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 32,
+        "notes": 38,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.0002568244934080255,
+        "gp5": {
+          "firstAttackSeconds": 0.3551695942878723,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.01550382375717163,
+          "maxReleaseErrorSeconds": 0.015538036823272705
+        }
+      },
+      "files": {
+        "tab.txt": "954f80e064e0e3f93849f9044e3f5cabd5ac1abfb9ad00a2595176ac75e1b6e2",
+        "score.json": "8ff9906fb9f13874bfdb27337c2d6fd05a6e8d77ee96a5ab84bc5f6f6e5835a9",
+        "tab.gp5": "f9da57a5e540885ef04bf1ee2979b15c56928fd08381787e53796ce080a205de",
+        "performance.mid": "5d925ad1a844753adb03f30975523d3308ea50fb22bc80cf17f7d2954af85c7f"
+      },
+      "proposalSha256": "ef52e5961bbf2ed3cba63e2d5499362ad4ea973d4bfe0f8280a1212768bfe3bf",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "q68": {
+      "edits": [],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 18,
+        "notes": 34,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.00025008519490565817,
+        "gp5": {
+          "firstAttackSeconds": 0.2527672052383423,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.016170382499694824,
+          "maxReleaseErrorSeconds": 0.015267252922058105
+        }
+      },
+      "files": {
+        "tab.txt": "f2a574a00aa411c650bf620d1edc4ede57a13143372704ac3aa4b620897b591b",
+        "score.json": "00e647ae66bdcea061e1e1a8513b6cc943ad1d31c7d8ffc8088875a389045920",
+        "tab.gp5": "dbd1423e0a8ab414e7da1d6a522b5f26736d849bd8bfc31eedc55ecb0283742a",
+        "performance.mid": "9b2f57b1a65be39fdb51c7e5364ab1c96c63720246489ffc6c3c62cd34856acd"
+      },
+      "proposalSha256": "0a8efe5644e1cf76e5c8450c37b5547163a45afa9d1941518d3769e09b5495cf",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    },
+    "z50": {
+      "edits": [
+        {
+          "proposal": {
+            "op": "move",
+            "time": 2.4938416481018066,
+            "pitch": 62,
+            "string": 3,
+            "fret": 7,
+            "touch": null,
+            "end": null,
+            "evidence": "From 2.500s to 3.125s the left hand stays in upper position with frets 1 to 4 completely empty and two fingers visibly stacked on fret 7 (string 3 fret 7 for D4 and string 1 fret 7 for B4), ruling out string 2 fret 3."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        },
+        {
+          "proposal": {
+            "op": "move",
+            "time": 4.244245529174805,
+            "pitch": 45,
+            "string": 5,
+            "fret": 0,
+            "touch": null,
+            "end": null,
+            "evidence": "From 4.250s to 5.000s only a single left-hand finger presses string 1 fret 4 while all bass strings are visibly open and untouched, and A2 rings continuously through the left-hand shift to fret 5 at 5.186s and release around 5.875s-5.973s, confirming open string 5 rather than string 6 fret 5."
+          },
+          "status": "applied",
+          "before": {
+            "start": 4.245081424713135,
+            "end": 6.320000171661377,
+            "pitch": 45,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 6,
+            "fret": 5
+          },
+          "after": {
+            "start": 4.245081424713135,
+            "end": 6.320000171661377,
+            "pitch": 45,
+            "velocity": 100,
+            "strength": 0.7874015748031497,
+            "string": 5,
+            "fret": 0
+          }
+        },
+        {
+          "proposal": {
+            "op": "add",
+            "time": 6.33,
+            "pitch": 65,
+            "string": 1,
+            "fret": 1,
+            "touch": null,
+            "end": 7.95,
+            "evidence": "In the chord strummed at 6.326s-6.375s, the left-hand index finger visibly presses string 1 fret 1 (with frets 3-4 stopped on strings 4, 3, and 2) while the right hand sweeps across all five strings; F4 is clearly audible on top of the chord and sustains as a prominent 65.0 peak (reaching 0 dB at 7.016s-7.879s after F3 at 52.8 decays) until the left hand lifts around 7.95s."
+          },
+          "status": "rejected",
+          "reason": "string already occupied by a chord or ringing note"
+        }
+      ],
+      "rejectedBeforeApplication": [],
+      "readback": {
+        "events": 14,
+        "notes": 23,
+        "unchangedOutsideWindowEvents": 0,
+        "midiMaxTimingErrorSeconds": 0.0002560714880625592,
+        "gp5": {
+          "firstAttackSeconds": 0.2867144048213959,
+          "gridSeconds": 0.03125,
+          "maxIndividualOnsetErrorSeconds": 0.014533668756484985,
+          "maxReleaseErrorSeconds": 0.015518337488174438
+        }
+      },
+      "files": {
+        "tab.txt": "9040bb9bd9dc7d3580d9bf8b7c9a1acb456c30363b3ab4342bb70210ef40cc6e",
+        "score.json": "b0ceb279be9691f7bcf446d4760fa725736c233ab57ed8e4bde3e545f2b9f0d1",
+        "tab.gp5": "d4b2dbd9ebb979e93ca55dde544725a25e7d4c9bde3e77750fca25c7dcc770ac",
+        "performance.mid": "b1f587c8debb8d05863f051a648528fd1f38c240095d104a634532926afc27d7"
+      },
+      "proposalSha256": "5529b88c237007069d71e5a249b2057a27e1d4af45a72db77d16b37111d19039",
+      "rulesSha256": "7636573dd2c9369b9f25d958d6731686243265b85b5345e045f2f08828aa9502"
+    }
+  }
+}
