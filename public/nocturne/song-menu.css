@@ -1,0 +1,109 @@
+#song-list {
+  --selection:var(--accent,#f6e4bf);
+  --still:clamp(54px,9cqh,76px);
+  pointer-events:auto;
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(95%,428px);
+  margin:0;
+  padding:6px;
+  list-style:none;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  color:#f7f5f1;
+  background:#121214;
+  border:1px solid #353539;
+  border-radius:18px;
+  box-shadow:0 16px 44px #000a,0 2px 8px #0005;
+}
+#song-list button {
+  display:grid;
+  position:relative;
+  grid-template-columns:var(--still) minmax(0,1fr);
+  align-content:center;
+  gap:4px 12px;
+  width:100%;
+  min-height:clamp(52px,9cqh,74px);
+  padding:6px 34px 6px 9px;
+  border-radius:12px;
+  text-align:left;
+  text-wrap:balance;
+  font:var(--song-style,italic) clamp(17px,2.7cqh,21px)/1.1 var(--song-font,Georgia,serif);
+  letter-spacing:-.024em;
+  outline-offset:-2px;
+}
+#song-list img {
+  grid-area:1 / 1 / 3;
+  align-self:center;
+  width:100%;
+  aspect-ratio:1.55;
+  object-fit:cover;
+  border-radius:6px;
+  background:#242428;
+}
+#song-list small {
+  grid-area:2 / 2;
+  color:#b8b8be;
+  font:500 10px/1.25 var(--artist-font,-apple-system,BlinkMacSystemFont,Arial,sans-serif);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+@media (hover:hover) {
+  #song-list button:hover { background:#212124; }
+}
+#song-list button[aria-current] {
+  color:var(--selection);
+  background:#2b2b30;
+  background:color-mix(in srgb,var(--selection) 13%,#121214);
+}
+#song-list button[aria-current] small { color:inherit; }
+#song-list button[data-glow] { padding-right:48px; }
+#song-list button[data-glow]::after {
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%) scale(.72);
+}
+#song-list button:active { background:#38383d; }
+@media (min-width:721px) and (min-height:541px) {
+  #song-list { left:0; top:calc(100% + 12px); width:428px; transform:none; }
+}
+@media (max-width:380px), (max-height:620px) {
+  #song-list { --still:52px; }
+  #song-list button { gap:3px 9px; padding:5px 28px 5px 6px; font-size:16px; }
+  #song-list button[data-glow] { padding-right:40px; }
+  #song-list button[data-glow]::after { right:-4px; transform:translateY(-50%) scale(.64); }
+  #song-list small { letter-spacing:.065em; }
+}
+
+#song-list .picker-divider {
+  border-top:1px solid #303034;
+  padding-top:5px;
+  margin-top:5px;
+}
+#song-list button:not(:has(img))::before {
+  content:'♫';
+  grid-area:1 / 1 / 3;
+  display:grid;
+  place-items:center;
+  align-self:center;
+  height:100%;
+  font:20px/1 var(--sans);
+  color:var(--selection);
+}
+#song-list .picker-divider button::before {
+  content:'';
+  place-self:center;
+  width:20px;
+  height:20px;
+  background:
+    linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat,
+    linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat;
+}
+#song-list .picker-caption {
+  padding:14px 10px 5px;
+}
+#song-list button { overflow-wrap:anywhere; }

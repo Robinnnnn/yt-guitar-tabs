@@ -59,13 +59,17 @@ def still_picture(video):
                 process.terminate()
 
 
+def library_song(video_id):
+    catalog = json.loads((ROOT / "public/data/songs.json").read_text())
+    return next((song for song in catalog if song["id"] == video_id), None)
+
+
 def library_source(video_id):
-    public = ROOT / "public"
-    for song in json.loads((public / "data/songs.json").read_text()):
-        if song["id"] == video_id:
-            path = public / song["video"].split("?", 1)[0].lstrip("/")
-            if path.is_file():
-                return path, song["title"], song["artist"]
+    song = library_song(video_id)
+    if song:
+        path = ROOT / "public" / song["video"].split("?", 1)[0].lstrip("/")
+        if path.is_file():
+            return path, song["title"], song["artist"]
     return None
 
 

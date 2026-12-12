@@ -6,13 +6,14 @@ export function shareInfo(url, catalog) {
   const publicRoute = !query.has('job') && !query.has('library') && !query.has('add');
   const song = publicRoute && query.getAll('song').length === 1 && /^[\w-]{11}$/.test(id || '')
     ? catalog.find(item => item.id === id) : null;
+  const demo = (song ?? catalog[0])?.syntheticDemo;
   const canonical = new URL('/',url.origin);
   if (song) canonical.searchParams.set('song',song.id);
   return {
     title:song?.title || 'YouTube to Guitar Tabs',
     description:song?.syntheticDemo ? 'Follow an original string-crossing exercise beside its animated fretboard.' : song ? 'Follow ' + song.artist + '’s performance note by note.' : homeDescription,
     canonical:canonical.href,
-    image:new URL('/share/' + (song?.id || 'home') + '-v2.jpg',url.origin).href,
+    image:new URL('/share/' + (song?.id || 'home') + (demo ? '-v2.jpg' : '.jpg?v=2'),url.origin).href,
     alt:song?.syntheticDemo ? 'An animated fretboard beside the study title and description, above the player’s tablature with the sounding notes highlighted.' : song ? song.artist + ' playing guitar above a passage from the tablature.' : 'A guitarist’s fretting hand beside the site title and description, above the player’s six-line tablature with sounding notes highlighted in blue.',
   };
 }

@@ -54,8 +54,12 @@ function reviewLines(list, cost, reviewModel, provider) {
   if (groups.length) {
     for (const group of groups) {
       const input = {'video':'video', 'three-frames':'three frames'}[group.inputType] || group.inputType;
-      const label = group.inputType === 'fretboard-crops' ? 'Disputed fingerings · cropped frames'
-        : (input ? 'Fingering checks · ' + input : 'Fingering checks');
+      const reviewLabel = {
+        'fretboard-crops':'Disputed fingerings · cropped frames',
+        'astra-full':'Astra · First pass',
+        'astra-recheck':'Astra · Targeted recheck',
+      }[group.inputType];
+      const label = reviewLabel || (input ? 'Fingering checks · ' + input : 'Fingering checks');
       const coverage = group.reportedRequests < group.receipts
         ? ' · ' + count(group.reportedRequests) + '/' + count(group.receipts) + ' priced' : '';
       line(list, label, usd(group.knownUsd), (group.model || reviewModel || 'Model unrecorded') + coverage);
@@ -71,10 +75,10 @@ function reviewLines(list, cost, reviewModel, provider) {
     return;
   }
 
-  const values = line(list, 'Fingering checks', '', model);
+  const values = line(list, cost.libraryRevision ? 'Earlier fingering checks' : 'Fingering checks', '', model);
   values.className = 'cost-lines';
   const detail = document.createElement('dl');
-  line(detail, count(cost.requests) + ' published', usd(cost.publishedUsd));
+  line(detail, count(cost.requests) + (cost.libraryRevision ? ' in the prior tab' : ' published'), usd(cost.publishedUsd));
   if (historical.length) {
     for (const row of historical) {
       const label = row.purpose === 'spotChecks' ? 'initial spot checks' : 'superseded';
@@ -99,17 +103,19 @@ export function mountCost() {
   });
   dialog.addEventListener('close', () => trigger.focus({preventScroll: true}));
 
-  return (cost, events, decisions, reviewModel, transcriptionAgent) => {
+  return (cost, events, decisions, reviewModel, transcriptionAgent, passCoverage) => {
     if (cost?.syntheticDemo) { byId('generation-cost').hidden = true; return; }
     const accounting = cost?.providerAccounting;
     const billed = accounting ? (accounting.coverage === 'complete' ? accounting.totalUsd : null) : cost?.usd;
     const provider = known(billed) ? billed : cost?.knownSubtotalUsd;
+    const subscriptionOnly = cost?.libraryRevision?.billing === 'subscription'
+      && cost.requests === 0 && cost.billedRequests === 0 && provider === 0;
     const complete = known(cost?.allInUsd);
     const amount = complete ? cost.allInUsd : provider;
     const notes = events.reduce((sum, event) => sum + event.notes.length, 0);
     const items = byId('cost-items');
     items.replaceChildren();
-    byId('cost-label').textContent = 'Generation cost';
+    byId('cost-label').textContent = subscriptionOnly ? 'OpenRouter charges' : 'Generation cost';
     let displayAmount = 'Details';
     if (known(amount)) displayAmount = amount > 0 && amount < .0001 ? '<$0.0001' : footerUsd.format(amount);
     byId('cost').textContent = displayAmount;
@@ -117,17 +123,29 @@ export function mountCost() {
     byId('cost-kind').textContent = complete ? 'All-in total' : 'Recorded charges';
     byId('cost-amount').textContent = usd(amount);
     byId('cost-average').textContent = usd(known(amount) && notes ? amount / notes : null);
-    const reviewed = decisions ? events.filter(event => decisions.has(event.id)).length : null;
-    byId('cost-coverage').textContent = count(notes) + ' notes'
-      + (reviewed === null ? '' : ' · ' + count(reviewed) + '/' + count(events.length) + ' note groups checked');
+    const reviewed = decisions && !passCoverage && !subscriptionOnly ? events.filter(event => decisions.has(event.id)).length : null;
+    let coverage = '';
+    if (Number.isInteger(passCoverage?.reviewed) && passCoverage.total > 0) {
+      coverage = ' · ' + count(passCoverage.reviewed) + '/' + count(passCoverage.total) + ' Astra passes';
+    } else if (reviewed !== null) {
+      coverage = ' · ' + count(reviewed) + '/' + count(events.length) + ' note groups checked';
+    }
+    byId('cost-coverage').textContent = count(notes) + ' notes' + coverage;
 
     const remote = cost?.execution?.runtime === 'cloudflare-container';
-    line(items, 'Note detection', remote ? 'Cloudflare' : 'Local',
-      ['Spotify Basic Pitch', cost?.execution?.basicPitchVersion].filter(Boolean).join(' ')).className = 'cost-status';
-    if (transcriptionAgent) {
+    const detector = cost?.execution?.detector;
+    const detectorLabel = detector && detector !== 'Basic Pitch' ? detector
+      : ['Spotify Basic Pitch', cost?.execution?.basicPitchVersion].filter(Boolean).join(' ');
+    line(items, 'Note detection', remote ? 'Cloudflare' : 'Local', detectorLabel).className = 'cost-status';
+    if (cost?.libraryRevision) {
+      const {model, effort} = cost.libraryRevision;
+      const label = model === 'gpt-6.3-astra' ? 'GPT-6.3 Astra' : model;
+      const detail = [label, effort && effort[0].toUpperCase() + effort.slice(1)].filter(Boolean).join(' · ');
+      line(items, 'Full tab review', 'Subscription', detail).className = 'cost-status';
+    } else if (transcriptionAgent) {
       line(items, 'Transcription guidance', 'Cost unrecorded', transcriptionAgent).className = 'cost-status';
     }
-    reviewLines(items, cost, reviewModel, provider);
+    if (!subscriptionOnly) reviewLines(items, cost, reviewModel, provider);
     if (cost?.secondReview?.eligible) {
       const review = cost.secondReview;
       byId('cost-coverage').textContent += ' · ' + count(review.reviewed) + '/' + count(review.eligible) + (review.policy === 'sampled' ? ' passage samples' : ' second reviews');
@@ -143,6 +161,8 @@ export function mountCost() {
       line(items, 'Reported without a receipt', usd(accounting.unreceiptedReportedUsd), 'Excluded from recorded charges');
     }
     let note = '';
+    if (subscriptionOnly) note = cost.basis || 'The subscription covered the full tab review. No OpenRouter charges were incurred.';
+    else if (cost?.libraryRevision) note = 'Recorded charges are from the original Gemini checks. This Astra revision used no OpenRouter credits.';
     if (!known(provider)) note = 'Provider charges are unavailable for this run.';
     else if (!known(billed)) note = 'Only priced provider receipts are included.';
     const missing = accounting?.unreceiptedAttempts ?? accounting?.recordedUnreceiptedAttempts;

@@ -21,6 +21,10 @@ export default {async fetch(request) {
       if (args[0] === 'python') {
         events.push('read-saved-draft');
         const data = {duration:1,events:[{id:0,time:0,notes:[{string:1,fret:0,pitch:64}]}],playbackAvailable:false};
+        if (guest === 'seven' || guest === 'unlabeled') {
+          data.events[0].notes = [{string:7,fret:0,pitch:35}];
+          if (guest === 'seven') data.stringLabels = ['e','B','G','D','A','E','B'];
+        }
         return {output:async () => ({stdout:new TextEncoder().encode(JSON.stringify(guest === 'pending' ? null : data)),exitCode:0})};
       }
       return {output:async () => ({stdout:new TextEncoder().encode(actual),exitCode:0})};
@@ -80,6 +84,8 @@ test('release admission repairs metadata and protects paid or already-running jo
   await check({kind:'resume',guest:'old',registered:true},200,['forward'],false);
   for (const [guest,expected,events] of [
     ['old',{available:true,running:true,groups:1,notes:1,valid:true,playbackAvailable:false},['read-saved-draft']],
+    ['seven',{available:true,running:true,groups:1,notes:1,valid:true,playbackAvailable:false},['read-saved-draft']],
+    ['unlabeled',{available:true,running:true,groups:1,notes:1,valid:false,playbackAvailable:false},['read-saved-draft']],
     ['stopped',{available:false,running:false},[]],
     ['pending',{available:false,running:true,status:404},['read-saved-draft']],
   ]) {

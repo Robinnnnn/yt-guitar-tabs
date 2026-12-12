@@ -14,7 +14,7 @@ Across every scorable placement in the five showcase windows, GAPS matched 79 of
 
 On the three additional performances, GAPS matched 87 of 93 checkable positions. Astra fixed four and spoiled one, for 90 matches. Neon fixed four and spoiled none, for 91. Neon also removed two output pitches unmatched to the timed arrangement. All of those changes in score came from Thu Le’s recording. On Sanel Redzic and Damien Kelly, the primary exports tied the starting tab. The sample supports further testing or a user-selected review of a short disputed passage. It is insufficient evidence to charge every custom upload for a full-song review.
 
-[Nocturne comparison](https://tabs.salmas.kim/gaps/?song=gIrNZxDOYUY&tab=neonEdit) · [I’ll Be Home ending](https://tabs.salmas.kim/gaps/?song=4fuF9uU26X8&tab=astraEdit&t=87) · [Have Yourself chord](https://tabs.salmas.kim/gaps/?song=janKkHWiP38&tab=neonEdit&t=81)
+[Nocturne comparison](https://youtubetoguitartabs.com/gaps/?song=gIrNZxDOYUY&tab=neonEdit) · [I’ll Be Home ending](https://youtubetoguitartabs.com/gaps/?song=4fuF9uU26X8&tab=astraEdit&t=87) · [Have Yourself chord](https://youtubetoguitartabs.com/gaps/?song=janKkHWiP38&tab=neonEdit&t=81)
 
 ## Documented passages on the original recordings
 

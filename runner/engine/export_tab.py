@@ -10,17 +10,27 @@ def write_outputs(folder, title, artist, url, events, tuning, capo, frets):
     lines = [title, artist, url, "Tuning, low to high: " + " ".join(reversed(labels)),
              f"Capo: {capo}; fret numbers are relative to the capo.",
              "Times are seconds from the start of the source. Stacked numbers sound together.", ""]
+    if any("harmonic_touch_fret" in n for event in events for n in event["notes"]):
+        lines.insert(-1, "Artificial harmonics: 7<19> means hold fret 7 and touch fret 19 as you pluck.")
+    if any("slide_to_fret" in n for event in events for n in event["notes"]):
+        lines.insert(-1, "A slash after a fret means slide up to the next note on that string.")
+    def label_for(note):
+        touch = note.get("harmonic_touch_fret")
+        if touch:
+            return f"{note['fret']}<{touch}>"
+        return str(note["fret"]) + ("/" if note.get("slide_to_fret") else "")
+
     for start in range(0, len(events), 12):
         block = events[start:start+12]
         times = [f"{e['time']:.2f}" for e in block]
         lines.append("sec  " + " ".join(times))
         for string, label in enumerate(labels, 1):
-            values = [next((str(n["fret"]) for n in e["notes"] if n["string"] == string), "-") for e in block]
+            values = [next((label_for(n) for n in e["notes"] if n["string"] == string), "-") for e in block]
             lines.append(f"{label:3} |" + "".join(v.ljust(len(t)+1, "-") for t,v in zip(times,values)) + "|")
         lines.append("")
     (folder/"tab.txt").write_text("\n".join(lines) + "\n")
     midi = pretty_midi.PrettyMIDI(resolution=960)
-    strings = [pretty_midi.Instrument(25, name=f"Guitar string {i}") for i in range(1,7)]
+    strings = [pretty_midi.Instrument(25, name=f"Guitar string {i}") for i in range(1,len(tuning)+1)]
     for e in events:
         for n in e["notes"]:
             strings[n["string"]-1].notes.append(pretty_midi.Note(n["velocity"], n["pitch"], n["start"], n["end"]))
@@ -79,7 +89,15 @@ def write_gp5(path, title, artist, url, events, tuning, capo, frets):
                            status=gp.BeatStatus.normal if ringing else gp.BeatStatus.rest)
             for s, (n, _) in sorted(ringing.items()):
                 kind = gp.NoteType.normal if slot == a and s in new else gp.NoteType.tie
-                beat.notes.append(gp.Note(beat, string=s, value=n["fret"], velocity=n["velocity"], type=kind))
+                note = gp.Note(beat, string=s, value=n["fret"], velocity=n["velocity"], type=kind)
+                if kind == gp.NoteType.normal and "harmonic_touch_fret" in n:
+                    if n["harmonic_touch_fret"] != n["fret"] + 12 or n["pitch"] != tuning[s-1] + n["fret"] + 12:
+                        raise ValueError("Expected octave artificial harmonic")
+                    note.effect.harmonic = gp.ArtificialHarmonic(gp.PitchClass(n["pitch"] % 12), gp.Octave.ottava)
+                    beat.text = f"Touch {n['harmonic_touch_fret']} (R.H.)"
+                if kind == gp.NoteType.normal and n.get("slide_to_fret"):
+                    note.effect.slides = [gp.SlideType.legatoSlideTo]
+                beat.notes.append(note)
             voice.beats.append(beat)
             slot += units
     guitarpro.write(song, str(path), version=(5,1,0), encoding="cp1252")

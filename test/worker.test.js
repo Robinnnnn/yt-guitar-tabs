@@ -24,13 +24,15 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   let withheld = false;
   let revoked = false;
   const worker = new Miniflare(convertV4MiniflareOptions({
-    modules:await Promise.all(['index.js','../public/share.js','review.js','media.js','generation.js','library.js','runner.js','runner-release.generated.js','launch-runner.py','verify-runner-job.py','../runner/draft.py'].map(async file => ({type:file.endsWith('.py') ? 'Text' : 'ESModule', path:'worker/' + file, contents:await readFile('worker/' + file, 'utf8')}))),
+    modules:await Promise.all(['index.js','nocturne-route.js','../public/share.js','review.js','media.js','generation.js','library.js','runner.js','runner-release.generated.js','launch-runner.py','verify-runner-job.py','../runner/draft.py'].map(async file => ({type:file.endsWith('.py') ? 'Text' : 'ESModule', path:'worker/' + file, contents:await readFile('worker/' + file, 'utf8')}))),
     modulesRoot:'.', compatibilityDate:'2026-12-09',
     bindings:{SESSION_ENCRYPTION_KEY:randomBytes(32).toString('base64'),RUNNER_ORIGIN:'https://runner.example',RUNNER_SECRET:'fixture-runner'},
     d1Databases:['LIBRARY'], r2Buckets:['ARTIFACTS'],
     durableObjects:{SESSIONS:{className:'TabSession', useSQLite:true}},
     serviceBindings:{ASSETS:async req => {
       const path = new URL(req.url).pathname;
+      if (path === '/') return new Response('<title>Classic</title>');
+      if (path === '/nocturne/') return new Response('Nocturne');
       if (assets.has(path)) return json(assets.get(path));
       if (path.endsWith('.jpg')) return new Response(new Uint8Array([255,216,255,217]));
       return new Response(null, {status:404});
@@ -87,6 +89,23 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   t.after(() => worker.dispose());
   const request = (path, cookie, options = {}) => worker.dispatchFetch(origin + path, {
     redirect:'manual', ...options, headers:{...(cookie && {cookie}), ...options.headers},
+  });
+  await t.test('Nocturne aliases redirect once and preserve the player query', async () => {
+    assert.equal((await request('/')).status, 200);
+    const song = assets.get('/data/songs.json')[0];
+    song.syntheticDemo = true;
+    assert.equal((await request('/')).headers.get('location'), '/nocturne/');
+    for (const path of ['/?view=classic', '/?song=practice001', '/?add=1&from=nocturne', '/?job=fixture']) {
+      assert.equal((await request(path)).status, 200);
+    }
+    delete song.syntheticDemo;
+    for (const path of ['/Nocturne?', '/Nocturne/?', '/nocturne?', '/%5CNocturne?', '/?view=nocturne&']) {
+      const response = await request(path + 'glow=echo');
+      assert.equal(response.status, 303);
+      assert.equal(response.headers.get('location'), '/nocturne/?glow=echo');
+    }
+    assert.equal(await (await request('/nocturne/?glow=echo')).text(), 'Nocturne');
+    assert.equal((await request('/Nocturne/missing')).status, 404);
   });
   const duration = await request('/api/video-duration?id=' + songId);
   assert.equal(duration.status, 200);
@@ -195,6 +214,10 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   assert.equal(temporary.scope,'session');
   assert.equal(temporary.jobs[0].id,newId);
   assert.equal(temporary.jobs[0].secondaryBudgetUsd,0);
+  const astra = {...budgeted, requestId:crypto.randomUUID(), reviewEngine:'astra', primaryReviewEnabled:true};
+  assert.equal((await create(alice,astra)).status,202);
+  const sessionJobs = (await (await request('/api/library',alice)).json()).jobs;
+  assert.equal(sessionJobs.find(job => job.id === astra.requestId).reviewEngine,'astra');
   async function login(code) {
     const start = await request('/auth/openrouter/start');
     const consent = new URL(start.headers.get('location'));

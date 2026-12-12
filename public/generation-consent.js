@@ -1,36 +1,18 @@
+import {plannedInput} from './generation-plan.js';
+import { checkoutPath } from './nocturne/checkout.js';
+import {blockPrice, highRate, priceRange, projection} from './generation-pricing.js';
 import {formatTime, stageTimes, totalTime} from './generation-time.js';
 import {formatClock} from './transport.js';
-import {grantExpiry, remainingCredit, observeConnection} from './connection.js';
+import {grantExpiry, hasLibraryAccount, remainingCredit, observeConnection} from './connection.js';
 
 const byId = id => document.getElementById(id);
-// Illustrative USD rates. Calibrate these from your deployment's receipts.
-const lowRate = .00009;
-const highRate = .00090;
 const durations = new Map();
 const dollars = value => '$' + value.toFixed(2);
-function secondsFor(input) {
+// Match the full-track limit in runner/media.py. Previews can come from longer videos.
+const maxFullSeconds = 20 * 60;
+function secondsFor(input, duration = durations.get(input.videoId)) {
   if (Number.isFinite(input.segmentSeconds) && input.segmentSeconds > 0) return input.segmentSeconds;
-  const duration = durations.get(input.videoId);
   return input.mode === 'preview' ? Math.min(15, duration ? Math.max(0,duration-input.startSeconds) : 15) : duration;
-}
-
-function projection(seconds, input) {
-  return input.primaryReviewEnabled === false ? {low:0,high:0} : roundedRange(lowRate * seconds, highRate * seconds);
-}
-
-function roundedRange(low, high) {
-  function boundary(value, round) {
-    const scale = value > 0 && value < 0.01 ? 1000 : 100;
-    return round(Number((value * scale).toFixed(8))) / scale;
-  }
-  return {low:boundary(low, Math.floor), high:boundary(high, Math.ceil)};
-}
-
-function priceRange({low,high}, unit = '', precision) {
-  if (low === 0 && high === 0) return '$0.00';
-  const format = value => value.toFixed(precision ?? (Math.round(value * 1000) % 10 ? 3 : 2));
-  const from = format(low), to = format(high);
-  return '$' + (from === to ? from : from + '–$' + to) + unit;
 }
 
 export function allowanceFor(input) {
@@ -39,18 +21,40 @@ export function allowanceFor(input) {
   if (input.resumeReviews) {
     const {reviewed, total} = input.reviewCoverage || {};
     const primaryLeft = Number.isInteger(reviewed) && total > 0 ? Math.max(0, 1 - reviewed / total) : 1;
-    projected = (seconds ?? 60) * highRate * primaryLeft;
+    projected = input.reviewEngine === 'astra'
+      ? (Number.isInteger(total) && total > 0 ? total / 2 * blockPrice.high : projection(seconds ?? 60, input).high) * primaryLeft
+      : (seconds ?? 60) * highRate * primaryLeft;
   } else {
-    projected = seconds ? projection(seconds,input).high : null;
+    projected = input.reviewEngine === 'astra' ? projection(seconds ?? 60,input).high
+      : seconds ? projection(seconds,input).high : null;
   }
   return {projected, requested:Math.max(.25, Math.ceil((projected || 0) * 4) / 4)};
 }
 
-export function previewPastEnd(input) {
-  return input.mode === 'preview' && input.startSeconds >= (durations.get(input.videoId) ?? Infinity);
+export function previewPastEnd(input, duration = durations.get(input.videoId)) {
+  return input.mode === 'preview' && input.startSeconds >= (duration ?? Infinity);
 }
 
-export function mountEstimate(signal, readInput, selectedMode, songs = []) {
+export function fullTooLong(input, duration = durations.get(input.videoId)) {
+  return input.mode === 'full' && duration > maxFullSeconds;
+}
+
+export function generationQuote(input, durationSeconds, catalog = false) {
+  const duration = Number.isFinite(durationSeconds) && durationSeconds > 0 ? durationSeconds : null;
+  const preview = input.mode === 'preview';
+  const start = preview ? input.startSeconds : 0;
+  const seconds = secondsFor(input, duration) ?? undefined;
+  const error = previewPastEnd(input, duration) ? 'Past video end'
+    : fullTooLong(input, duration) ? '20 min maximum' : '';
+  if (error) return {span:'', cost:'', time:'', error, seconds};
+  const span = seconds ? formatClock(start) + '–' + formatClock(Math.max(start + 1, Math.round(start + seconds))) : 'From 0:00';
+  const cost = priceRange(projection(seconds ?? 60, input), seconds ? '' : '/min');
+  const stages = seconds && stageTimes({seconds, preview, catalog, reviewEngine:input.reviewEngine});
+  const time = stages ? formatTime(totalTime(stages, input.primaryReviewEnabled !== false)) : '';
+  return {span, cost, time, error, seconds};
+}
+
+export function mountEstimate(signal, readInput, selectedMode, songs = [], selection = () => ({primary:true})) {
   for (const song of songs) {
     if (Number.isFinite(song.durationSeconds) && song.durationSeconds > 0) durations.set(song.id, song.durationSeconds);
   }
@@ -66,46 +70,40 @@ export function mountEstimate(signal, readInput, selectedMode, songs = []) {
       try { preview = readInput('preview'); } catch { /* A malformed timestamp affects only the preview. */ }
     }
     const seconds = durations.get(full?.videoId);
-    const fullCost = full && projection(seconds || 60, full);
-    const unit = seconds ? '' : '/min';
-    const length = preview ? (seconds ? Math.min(15, Math.max(0, seconds - preview.startSeconds)) : 15) : 0;
-    const previewCost = length > 0 && projection(length, preview);
-    const fullEstimate = fullCost ? priceRange(fullCost, unit) : '';
-    const previewEstimate = previewCost ? priceRange(previewCost,'',3) : '';
-    const localCost = full && projection(seconds || 60, {...full, primaryReviewEnabled:true});
-    const costs = localCost ? {videoId:full.videoId, gemini:priceRange(localCost,unit),
-      period:seconds ? 'Full track' : 'Per minute'} : {};
-    document.dispatchEvent(new CustomEvent('tab-estimates', {detail:costs}));
-    byId('local-estimate').textContent = costs.gemini ? 'Est. ' + costs.gemini : '';
-    byId('remote-estimate').textContent = fullEstimate ? 'Est. ' + fullEstimate : '';
-    for (const [mode, input, lengthSeconds] of [['preview', preview, length], ['full', full, seconds]]) {
-      const times = input && lengthSeconds > 0 && stageTimes({
-        seconds:lengthSeconds, preview:mode === 'preview', catalog:songs.some(song => song.id === input.videoId),
-      });
-      byId('total-' + mode + '-time').textContent = times
-        ? formatTime(totalTime(times, input.primaryReviewEnabled)) : '';
+    const catalog = songs.some(song => song.id === full?.videoId);
+    const selected = selectedMode();
+    const plan = selection();
+    const sample = mode => plannedInput({mode, startSeconds:0}, plan);
+    const quotes = {
+      full:generationQuote(full || sample('full'), seconds, catalog),
+      preview:full && !preview ? {error:'Invalid timestamp'}
+        : generationQuote(preview || sample('preview'), seconds, catalog),
+    };
+    for (const [mode, quote] of Object.entries(quotes)) {
+      byId(mode + '-span').textContent = quote.error || quote.span;
+      byId('total-' + mode + '-time').textContent = quote.time || '';
+      byId('estimate-' + mode).textContent = quote.cost || '—';
     }
-    const renewal = [];
-    for (const [id,input,estimate] of [['preview',preview,previewEstimate], ['full',full,fullEstimate]]) {
-      byId('estimate-' + id).textContent = estimate || '—';
-      if (connected && estimate && input.primaryReviewEnabled !== false && !grantDecision(input,remainingCredit() ?? Infinity).fits) {
-        renewal.push(id === 'full' ? 'full track' : 'preview');
-      }
-    }
+    byId('checkout-billing').textContent = plan.primary
+      ? 'Estimated time and OpenRouter cost for both passes.'
+      : 'Audio-only tabs use no paid model calls.';
+    const input = selected === 'full' ? full : preview;
+    const quote = quotes[selected];
+    const renewal = connected && input && quote.cost && input.primaryReviewEnabled !== false
+      && !grantDecision(input,remainingCredit() ?? Infinity).fits;
     const notice = byId('remote-limit-note');
-    notice.hidden = !renewal.length;
-    notice.textContent = renewal.length ? 'OpenRouter will offer a new spending limit for ' + renewal.join(' and ') + '.' : '';
-    if (preview && previewPastEnd(preview)) byId('estimate-preview').textContent = 'Past video end';
+    notice.hidden = !renewal;
+    notice.textContent = renewal ? 'OpenRouter will offer a new spending limit for this ' + (selected === 'full' ? 'track.' : 'preview.') : '';
 
-    const isFull = selectedMode() === 'full';
-    const estimate = isFull ? fullEstimate : previewEstimate;
-    byId('signin-estimate-label').textContent = isFull ? 'Full track estimate' : 'Preview estimate';
-    const span = isFull
-      ? (seconds ? '0:00–' + formatClock(seconds) : 'From 0:00')
-      : (preview ? formatClock(preview.startSeconds) + '–' + formatClock(preview.startSeconds + length) : '');
-    byId('signin-span').textContent = span;
-    byId('signin-estimate-amount').textContent = estimate || '';
-    byId('signin-estimate').hidden = !estimate;
+    const estimate = byId('signin-estimate');
+    // A duration lookup can finish during consent. Keep the visible estimate
+    // paired with the allowance that was calculated when the dialog opened.
+    if (!byId('signin-dialog').open) {
+      byId('signin-estimate-label').textContent = selected === 'full' ? 'Full track estimate' : 'Preview estimate';
+      byId('signin-span').textContent = quote.span || '';
+      byId('signin-estimate-amount').textContent = quote.cost || '';
+      estimate.hidden = !input || !quote.cost;
+    }
     return full?.videoId;
   }
   observeConnection(value => { connected = value; paint(); },signal);
@@ -142,32 +140,72 @@ function grantDecision(input, remaining) {
   const full = input.mode === 'full';
   const expiration = full ? '1-day' : '1-hour';
   const validity = full ? '24 hours' : 'one hour';
-  // Include serial visual calls and primary detection in the lifetime check.
   const seconds = secondsFor(input) ?? 60;
-  const needed = full ? Math.min(23 * 3600, Math.max(900, 2 * seconds)) : 180;
+  const stages = stageTimes({seconds, preview:!full, reviewEngine:input.reviewEngine});
+  const [, estimatedHigh] = totalTime(stages, true);
+  const needed = input.reviewEngine === 'astra' ? Math.min(23 * 3600, estimatedHigh + 120)
+    : full ? Math.min(23 * 3600, Math.max(900, 2 * seconds)) : 180;
   const until = grantExpiry();
   const short = Number.isFinite(until) && until - Date.now() < needed * 1000;
   return {renewal, short, requested, expiration, validity, fits:renewal && remaining >= (projected ?? requested) && !short};
 }
 
-export async function chooseGrant(input, remaining, signal, returnTo) {
+// An existing key may cover the whole estimate. Still require a distinct
+// confirmation that starts the job, just as when returning from OAuth.
+async function confirmPaid(input, signal) {
+  const title = byId('signin-title');
+  const description = byId('signin-description');
+  const submit = byId('signin-confirm');
+  const saved = [title.textContent, description.textContent, submit.textContent];
+  const full = input.mode === 'full';
+  const duration = secondsFor(input);
+  title.textContent = full ? 'Transcribe full track?' : 'Transcribe preview?';
+  description.textContent = (full && !duration
+    ? 'The duration is unknown. The price shown is per minute for the entire track. ' : '')
+    + 'Astra will use your existing OpenRouter credits. The final cost depends on the recording.';
+  submit.textContent = full ? 'Start full track' : 'Start preview';
+  try {
+    if (!await confirmOpenRouter(signal)) return 'cancel';
+    if (full && duration !== secondsFor(input)) {
+      throw new Error('The video length is now available. Review the updated full-track estimate.');
+    }
+    return 'existing';
+  } finally {
+    [title.textContent, description.textContent, submit.textContent] = saved;
+  }
+}
+
+export async function chooseGrant(input, remaining, signal, returnTo, confirmStart = false) {
   const {renewal,short,requested,expiration,validity,fits} = grantDecision(input,remaining);
-  if (fits) return 'existing';
+  if (fits) return confirmStart ? confirmPaid(input, signal) : 'existing';
   const title = byId('signin-title');
   const previousTitle = title.textContent;
-  if (renewal) title.textContent = 'OpenRouter allowance';
+  if (renewal || hasLibraryAccount()) title.textContent = 'OpenRouter spending limit';
   const detail = byId('signin-grant');
   detail.hidden = false;
-  const usage = 'Gemini Decisions 1 checks the video against the mapped fingerings.';
-  detail.textContent = renewal
-    ? (Number.isFinite(remaining) ? dollars(remaining) + ' remaining. ' : '') + (short ? 'The current grant may expire mid-track. ' : '') + 'Continue with it or approve ' + dollars(requested) + ' for ' + validity + ' on OpenRouter. ' + usage
-    : 'You’ll approve a ' + dollars(requested) + ' spending limit for ' + validity + ' on OpenRouter. ' + usage;
+  const estimate = byId('signin-estimate');
+  const estimateHidden = estimate.hidden;
+  const accuracy = byId('accuracy-note');
+  const accuracyText = accuracy.textContent;
+  if (input.resumeReviews || input.reviewEngine !== 'astra') estimate.hidden = true;
+  if (input.reviewEngine !== 'astra') accuracy.textContent = 'A clear view of the fretboard helps Gemini check the fingerings.';
+  const usage = input.reviewEngine === 'astra'
+    ? 'GPT-6.3 Astra uses credits to check and revise the tab.'
+    : 'Gemini Decisions 1 uses credits to check fingerings.';
+  const provisional = input.reviewEngine === 'astra' && input.mode === 'full' && !input.resumeReviews && !secondsFor(input)
+    ? 'The duration is unknown. This limit covers an estimated minute. Longer tracks may need a higher limit. ' : '';
+  const approve = 'Approve a ' + dollars(requested) + ' spending limit for ' + validity + ' on OpenRouter. ';
+  detail.textContent = (renewal && Number.isFinite(remaining) ? dollars(remaining) + ' remaining. ' : '')
+    + (short ? 'The current limit may expire before the review finishes. ' : '') + provisional + approve + usage;
   const existing = byId('signin-existing');
   existing.hidden = !renewal || remaining <= 0;
   const dialog = byId('signin-dialog');
   const description = byId('signin-description');
   const saved = description.textContent;
-  if (renewal) description.textContent = 'If your allowance runs out, your score and completed reviews are saved.';
+  description.textContent = renewal
+    ? 'If your allowance runs out, your score and completed reviews are saved.'
+    : input.resumeReviews ? 'After you approve a spending limit, you’ll return here to resume the review.'
+      : 'After you approve a spending limit, you’ll return here to start the transcription.';
   let answer;
   try {
     await confirmOpenRouter(signal);
@@ -176,11 +214,13 @@ export async function chooseGrant(input, remaining, signal, returnTo) {
     title.textContent = previousTitle;
     description.textContent = saved;
     detail.hidden = true;
+    estimate.hidden = estimateHidden;
+    accuracy.textContent = accuracyText;
     existing.hidden = true;
   }
   if (signal.aborted) return 'cancel';
   if (answer === 'continue') {
-    location.assign('/auth/openrouter/start?' + new URLSearchParams({returnTo, limit:requested.toFixed(2), expiration}));
+    location.assign('/auth/openrouter/start?' + new URLSearchParams({returnTo:checkoutPath(returnTo), limit:requested.toFixed(2), expiration}));
     return 'redirect';
   }
   return answer;
@@ -208,13 +248,13 @@ export async function signInForLibrary(returnTo, signal = new AbortController().
   const oldText = description.textContent;
   const estimate = byId('signin-estimate');
   const hidden = estimate.hidden;
-  description.textContent = audioOnly ? 'Sign in to save this transcription to your library. Your selected steps make no paid model calls.' : 'You’ll be redirected to OpenRouter to open the tabs saved to your account.';
+  description.textContent = audioOnly ? 'Sign in to save your tab. OpenRouter may ask for a spending limit. Audio-only transcription makes no paid model calls.' : 'OpenRouter may ask you to approve a spending limit. Signing in to see your saved tabs won’t start a transcription.';
   estimate.hidden = true;
   byId('accuracy-note').hidden = true;
   const confirmed = await confirmOpenRouter(signal);
   description.textContent = oldText;
   estimate.hidden = hidden;
   byId('accuracy-note').hidden = false;
-  if (confirmed) location.assign('/auth/openrouter/start?' + new URLSearchParams({returnTo}));
+  if (confirmed) location.assign('/auth/openrouter/start?' + new URLSearchParams({returnTo:checkoutPath(returnTo)}));
   return confirmed;
 }

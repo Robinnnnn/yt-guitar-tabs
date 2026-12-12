@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <title>Nocturne</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="./player.css" />
+    <link rel="stylesheet" href="./song-menu.css" />
+    <link rel="stylesheet" href="./details.css" />
+    <script type="module" src="./player.js"></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <defs>
+        <symbol id="triangle" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M5 2v20l17-10Z" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M4 3h6v18H4zM14 3h6v18h-6z" />
+        </symbol>
+
+        <path id="skip-arc" d="M14 4.5a10.5 10.5 0 1 1-9.4 5.8M17.7 1.5l-4 3 4 3" />
+        <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6" /></symbol>
+        <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+        <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+        <symbol id="youtube" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 4.5C3 4.5 1 4.5 1 12s2 7.5 11 7.5S23 19.5 23 12 21 4.5 12 4.5ZM10 8.5v7l6-3.5Z"/>
+        </symbol>
+        <symbol id="instagram" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/>
+          <circle cx="17.5" cy="6.5" r="1.2" stroke="none" fill="currentColor"/>
+        </symbol>
+        <symbol id="spotify" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M5.5 9q6.8-2.3 13 1M6.5 12.4q5.6-1.9 11 .9M7.5 15.7q4.5-1.4 9 .7"/>
+        </symbol>
+        <symbol id="facebook" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M10 22v-9H7V9.5h3V7c0-3.3 1.8-5 5-5l3 .2v3.3h-2c-1.5 0-2 .7-2 2v2h4l-.6 3.5H14v9Z"/>
+        </symbol>
+        <symbol id="tiktok" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M13 2h3.5A5.5 5.5 0 0 0 22 7.5V11q-3.1 0-5.5-1.9v6.3A6.6 6.6 0 1 1 11 8.9v3.6a3.1 3.1 0 1 0 2 2.9Z"/>
+        </symbol>
+      </defs>
+    </svg>
+    <main id="stage">
+      <section id="phone">
+        <div id="view" aria-busy="true">
+          <header id="title" class="song-nav">
+            <h1>
+              <button id="song" type="button" aria-controls="song-list" aria-expanded="false" disabled>
+                <span class="song-name" id="track">Nocturne</span>
+                <span id="artist"></span>
+              </button>
+            </h1>
+            <ul id="song-list" aria-label="Songs" hidden></ul>
+          </header>
+          <div id="movie" role="button" tabindex="0" aria-label="Play or pause performance">
+            <video playsinline preload="metadata" id="film" aria-label="Guitar performance"></video>
+            <canvas id="scrub-frame" aria-hidden="true" hidden></canvas>
+          </div>
+          <button id="show-details" type="button" aria-haspopup="dialog" aria-controls="details" aria-expanded="false" hidden>
+            <span class="center">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+              Song details
+            </span>
+          </button>
+          <div id="top">
+            <button
+              id="prefs"
+              aria-controls="settings"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-label="Settings"
+              class="center"
+            >
+              <svg viewBox="0 0 24 24">
+                <path d="M2 7h3m5 0h12M2 17h12m5 0h3" />
+                <circle cx="7.5" cy="7" r="2.5" />
+                <circle cx="16.5" cy="17" r="2.5" />
+              </svg>
+            </button>
+            <button id="lighting" aria-label="Next lighting effect" type="button" disabled></button>
+            <button id="enlarge" class="center" aria-label="Toggle full screen">
+              <svg><use href="#expand" /></svg>
+            </button>
+          </div>
+          <canvas
+            id="notes" inert
+            aria-label="Synchronized guitar tablature"
+            aria-describedby="gesture-hint"
+          ></canvas>
+          <div id="transport" inert>
+            <div>
+              <input
+                aria-label="Song position"
+                id="seek"
+                type="range"
+                min="0"
+                max="1"
+                step="0.001"
+                value="0"
+              />
+              <div class="line" id="times">
+                <span id="now">0:00</span>
+                <span id="gesture-hint">Tap a note or swipe along the score</span>
+                <button id="enable-scrub" hidden>Tap for scrub audio</button>
+                <span id="duration">0:00</span>
+              </div>
+            </div>
+            <div id="row">
+              <button id="rate" aria-label="Playback speed">1×</button>
+              <button id="back" class="skip" aria-label="Back 3 seconds">
+                <svg viewBox="0 0 28 28" aria-hidden="true"><use href="#skip-arc" /><text x="14" y="19.5">3</text></svg>
+              </button>
+              <button id="play" aria-label="Play">
+                <svg><use href="#triangle" /></svg>
+              </button>
+              <button id="forward" class="skip" aria-label="Forward 3 seconds">
+                <svg viewBox="0 0 28 28" aria-hidden="true">
+                  <use href="#skip-arc" transform="translate(28 0) scale(-1 1)" /><text x="14" y="19.5">3</text>
+                </svg>
+              </button>
+              <button class="center" id="sound" aria-pressed="false" aria-label="Mute audio">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 9h4l5-4v14l-5-4H3z" />
+                  <path class="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14" />
+                  <path class="muted" d="M16 10l5 5m0-5-5 5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="alert" role="status" hidden></div>
+          <dialog id="details" aria-labelledby="details-song">
+            <div class="sheet">
+              <header class="line">
+                <h2>
+                  <a id="details-video" target="_blank" rel="noopener noreferrer">
+                    <span id="details-song"></span><svg aria-hidden="true"><use href="#external"/></svg>
+                  </a>
+                </h2>
+                <button id="close-details" class="center" type="button" aria-label="Close song details" autofocus>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+                </button>
+              </header>
+              <div class="line artist-row">
+                <span id="details-artist"></span>
+                <nav aria-label="Artist profiles">
+                  <span id="artist-profiles"></span>
+                  <button type="button" id="more-profiles" class="center" aria-label="More artist links" aria-expanded="false" aria-controls="artist-links" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>
+                    </svg>
+                  </button>
+                </nav>
+              </div>
+              <nav id="artist-links" aria-label="More artist links" hidden></nav>
+              <a id="artist-tab" class="line" target="_blank" rel="noopener noreferrer" hidden>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.4a5.6 5.6 0 0 1 8-8l.4.5.4-.5a5.6 5.6 0 0 1 8 8Z"/></svg>
+                  Support the artist
+                </span>
+                <span>Official tab <svg aria-hidden="true"><use href="#external"/></svg></span>
+              </a>
+              <nav id="score-downloads" aria-label="Download generated tabs">
+                <a data-file="tab.txt" download><svg aria-hidden="true"><use href="#download"/></svg>ASCII</a>
+                <a data-file="tab.gp5" download><svg aria-hidden="true"><use href="#download"/></svg>Guitar Pro</a>
+                <a data-file="performance.mid" download><svg aria-hidden="true"><use href="#download"/></svg>MIDI</a>
+              </nav>
+            </div>
+          </dialog>
+          <dialog id="settings" aria-labelledby="settings-title">
+            <div class="sheet">
+              <header>
+                <h2 id="settings-title">Settings</h2>
+                <button aria-label="Close settings" id="close" class="center">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+                </button>
+              </header>
+              <fieldset id="colors">
+                <legend>Color</legend>
+                <div>
+                  <label><input type="radio" name="color" value="palette" checked />Palette</label>
+                  <label><input type="radio" name="color" value="pink" />Pink</label>
+                  <label><input type="radio" name="color" value="ice" />Ice blue</label>
+                </div>
+              </fieldset>
+              <label class="scrub-option">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4.5-8v12M12 2v20M16.5 7v10M21 10v4"/></svg>
+                Scrub sound
+                <input type="checkbox" role="switch" id="scrub-sound" checked />
+              </label>
+              <nav id="about" aria-labelledby="about-label">
+                <h3 id="about-label">About</h3>
+                <a href="https://github.com/Robinnnnn/yt-guitar-tabs" target="_blank" rel="noopener noreferrer">
+                  GitHub <svg aria-hidden="true"><use href="#external"/></svg>
+                </a>
+                <a href="https://x.com/swaglord__420" target="_blank" rel="noopener noreferrer">
+                  Robin Kim on X <svg aria-hidden="true"><use href="#external"/></svg>
+                </a>
+              </nav>
+            </div>
+          </dialog>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

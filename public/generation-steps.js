@@ -4,13 +4,14 @@ export function canRetryJob(job) {
 
 // Older jobs can finish a review that is no longer offered on new transcriptions.
 export function reviewProgress(stage) {
-  const match = /^(Gemini Decisions? 1|GLM[ -]5\.3 Flash) · (\d+) of (\d+) (?:note groups|second reviews)$/.exec(stage);
+  const match = /^(Gemini Decisions? 1|GLM[ -]5\.3 Flash|Astra) · (\d+) of (\d+) (?:note groups|second reviews|passes)$/.exec(stage);
   if (!match) return null;
   const legacy = match[1].startsWith('GLM');
+  const astra = match[1] === 'Astra';
   const done = Number(match[2]), total = Number(match[3]);
-  return {phase:legacy ? 'Finishing previous review' : 'Checking fingerings',
-    label:legacy ? 'Previous review' : 'Gemini Decisions 1',
-    count:done + ' of ' + total + (legacy ? ' reviews' : ' note groups'),
+  return {phase:legacy ? 'Finishing previous review' : astra ? 'Reviewing the tab' : 'Checking fingerings',
+    label:legacy ? 'Previous review' : astra ? 'GPT-6.3 Astra' : 'Gemini Decisions 1',
+    count:done + ' of ' + total + (legacy ? ' reviews' : astra ? ' passes' : ' note groups'),
     done, total, metered:total > 0 && done <= total};
 }
 
@@ -32,8 +33,18 @@ export function stepStates(job, completed) {
   if (index >= 2) completed.add(1);
   if (index === 2 && !complete) completed.delete(index);
   if (complete) completed.add(index);
+  // Astra checkpoints precede each call. The final saved pass count arrives
+  // with the playable score, including when a review stopped early.
+  let reviewState;
+  if (job.status === 'ready' && job.reviewEngine === 'astra') {
+    const {reviewed, total} = job.reviewCoverage || {};
+    if (Number.isSafeInteger(total) && total > 0 && Number.isSafeInteger(reviewed) && reviewed >= 0 && reviewed <= total) {
+      reviewState = reviewed === total ? 'complete' : 'incomplete';
+    }
+  }
   return Array.from({length:4}, (_, i) => {
     if (i === 2 && job.primaryReviewEnabled === false) return 'skipped';
+    if (i === 2 && reviewState) return reviewState;
     return i === index ? 'current' : completed.has(i) ? 'complete' : 'unconfirmed';
   });
 }

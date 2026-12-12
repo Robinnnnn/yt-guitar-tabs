@@ -1,4 +1,4 @@
-function mountPicker(trigger, list, entries, choose, currentType, onOpen) {
+export function mountPicker(trigger, list, entries, choose, currentType, onOpen, heightFraction = 0.65) {
   const group = list.parentElement;
   const buttons = new Map();
   let current;
@@ -25,7 +25,15 @@ function mountPicker(trigger, list, entries, choose, currentType, onOpen) {
       }
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = entry.title;
+      if (entry.glow) button.dataset.glow = entry.glow;
+      if (entry.poster) {
+        const image = document.createElement('img');
+        image.alt = '';
+        image.loading = 'lazy';
+        image.src = entry.poster;
+        button.append(image);
+      }
+      button.append(entry.title);
       if (entry.value === current) button.setAttribute('aria-current', currentType);
       if (entry.detail) {
         const detail = document.createElement('small');
@@ -56,7 +64,7 @@ function mountPicker(trigger, list, entries, choose, currentType, onOpen) {
     const stickyNav = trigger.closest('.song-nav') ? 0 : document.querySelector('.song-nav').getBoundingClientRect().bottom;
     const above = trigger.getBoundingClientRect().top - Math.max(0, stickyNav) - 8;
     if (list.scrollHeight > below && above > below) list.classList.add('opens-above');
-    list.style.maxHeight = Math.min(innerHeight * 0.65, Math.max(48, list.classList.contains('opens-above') ? above : below)) + 'px';
+    list.style.maxHeight = Math.min(innerHeight * heightFraction, Math.max(48, list.classList.contains('opens-above') ? above : below)) + 'px';
   }
 
   populate();
@@ -99,23 +107,28 @@ function mountPicker(trigger, list, entries, choose, currentType, onOpen) {
   return {setCurrent, close:() => setOpen(false), open:() => setOpen(true), refresh:() => { if (!list.hidden) { populate(); setOpen(true); } }};
 }
 
+export async function libraryEntries() {
+  const response = await fetch('/api/library', {cache:'no-store'});
+  if (!response.ok) throw new Error('Library unavailable');
+  const {scope, jobs} = await response.json();
+  const visible = scope === 'signed-out' ? [] : jobs.filter(job => ['queued','processing','ready'].includes(job.status));
+  return visible.length ? [
+    {title:scope === 'account' ? 'Your tabs' : 'Saved for this session', divider:true},
+    ...visible.map(job => ({value:'/?job=' + encodeURIComponent(job.id), title:job.title || 'Your transcription',
+      detail:job.status === 'queued' ? 'Queued' : job.status === 'processing' ? 'Transcribing…'
+        : job.mode === 'full' ? 'Full track' : '15-second preview'}))
+  ] : [];
+}
+
 export function mountSongPicker(songs, navigate) {
   let section = [];
   let read = 0;
   async function refresh() {
     const turn = ++read;
     try {
-      const response = await fetch('/api/library', {cache:'no-store'});
-      if (!response.ok) throw new Error('Library unavailable');
-      const {scope, jobs} = await response.json();
+      const entries = await libraryEntries();
       if (turn !== read) return;
-      const visible = scope === 'signed-out' ? [] : jobs.filter(job => ['queued','processing','ready'].includes(job.status));
-      section = visible.length ? [
-        {title:scope === 'account' ? 'Your tabs' : 'Saved for this session', divider:true},
-        ...visible.map(job => ({value:'/?job=' + job.id, title:job.title || 'Your transcription',
-          detail:job.status === 'queued' ? 'Queued' : job.status === 'processing' ? 'Transcribing…'
-            : job.mode === 'full' ? 'Full track' : '15-second preview'}))
-      ] : [];
+      section = entries;
     } catch {
       // Keep the last available list. Reopening the picker fetches it again.
       return;

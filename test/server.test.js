@@ -52,6 +52,30 @@ async function setup(t, overrides = {}) {
   return {request, start, calls, expiresAt, setStatus:status => {keyStatus = status;}, advance:ms => {time += ms;}};
 }
 
+test('Nocturne links keep their query and resolve to the canonical directory', async t => {
+  const {request} = await setup(t);
+  const catalog = await (await request('/data/songs.json')).json();
+  const home = await request('/');
+  if (catalog.length === 1 && catalog[0].syntheticDemo) assert.equal(home.headers.get('location'), '/nocturne/');
+  else assert.equal(home.status, 200);
+  for (const path of ['/?view=classic', '/?add=1&from=nocturne', '/?job=fixture', '/?library=1', '/?connection=denied']) {
+    assert.equal((await request(path)).status, 200);
+  }
+  const query = '?glow=echo&next=//example.org&name=a%20b';
+  for (const path of ['/Nocturne', '/Nocturne/', '/nocturne', '/%5CNocturne', '/%5cnOCTURNE/']) {
+    const response = await request(path + query);
+    assert.equal(response.status, 303);
+    assert.equal(response.headers.get('location'), '/nocturne/' + query);
+  }
+  const share = await request('/?view=nocturne&glow=echo', null, {method:'HEAD'});
+  assert.equal(share.headers.get('location'), '/nocturne/?glow=echo');
+  const page = await request('/nocturne/' + query);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /<title>Nocturne/);
+  assert.equal((await request('/Nocturne/missing')).status, 404);
+  assert.equal((await request('/Nocturne', null, {method:'POST'})).headers.get('location'), null);
+});
+
 test('a local recheck uses the connected grant, charges once per event, and reuses its result', async t => {
   const songId = 'practice001';
   let paidCalls = 0;
@@ -157,7 +181,7 @@ test('untrusted hosts, expired states and external redirect targets cannot estab
 
 test('public assets serve video byte ranges while private and hidden paths stay inaccessible', async t => {
   const app = await setup(t);
-  for (const path of ['/','/data/songs.json','/app.js']) assert.equal((await app.request(path)).status,200);
+  for (const path of ['/index.html','/data/songs.json','/app.js']) assert.equal((await app.request(path)).status,200);
   const movie = '/media/performance.mp4';
   const range = await app.request(movie,null,{headers:{range:'bytes=0-0'}});
   assert.equal(range.status,206);
@@ -193,7 +217,7 @@ test('generated media belongs to the session that submitted the YouTube clip', a
     return getCookie(await app.request(attempt.finishPath,attempt.cookie));
   }
   const [first,second] = await Promise.all([login(),login()]);
-  const input = {requestId:crypto.randomUUID(),videoId:'GzaDORiqhhI',mode:'preview',startSeconds:8,secondaryBudgetUsd:0.015,secondaryReviewMode:'sampled'};
+  const input = {requestId:crypto.randomUUID(),videoId:'practice002',mode:'preview',startSeconds:8,secondaryBudgetUsd:0.015,secondaryReviewMode:'sampled'};
   const submit = {method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(input)};
   const path = '/api/generations/' + input.requestId;
   assert.equal((await app.request('/api/generations',first,submit)).status,202);
@@ -210,6 +234,10 @@ test('generated media belongs to the session that submitted the YouTube clip', a
   assert.equal((await app.request(path + '/performance.mp4',second)).status,404);
   assert.equal((await app.request(path + '/score.json')).status,401);
   assert.equal((await (await app.request(path,first)).json()).title,'Sample');
+  const astra = {...input, requestId:crypto.randomUUID(), reviewEngine:'astra', primaryReviewEnabled:true, secondaryBudgetUsd:0};
+  assert.equal((await app.request('/api/generations',first,{...submit,body:JSON.stringify(astra)})).status,202);
+  const jobs = (await (await app.request('/api/library',first)).json()).jobs;
+  assert.equal(jobs.find(job => job.id === astra.requestId).reviewEngine, 'astra');
 });
 
 test('public duration metadata uses only the runner and validates the returned duration', async t => {
@@ -249,11 +277,23 @@ test('share metadata distinguishes public songs and keeps private or ambiguous U
     assert.ok(html.includes('<meta property="og:title" content="' + song.title + '">'));
     assert.ok(html.includes('content="' + origin + '/share/' + song.id + '-v2.jpg"'));
     assert.ok(!html.includes('private-marker'));
-    for (const path of ['/?job=private-marker&song=' + song.id, '/?song=' + song.id + '&song=private-marker', '/']) {
+    for (const path of ['/?job=private-marker&song=' + song.id, '/?song=' + song.id + '&song=private-marker', '/index.html']) {
       const generic = await (await request(path)).text();
       assert.ok(generic.includes('<title>YouTube to Guitar Tabs</title>'));
       assert.ok(generic.includes('content="' + origin + '/share/home-v2.jpg"'));
       assert.ok(!generic.includes('private-marker'));
     }
   }
+});
+
+test('OpenRouter returns to Nocturne checkout on both sign-in and cancellation', async t => {
+  const app = await setup(t);
+  const path = '/?add=1&action=preview&from=nocturne';
+  const launch = await app.start(path);
+  const success = await app.request(launch.finishPath, launch.cookie);
+  assert.equal(success.headers.get('location'), path);
+  const retry = await app.start(path);
+  const denied = await app.request(callback + '?error=access_denied', retry.cookie);
+  assert.equal(denied.headers.get('location'), path + '&connection=denied');
+  assert.ok(app.calls.every(({url}) => !url.includes('/generations')));
 });

@@ -10,3 +10,8 @@ public/review-frames/
 public/**/*.mp4.parts/
 
 worker/runner-release.generated.js
+public/studies/astra/*.mp4
+public/nocturne/scrub.mp3
+public/nocturne/dynamics.json
+public/nocturne/strips/
+public/nocturne/previews/

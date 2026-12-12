@@ -1,6 +1,23 @@
-# Self-host remote transcription
+# Run the transcription service
 
 From the repository root, install the dependencies with `npm ci`. Use Node.js 22 or newer, npm and Python 3.
+
+## Local runner
+
+Install uv, FFmpeg, ffprobe and Deno. With the frontend built, run the following in a local shell. Both processes receive the same temporary secret. Keep the terminal open while using the player.
+
+```sh
+export RUNNER_SECRET="$(openssl rand -base64 32)"
+./runner/start &
+runner_pid=$!
+npm start
+kill "$runner_pid"
+unset RUNNER_SECRET
+```
+
+Open the [local player](http://localhost:4188/) and choose **Transcribe your own**. The first run downloads Python packages and the GAPS checkpoint. The optional Astra path also needs access to Basic Pitch model files and a user-authorized OpenRouter grant. The browser and local API use port 4188. The runner listens on loopback port 4191 by default. Keep secrets and the local job directory out of version control.
+
+## Cloudflare
 
 The example Wrangler configuration uses Cloudflare Workers, Durable Objects, Containers, D1 and a private R2 bucket. Enable these services in your account and install Docker for the initial image deployment. The Node demo server serves the frontend and uses process-local state. Use the Worker for durable account history.
 

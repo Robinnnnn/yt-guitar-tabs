@@ -1,12 +1,14 @@
 import { canRetryJob, generationRequestSignal, reviewProgress, stepStates } from './generation-steps.js';
 import { plannedInput, reviewSelection, samePlannedRequest } from './generation-plan.js';
 import { hasLibraryAccount, observeConnection, refreshConnection, remainingCredit } from './connection.js';
-import { chooseGrant, mountEstimate, previewPastEnd, signInForLibrary } from './generation-consent.js';
+import { libraryEntries } from './song-picker.js';
+import { checkoutPath } from './nocturne/checkout.js';
+import { chooseGrant, fullTooLong, mountEstimate, previewPastEnd, signInForLibrary } from './generation-consent.js';
 
 const byId = id => document.getElementById(id);
-const draftKey = 'yt-guitar-tabs/generation-draft';
-const jobsKey = 'yt-guitar-tabs/generations';
-const pendingPrefix = 'yt-guitar-tabs/pending-generation/';
+const draftKey = 'tab-session/generation-draft';
+const jobsKey = 'tab-session/generations';
+const pendingPrefix = 'tab-session/pending-generation/';
 const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
 
 function read(key) {
@@ -114,16 +116,78 @@ export function hideGenerationPage() {
   transport.inert = false;
 }
 
+function mountCheckoutAccount(signal, openLibrary) {
+  const account = byId('connection');
+  const saved = byId('saved-tabs');
+  const list = byId('saved-list');
+  const signin = byId('library-signin');
+  let revision = 0;
+  saved.open = false;
+  list.replaceChildren();
+  observeConnection(connected => {
+    signin.hidden = connected || hasLibraryAccount();
+    saved.hidden = !signin.hidden;
+    if (!signin.hidden) {
+      revision++;
+      saved.open = false;
+      list.replaceChildren();
+    } else if (openLibrary) {
+      openLibrary = false;
+      saved.open = true;
+      saved.querySelector('summary').focus();
+    }
+  }, signal);
+  signin.addEventListener('click', () => signInForLibrary('/?add=1&library=1', signal), {signal});
+  saved.addEventListener('toggle', async () => {
+    if (!saved.open) return;
+    const version = ++revision;
+    list.textContent = 'Loading tabs…';
+    try {
+      const entries = await libraryEntries();
+      if (signal.aborted || version !== revision) return;
+      const links = entries.filter(entry => entry.value).map(entry => {
+        const link = document.createElement('a');
+        link.href = checkoutPath(entry.value);
+        const detail = document.createElement('small');
+        detail.textContent = entry.detail;
+        link.append(entry.title, detail);
+        return link;
+      });
+      list.replaceChildren(...links);
+      if (!links.length) list.textContent = 'Your transcriptions will appear here.';
+    } catch {
+      if (!signal.aborted && version === revision) list.textContent = 'Could not load your tabs. Reopen to try again.';
+    }
+  }, {signal});
+  for (const menu of [account, saved]) {
+    for (const event of ['pointerdown', 'focusin']) {
+      document.addEventListener(event, e => {
+        if (!menu.contains(e.target)) menu.open = false;
+      }, {signal});
+    }
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }, {signal});
+  }
+}
+
+function checkDuration(input) {
+  if (previewPastEnd(input)) throw new Error('Choose a timestamp before the end of the video.');
+  if (fullTooLong(input)) throw new Error('Full tracks can be up to 20 minutes. Choose a preview or a shorter video.');
+}
+
 export function mountGenerationForm({signal = new AbortController().signal, navigate = navigatePage, songs = []} = {}) {
   const form = byId('generation-form');
   const url = byId('youtube-url');
   const preview = byId('generate-preview');
   const full = byId('generate-full');
-  const remote = byId('remote-dialog');
+  const legacyButton = byId('legacy-resume');
   const remoteOpen = byId('remote-open');
-  byId('remote-close').addEventListener('click', () => remote.close(), {signal});
-  signal.addEventListener('abort', () => { if (remote.open) remote.close(); }, {once:true});
-  const message = byId('generation-message');
+  const message = byId('checkout-status');
+  const linkError = byId('checkout-error');
+  message.textContent = linkError.textContent = '';
   const draft = read(draftKey) || {};
   // Older drafts kept just one ID. It may be the only record of a lost response.
   if (!draft.version && typeof draft.signature === 'string' && uuid.test(draft.requestId)
@@ -136,6 +200,14 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
   const primary = byId('plan-primary');
   let previous;
   try { previous = JSON.parse(draft.signature); } catch { /* A fresh form has no saved request. */ }
+  if (previous && reviewSelection(previous).primary && !previous.reviewEngine &&
+      uuid.test(draft.requestId) && (draft.resume || sessionStorage.getItem(pendingPrefix + draft.signature) === draft.requestId)) {
+    draft.legacy = {input:previous, requestId:draft.requestId, retry:draft.resume === true};
+  }
+  const legacy = draft.legacy;
+  legacyButton.hidden = !legacy;
+  legacyButton.textContent = legacy?.retry ? 'Resume previous Gemini transcription (uses credits)'
+    : 'Open previous Gemini transcription';
   primary.checked = (draft.reviewSelection || reviewSelection(previous || {})).primary;
   function selection() {
     return {primary:primary.checked};
@@ -144,26 +216,29 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     return plannedInput(youtubeInput(url.value, kind), selection());
   }
   const callback = new URL(location.href);
+  const fromPlayer = callback.searchParams.get('from') === 'nocturne';
+  byId('local-open').hidden = fromPlayer;
+  mountCheckoutAccount(signal, callback.searchParams.get('library') === '1');
   const requestedMode = callback.searchParams.get('action');
-  if (['preview','full'].includes(requestedMode)) {
+  const returning = ['preview','full','legacy'].includes(requestedMode);
+  if (returning) {
     callback.searchParams.delete('action');
     history.replaceState(history.state, '', callback);
-    let announced = false;
-    observeConnection(connected => {
-      if ((!connected && !hasLibraryAccount()) || announced) return;
-      announced = true;
-      byId('generation-announcement').textContent = 'OpenRouter connected. Choose a generation to start.';
-      requestAnimationFrame(() => {
-        if (signal.aborted || remote.open || document.querySelector('dialog[open]')) return;
-        remote.showModal();
-        (requestedMode === 'preview' ? preview : full).focus({preventScroll:true});
-      });
-    }, signal);
   }
-  let mode = draft.mode === 'full' ? 'full' : 'preview';
+  let mode = ['preview','full'].includes(requestedMode) ? requestedMode : draft.mode === 'full' ? 'full' : 'preview';
+  full.checked = mode === 'full';
+  preview.checked = !full.checked;
   setBusy(false);
   url.removeAttribute('aria-invalid');
+  url.setCustomValidity('');
   url.value = draft.url?.trim() ? draft.url : '';
+  url.addEventListener('keydown', event => {
+    // Enter while editing the URL should never initiate paid work.
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      remoteOpen.focus();
+    }
+  }, {signal});
   let firstClick = false;
   url.addEventListener('focus', () => {
     url.select();
@@ -182,8 +257,9 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
   form.hidden = false;
 
   function setBusy(busy) {
-    url.disabled = remoteOpen.disabled = preview.disabled = full.disabled = busy;
-    byId('local-open').disabled = busy;
+    url.disabled = remoteOpen.disabled = preview.disabled = full.disabled = legacyButton.disabled = busy;
+    byId('local-open').disabled = primary.disabled = byId('library-signin').disabled = busy;
+    form.setAttribute('aria-busy', String(busy));
   }
   function save() {
     draft.version = 2;
@@ -192,59 +268,100 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     draft.reviewSelection = selection();
     sessionStorage.setItem(draftKey, JSON.stringify(draft));
   }
+  let connected = false;
   function updateActions() {
     let resume = false;
     if (draft.resume) {
-      try {
-        resume = samePlannedRequest(draft.signature, readInput(draft.mode));
-      } catch { /* The link is still being edited. */ }
+      try { resume = samePlannedRequest(draft.signature, readInput(mode)); } catch { /* Incomplete link. */ }
     }
-    preview.querySelector('span').textContent = resume && draft.mode === 'preview' ? 'Resume preview' : '15 sec preview';
-    full.querySelector('span').textContent = resume && draft.mode === 'full' ? 'Resume full track' : 'Full track';
+    const signedIn = connected || hasLibraryAccount();
+    byId('review-summary').textContent = primary.checked
+      ? 'Check notes and fingerings against the video. Turn off for a free audio-only tab.'
+      : 'GAPS estimates notes and fingerings from the audio.' + (signedIn ? '' : ' Sign in to save the tab.');
+    const action = mode === 'full' ? 'full track' : 'preview';
+    remoteOpen.textContent = !signedIn ? 'Continue with OpenRouter'
+      : primary.checked ? 'Review ' + action + ' cost' : (resume ? 'Resume ' : 'Start ') + action;
   }
-  const refreshEstimate = mountEstimate(signal, readInput, () => mode, songs);
+  const refreshEstimate = mountEstimate(signal, readInput, () => mode, songs, selection);
   function edited() {
-    message.textContent = '';
+    mode = full.checked ? 'full' : 'preview';
+    message.textContent = linkError.textContent = '';
     url.removeAttribute('aria-invalid');
     try { save(); } catch { /* Submit reports if the draft cannot be saved. */ }
     updateActions();
     refreshEstimate();
   }
   url.addEventListener('input', edited, {signal});
-  primary.addEventListener('change', edited, {signal});
-  updateActions();
+  for (const control of [primary, preview, full]) control.addEventListener('change', edited, {signal});
+  let announced = false;
+  observeConnection(value => {
+    connected = value;
+    updateActions();
+    if (!returning || announced || (!value && !hasLibraryAccount())) return;
+    announced = true;
+    message.textContent = 'OpenRouter connected. Review your selection to continue.';
+    (requestedMode === 'legacy' && legacy ? legacyButton : remoteOpen).focus();
+  }, signal);
   refreshEstimate();
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (url.disabled) return;
-    if (!remote.open || ![preview,full].includes(event.submitter)) {
+    if (url.disabled || ![remoteOpen,legacyButton].includes(event.submitter)) return;
+    message.textContent = linkError.textContent = '';
+    if (legacy && event.submitter === legacyButton) {
+      setBusy(true);
+      let leaving = false;
       try {
-        youtubeInput(url.value, 'full');
-        message.textContent = '';
-        if (!remote.open) remote.showModal();
+        save();
+        const path = '/?job=' + legacy.requestId;
+        const result = await fetch('/api/generations/' + legacy.requestId, {cache:'no-store',signal});
+        if (result.status === 401) {
+          leaving = await signInForLibrary('/?add=1&action=legacy', signal);
+          return;
+        }
+        if (!result.ok) throw new Error(result.status === 404
+          ? 'There is no saved Gemini transcription for this request. Choose a new transcription to continue.'
+          : generationError(result.status));
+        const job = await result.json();
+        if (job.id !== legacy.requestId) throw new Error('Could not confirm the previous transcription.');
+        rememberJob(job);
+        if (legacy.retry && job.status === 'failed' && canRetryJob(job) && !job.reviewEngine) {
+          const connected = await refreshConnection();
+          if (signal.aborted) return;
+          if (connected === null) throw new Error('Could not read your OpenRouter allowance.');
+          const approved = await chooseGrant(legacy.input, connected ? remainingCredit() ?? Infinity : null, signal, '/?add=1&action=legacy');
+          if (approved !== 'existing') {
+            leaving = approved === 'redirect';
+            return;
+          }
+          const response = await fetch('/api/generations', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({...legacy.input,primaryReviewEnabled:true,requestId:legacy.requestId}),
+          });
+          if (!response.ok) throw new Error(generationError(response.status, (await response.json().catch(() => ({}))).error));
+        }
+        if (signal.aborted) return;
+        leaving = true;
+        navigate(path);
       } catch (error) {
-        message.textContent = error.message;
-        url.setAttribute('aria-invalid', 'true');
-        url.focus();
+        if (!signal.aborted) message.textContent = error instanceof TypeError ? 'Could not reach the server. Try again to open the previous transcription.' : error.message;
+      } finally {
+        if (!leaving && !signal.aborted) setBusy(false);
       }
       return;
     }
-    const button = event.submitter;
-    mode = button.value;
+    mode = full.checked ? 'full' : 'preview';
     refreshEstimate();
     let input;
     try {
       input = readInput(mode);
-      if (previewPastEnd(input)) throw new Error('Choose a timestamp before the end of the video.');
+      checkDuration(input);
     } catch (error) {
-      remote.close();
-      message.textContent = error.message;
+      linkError.textContent = error.message;
       url.setAttribute('aria-invalid', 'true');
       url.focus();
       return;
     }
-    remote.close();
     const signature = JSON.stringify(input);
     const pendingKey = pendingPrefix + signature;
     try {
@@ -277,7 +394,6 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
     }
     setBusy(true);
     let navigating = false;
-    let focusGenerate = false;
     try {
       const connected = await refreshConnection();
       if (signal?.aborted) return;
@@ -309,6 +425,7 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
         }
         if (existing.status !== 404) throw new Error(generationError(existing.status));
       }
+      checkDuration(input);
       const audioOnly = input.primaryReviewEnabled === false;
       if (audioOnly) {
         if (!connected && !hasLibraryAccount()) {
@@ -316,12 +433,14 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
           return;
         }
       } else {
-        const approved = await chooseGrant(input, connected ? remainingCredit() ?? Infinity : null, signal, '/?add=1&action=' + mode);
+        const approved = await chooseGrant(input, connected ? remainingCredit() ?? Infinity : null, signal, '/?add=1&action=' + mode, true);
         if (approved !== 'existing') {
           navigating = approved === 'redirect';
           return;
         }
       }
+      if (signal.aborted) return;
+      checkDuration(input);
       message.textContent = 'Starting transcription…';
       // The result can be lost even after the server accepts the job. Keep the ID
       // for this exact input across draft edits until a response confirms the job.
@@ -366,14 +485,14 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       }
       const grant = await chooseGrant(input, null, signal, '/?add=1&action=' + mode);
       navigating = grant === 'redirect';
-      focusGenerate = !navigating && !signal.aborted;
     } catch (error) {
       if (signal?.aborted) return;
       message.textContent = error instanceof TypeError ? 'Could not reach the server. Try again to check this request.' : error.message;
     } finally {
       if (!navigating && !signal.aborted) {
         setBusy(false);
-        if (focusGenerate) remoteOpen.focus({preventScroll:true});
+        refreshEstimate();
+        if (document.activeElement === document.body) remoteOpen.focus({preventScroll:true});
       }
     }
   }, {signal});
@@ -422,7 +541,7 @@ function renderJobProgress(job, unchangedMs = 0) {
     meter.max = review.total;
     meter.value = review.done;
   }
-  byId('job-hint').textContent = job.status === 'ready' ? ''
+  byId('job-hint').textContent = job.status === 'ready' || !job.status ? ''
     : metered && unchangedMs >= 60_000 ? 'Waiting for the next progress update.'
     : 'You can return to this tab later.';
 }
@@ -495,7 +614,7 @@ export async function waitForJob(id, {signal, navigate = navigatePage, requestDr
     return;
   }
   message.textContent = '';
-  renderJobProgress({stage:'Opening your tabs',status:'ready'});
+  renderJobProgress({stage:'Checking transcription status…'});
   const completed = new Set();
   const showSteps = job => {
     const steps = byId('job-steps');
@@ -503,10 +622,11 @@ export async function waitForJob(id, {signal, navigate = navigatePage, requestDr
     stepStates(job, completed).forEach((state, i) => {
       const step = steps.children[i];
       step.dataset.state = state;
+      if (i === 2) step.firstChild.nodeValue = job.reviewEngine === 'astra' ? 'Astra review' : 'Review';
       const label = step.firstChild.textContent;
       if (!step.lastElementChild) step.append(document.createElement('small'));
-      step.lastElementChild.textContent = state === 'skipped' ? 'Skipped' : '';
-      step.setAttribute('aria-label', label + (['complete','skipped'].includes(state) ? ', ' + state : ''));
+      step.lastElementChild.textContent = state === 'skipped' ? 'Skipped' : state === 'incomplete' ? 'Incomplete' : '';
+      step.setAttribute('aria-label', label + (['complete','incomplete','skipped'].includes(state) ? ', ' + state : ''));
       if (state === 'current') step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');
     });
@@ -573,6 +693,7 @@ export async function waitForJob(id, {signal, navigate = navigatePage, requestDr
         if (canRetryJob(job)) {
           const input = youtubeInput(url, job.mode);
           if (job.primaryReviewEnabled !== undefined) input.primaryReviewEnabled = job.primaryReviewEnabled;
+          if (job.reviewEngine) input.reviewEngine = job.reviewEngine;
           if (job.secondaryBudgetUsd !== undefined && job.secondaryBudgetUsd !== null) {
             Object.assign(input,{secondaryReviewMode:draft.reviewMode,secondaryBudgetUsd:job.secondaryBudgetUsd});
           }
@@ -610,9 +731,11 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
   }
   const button = byId('retry-reviews-button');
   const status = byId('retry-reviews-status');
-  const billing = 'Remaining checks use your OpenRouter credits.';
+  const astra = job.reviewEngine === 'astra';
+  const billing = astra ? 'Remaining Astra passes use your OpenRouter credits.' : 'Remaining checks use your OpenRouter credits.';
+  const retryLabel = astra ? 'Resume Astra review' : 'Retry video checks';
   status.textContent = billing;
-  button.textContent = 'Retry video checks';
+  button.textContent = retryLabel;
   button.disabled = false;
   let checking = false;
   box.hidden = false;
@@ -624,16 +747,16 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
         const connected = await refreshConnection();
         if (signal?.aborted) return;
         if (connected === null) throw new Error('Could not read your OpenRouter allowance.');
-        byId('signin-estimate').hidden = true;
         const grant = await chooseGrant({...job,resumeReviews:true},
           connected ? remainingCredit() ?? Infinity : null,signal,'/?job=' + job.id);
         if (grant !== 'existing') return;
-        status.textContent = 'Requesting remaining video checks…';
+        status.textContent = astra ? 'Resuming Astra review…' : 'Requesting remaining video checks…';
         // If the response is lost, the next action only reads the original job.
         checking = true;
         const response = await fetch('/api/generations', {
           method:'POST', signal, headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({requestId:job.id, videoId:job.videoId, mode:job.mode, startSeconds:job.startSeconds, resumeReviews:true}),
+          body:JSON.stringify({requestId:job.id, videoId:job.videoId, mode:job.mode, startSeconds:job.startSeconds, resumeReviews:true,
+            ...(astra ? {primaryReviewEnabled:true,reviewEngine:'astra'} : {})}),
         });
         if (!response.ok) {
           checking = response.status >= 500;
@@ -657,12 +780,12 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
         }
         if (current.status === 'failed') {
           checking = false;
-          throw new Error(current.error || 'The video checks could not finish.');
+          throw new Error(current.error || (astra ? 'Astra review could not finish.' : 'The video checks could not finish.'));
         }
         if (current.status !== 'queued' && current.status !== 'processing') throw new Error('Could not confirm the job status.');
         const review = reviewProgress(current.stage);
         status.textContent = review ? review.phase + (review.metered ? ' · ' + review.count : '')
-          : current.stage || 'Checking the remaining fingerings…';
+          : current.stage || (astra ? 'Waiting for Astra review…' : 'Checking the remaining fingerings…');
         await pollDelay(3000, signal);
       }
     } catch (error) {
@@ -670,7 +793,7 @@ export function mountReviewRetry(job, reloadReviews, {signal} = {}) {
       status.textContent = error instanceof TypeError ? 'Could not reach the server. Check again.' : error.message;
     } finally {
       if (!signal?.aborted) {
-        button.textContent = checking ? 'Check review status' : 'Retry video checks';
+        button.textContent = checking ? 'Check review status' : retryLabel;
         button.disabled = false;
       }
     }

@@ -1,3 +1,4 @@
+import { demoHome, nocturneRedirect } from './worker/nocturne-route.js';
 import {renderSharePage} from './public/share.js';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -106,10 +107,14 @@ export function createTabServer({
     if (!req.url.startsWith('/') || req.url.startsWith('//')) return json(res, 400, {error:'bad_path'});
     const url = new URL(req.url, origin);
     const {pathname} = url;
+    const destination = nocturneRedirect(url, req.method);
+    if (destination) return redirect(res, destination);
     if (['/', '/index.html'].includes(pathname) && ['GET','HEAD'].includes(req.method)) {
-      const [html, catalog] = await Promise.all([readFile(resolve(publicDir,'index.html'),'utf8'), readFile(resolve(publicDir,'data/songs.json'),'utf8')]);
+      const [html, catalogText] = await Promise.all([readFile(resolve(publicDir,'index.html'),'utf8'), readFile(resolve(publicDir,'data/songs.json'),'utf8')]);
+      const catalog = JSON.parse(catalogText);
+      if (demoHome(url, catalog)) return redirect(res, '/nocturne/');
       res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store'});
-      return res.end(req.method === 'HEAD' ? undefined : renderSharePage(html,url,JSON.parse(catalog)));
+      return res.end(req.method === 'HEAD' ? undefined : renderSharePage(html,url,catalog));
     }
     if (!/^\/(auth|api)\//.test(pathname)) {
       return files(req, res, error => {
@@ -136,7 +141,7 @@ export function createTabServer({
 
     if (pathname === '/api/library' && req.method === 'GET') {
       if (!session?.key) return json(res, 200, {scope:'signed-out', jobs:[]});
-      const jobs = [...(session.jobs || [])].reverse().map(([id, job]) => ({id, mode:job.mode, title:job.title, status:job.status, secondaryBudgetUsd:job.secondaryBudgetUsd, secondaryReviewMode:job.secondaryReviewMode ?? 'full', primaryReviewEnabled:job.primaryReviewEnabled ?? true}));
+      const jobs = [...(session.jobs || [])].reverse().map(([id, job]) => ({id, mode:job.mode, title:job.title, status:job.status, secondaryBudgetUsd:job.secondaryBudgetUsd, secondaryReviewMode:job.secondaryReviewMode ?? 'full', primaryReviewEnabled:job.primaryReviewEnabled ?? true, reviewEngine:job.reviewEngine}));
       return json(res, 200, {scope:'session', jobs});
     }
     const job = generationRoute(pathname);

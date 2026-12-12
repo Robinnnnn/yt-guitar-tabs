@@ -1,0 +1,481 @@
+@font-face{font-family:"Instrument Sans";src:url("/fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/ibm-plex-mono.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Crimson Text";src:url("/fonts/crimson-text-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face {
+  font-family:"Pixelify Sans";
+  font-weight:400 700;
+  font-display:swap;
+  src:url("/fonts/pixelify-sans-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family:"Pixelify Sans";
+  font-weight:400 700;
+  font-display:swap;
+  src:url("/fonts/pixelify-sans.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+  font: 15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  color: #fff;
+  background: #101010;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body,h1,h2,h3,p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; touch-action: manipulation; }
+button:focus-visible, input:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+[hidden] { display: none !important; }
+svg { display: block; fill: none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; width:1.4em; height:1.4em; }
+.center,.line { display:flex; align-items:center; }
+.center { justify-content:center; }
+.line { justify-content:space-between; }
+#stage { height:100dvh; display:flex; align-items:center; justify-content:center; }
+#phone { width:min(58dvh,100vw); height:96dvh; background:#050505; }
+#view {
+  --ratio: 1.333333;
+  position:relative;
+  display:grid;
+  width:100%;
+  height:100%;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows: 10.5% min(50%,calc(100cqw / var(--ratio))) minmax(0,1fr) max(94px,14%);
+  background:var(--paper, #050505);
+  align-items:center;
+  container-type:size;
+}
+/* WebKit can select the title, video and canvas together on a long scrub. */
+#view, #view :is(canvas, video, button, #times, #seek) {
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  user-select:none;
+}
+#phone { container-type:size; }
+#phone:fullscreen { width:100vw; height:100dvh; display:grid; place-items:center; }
+#phone:fullscreen #view { width:min(100vw,64dvh); }
+#title {
+  position:relative;
+  z-index:3;
+  grid-area:1 / 1;
+  height:100%;
+  pointer-events:none;
+  text-align:center;
+}
+#title h1 { height:100%; margin:0 52px; }
+#song {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  pointer-events:auto;
+  width:100%;
+  height:100%;
+  letter-spacing:inherit;
+}
+.song-name { max-width:100%; text-wrap:balance; }
+#track span { white-space:nowrap; }
+#track span::after {
+  content:'';
+  display:inline-block;
+  width:clamp(6px,.31em,9px);
+  aspect-ratio:1;
+  vertical-align:.24em;
+  margin:0 2px 0 .42em;
+  border-right:1.7px solid var(--accent,#eee);
+  border-bottom:1.7px solid var(--accent,#eee);
+  transform:rotate(45deg);
+}
+#song[aria-expanded=true] #track span::after { transform:translateY(35%) rotate(225deg); }
+/* Share the active typefaces across the title, song list and settings. */
+#view {
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",monospace;
+  --book:"Crimson Text",Georgia,serif;
+  --song-font:var(--serif);
+  --artist-font:var(--sans);
+  --song-style:italic;
+  --song-weight:400;
+  --song-spacing:-.042em;
+}
+#view[data-glow="bloom"],#view[data-title="sans"] {
+  --song-font:var(--sans);
+  --song-style:normal;
+  --song-weight:580;
+}
+#view[data-glow="strings"],#view[data-title="mono"] {
+  --song-font:var(--mono);
+  --artist-font:var(--mono);
+  --song-style:normal;
+  --song-spacing:-.055em;
+}
+#view[data-glow="snowfall"] {
+  --song-font:var(--book);
+  --song-style:normal;
+  --song-spacing:-.022em;
+}
+#view[data-glow="starlight"] {
+  --artist-font:var(--mono);
+  --accent:#ffefa6;
+  color:var(--accent);
+}
+#view[data-glow="starlight"] :is(#settings,#details,#close,#colors,.scrub-option,#colors label:has(:checked)) {
+  color:var(--accent);
+}
+#view[data-glow="starlight"] #scrub-sound:checked { background:var(--accent); }
+#view[data-glow="velvet"] { --song-font:var(--book); --artist-font:var(--book); --song-spacing:-.02em; }
+#view[data-glow="pixel"] {
+  --song-font:"Pixelify Sans",monospace;
+  --artist-font:var(--song-font);
+  --song-style:normal;
+  --song-weight:500;
+  --song-spacing:-.025em;
+}
+h1 {
+  font:var(--song-style) var(--song-weight) min(6.9cqw,4.8cqh)/1.12 var(--song-font);
+  letter-spacing:var(--song-spacing);
+}
+#artist {
+  margin-top:.65em;
+  font:550 min(2.3cqw,1.41cqh)/1.15 var(--artist-font);
+  letter-spacing:.19em;
+  text-transform:uppercase;
+}
+#view[data-glow="strings"] h1 { font-size:min(5.6cqw,4.1cqh); }
+#view[data-glow="pixel"] #artist { margin-top:.4em; font-size:min(3cqw,1.85cqh); letter-spacing:.12em; }
+#song[data-length="medium"] .song-name { font-size:.83em; }
+#song[data-length="long"] .song-name { font-size:min(.78em,3cqh); line-height:1.05; }
+#movie { position:relative; grid-area:2 / 1; width:100%; height:100%; min-height:0; overflow:hidden; cursor:pointer; }
+/* Cover the film and scrub frames with the same soft edge. */
+#movie::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(transparent 72%,var(--paper,#050505));
+}
+#scrub-frame { position:absolute; inset:0; background:#050505; }
+#film, #scrub-frame { display:block; width:100%; height:100%; object-fit:cover; filter:var(--film-filter,none); pointer-events:none; }
+#top { position:absolute; top:5.25%; left:2%; right:2%; transform:translateY(-50%); display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+#top button,#close { width:42px; height:42px; pointer-events:auto; }
+#sound svg { width:1.65em; height:1.65em; }
+#sound[aria-pressed="false"] .muted,#sound[aria-pressed="true"] .waves { display:none; }
+#enlarge { position:absolute; top:calc(100% + 2.4cqh); right:0; filter:drop-shadow(0 1px 4px #000); }
+#notes, #seek { touch-action:pinch-zoom; }
+#notes { width:100%;height:100%;min-width:0;min-height:0;grid-row:3;cursor:grab; }
+#notes.dragging {cursor:grabbing;}
+#gesture-hint { color:var(--accent,#aaa); }
+#enable-scrub { padding:3px 12px; margin:-3px 0; text-decoration:underline; text-underline-offset:3px; }
+#transport { height:100%; padding:0 6% min(1.85cqh,14px); grid-row:4; display:flex; flex-direction:column; justify-content:space-between; }
+#seek { display:block; width:100%; margin:0; background:transparent; color:inherit; accent-color:currentColor; appearance:none; -webkit-appearance:none; height:2.6cqh; cursor:pointer; }
+#seek::-webkit-slider-runnable-track { height:2px; background:linear-gradient(to right,currentColor var(--pct,0%),#555 var(--pct,0%)); }
+#seek::-moz-range-track { height:2px; background:#555; }
+#seek::-moz-range-progress { height:2px; background:currentColor; }
+#seek::-moz-range-thumb { width:10px; height:10px; border:none; background:currentColor; }
+#seek::-webkit-slider-thumb {appearance:none; -webkit-appearance:none; width:10px; height:10px; border-radius:50%; background:currentColor; margin-top:-4px;}
+#times {font-size:clamp(10px,2.7cqw,13px);color:var(--accent,#ddd);}
+#row { flex:1; display:grid; grid-template-columns:repeat(5,1fr); align-items:center; }
+#row button { display:grid; place-items:center; height:clamp(44px,6.7cqh,60px); font-size:clamp(14px,3.5cqw,18px); }
+#row #play svg {width:2.3em;height:2.3em;}
+#row .skip svg {width:1.95em;height:1.95em;}
+#row .skip text {font:600 12px -apple-system,BlinkMacSystemFont,Arial,sans-serif; text-anchor:middle; stroke:none; fill:currentColor;}
+#alert { position:absolute; left:7%;right:7%;top:31%;padding:12px; background:#171717e8;text-align:center;font-size:14px;border-radius:6px; }
+
+
+#settings {
+  width:min(100%,380px);
+  max-width:none;
+  max-height:92dvh;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:24px;
+  color:#fff;
+  background:#101012;
+  box-shadow:inset 0 1px #ffffff1c, 0 20px 60px #0008;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+#settings::backdrop { background:#0009; }
+.sheet { padding:0 22px 14px; }
+#about {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:6px;
+  font:500 14px/1.3 var(--artist-font);
+  letter-spacing:-.015em;
+}
+#about-label { margin-right:auto; font:inherit; color:#b8b8be; }
+#about a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--accent,#efeff1);
+  text-decoration:none;
+  gap:3px;
+}
+#about svg { width:15px; height:15px; }
+#view a { -webkit-touch-callout:default; }
+#about a:focus-visible { outline:2px solid white; outline-offset:2px; }
+@media (max-width:359px) {
+  #about { gap:10px; font-size:13px; }
+}
+#settings header {
+  position:relative;
+  padding:20px 42px 10px;
+  text-align:center;
+}
+#settings-title {
+  font:var(--song-style) var(--song-weight) 28px/1.1 var(--song-font);
+  letter-spacing:var(--song-spacing);
+}
+#close { position:absolute; top:50%; right:-9px; transform:translateY(-50%); color:#d1d1d4; }
+#close svg { width:20px; height:20px; }
+#colors,.scrub-option {
+  font:500 16px/1.25 var(--artist-font);
+  letter-spacing:-.015em;
+  color:#ddd;
+}
+#colors { border:0; margin:8px 0 4px; padding:0; min-width:0; }
+#colors legend { padding:0 0 10px; }
+#colors > div {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  padding:3px;
+  background:#1d1d20;
+  border-radius:14px;
+}
+#colors label {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:44px;
+  border-radius:11px;
+  cursor:pointer;
+  font-size:14px;
+  white-space:nowrap;
+  color:#babac0;
+}
+#colors label:has(:checked) {
+  color:white;
+  background:#37373c;
+  box-shadow:inset 0 0 0 1px #ffffff25,0 1px 4px #0003;
+}
+#colors label:has(:focus-visible) { outline:2px solid white; }
+#colors input {
+  appearance:none;
+  -webkit-appearance:none;
+  margin:0;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  cursor:pointer;
+  background:conic-gradient(#ff83c4,#f8dc90,#5ceed6,#77beff,#be84ff,#ff83c4);
+  box-shadow:inset 0 0 0 1px #ffffff25;
+}
+#colors input[value="pink"] { background:#ff82ba; }
+#colors input[value="ice"] { background:#91d7ff; }
+#colors input:focus-visible { outline-offset:1px; }
+.scrub-option {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:4px 0 0;
+  min-height:54px;
+  cursor:pointer;
+  user-select:none;
+}
+.scrub-option svg { width:48px; height:21px; stroke-width:1.8; }
+#scrub-sound {
+  appearance:none;
+  margin:0 0 0 auto;
+  width:44px;
+  height:26px;
+  padding:3px;
+  border:0;
+  border-radius:26px;
+  background:#45454b;
+  cursor:pointer;
+}
+#scrub-sound::before {
+  content:'';
+  display:block;
+  width:20px;
+  height:20px;
+  background:white;
+  border-radius:50%;
+}
+#scrub-sound:checked { background:white; }
+#scrub-sound:checked::before { transform:translateX(18px); background:#101012; }
+@media (prefers-reduced-motion:no-preference) {
+  #scrub-sound::before { transition:transform 140ms ease-out; }
+}
+/* The current song inherits the live sprite offset from #view.
+   Other songs use their own default glow, independent of cycle order. */
+#lighting[value="bloom"], [data-glow="bloom"]:not([aria-current]) { --mark-y:0px; }
+#lighting[value="velvet"], [data-glow="velvet"]:not([aria-current]) { --mark-y:-32px; }
+#lighting[value="strings"], [data-glow="strings"]:not([aria-current]) { --mark-y:-64px; }
+#lighting[value="glimmer"], [data-glow="glimmer"]:not([aria-current]) { --mark-y:-96px; }
+#lighting[value="starlight"], [data-glow="starlight"]:not([aria-current]) { --mark-y:-128px; }
+#lighting[value="snowfall"], [data-glow="snowfall"]:not([aria-current]) { --mark-y:-160px; }
+#lighting[value="pixel"], [data-glow="pixel"]:not([aria-current]) { --mark-y:-192px; }
+#top #lighting {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:10px;
+}
+#top #lighting::before {
+  transform:scale(.94);
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent,#ffe3ae) 35%,transparent));
+}
+#top #lighting:active::before { transform:scale(.8); }
+#lighting::before, #song-list button[data-glow]::after {
+  content:'';
+  flex:none;
+  transform:scale(.78);
+  width:48px;
+  height:32px;
+  background:url('./lighting-marks.svg') 0 var(--mark-y,0px) / 48px 224px no-repeat;
+}
+@media (hover:hover) {
+  #close:hover { color:white; background:#ffffff08; }
+  #top #lighting:hover { filter:brightness(1.25); }
+  #about a:hover { text-decoration:underline; text-underline-offset:3px; }
+}
+@media (max-width:720px), (max-height:540px) {
+  #phone { width:100vw; height:100dvh; }
+  #phone:fullscreen #view {width:100vw;}
+  #settings { width:min(100%,510px); margin:auto auto 0; border-radius:24px 24px 0 0; }
+  .sheet { padding-bottom:max(14px,env(safe-area-inset-bottom)); }
+  #enlarge {top:calc(100% + 3.7cqh);}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  #settings header { padding-block:10px; }
+  #view {
+    --film-width:min(60cqw,calc(81cqh * var(--ratio)));
+    grid-template-columns:var(--film-width) minmax(0,1fr);
+    grid-template-rows:19% 53% 28%;
+  }
+  #movie {grid-column:1;grid-row:2/4; height:auto; aspect-ratio:var(--ratio); align-self:end;}
+  #movie::after { background:linear-gradient(to right,transparent 88%,var(--paper,#050505)); }
+  #notes {grid-column:2;grid-row:1/3;}
+  #transport {grid-column:2;grid-row:3;}
+  #top {right:calc(102% - var(--film-width)); top:9.5%;}
+  h1 {font-size:min(3.3cqw,7cqh);}
+  #view[data-glow="strings"] h1 {font-size:min(2.55cqw,5cqh);}
+  #artist {font-size:min(1.27cqw,2.3cqh);}
+  #view[data-glow="pixel"] #artist { font-size:min(1.65cqw,2.9cqh); }
+  #song[data-length="long"] .song-name {font-size:min(.8em,5cqh);}
+  #times {font-size:10px;}
+  #row button {font-size:14px;}
+}
+
+#view[data-glow="pixel"] { --accent:#ffafcf; }
+#view[data-glow="opal"] { --accent:#b1fff1; }
+#view[data-glow="snowfall"] { --accent:#bde6ff; }
+#view[data-glow="velvet"] { --accent:#ed5062; }
+#artist,#transport { color:var(--accent,white); }
+#view[data-glow="velvet"] #notes { background:#0c0306; }
+
+/* Cinema keeps the film, one row of tab and transport on the same screen. */
+@media (min-width:721px) and (min-height:541px) {
+  #phone { width:100vw; height:100dvh; display:grid; place-items:center; }
+  #view,#phone:fullscreen #view {
+    --cinema:1;
+    --score-height:clamp(190px,30dvh,320px);
+    --controls-height:clamp(94px,18dvh,168px);
+    --gutter:max(5cqw,calc(50cqw - 800px));
+    --tools-y:clamp(32px,6.5cqh,68px);
+    width:100%;
+    height:100%;
+    grid-template-rows:minmax(0,1fr) var(--score-height) var(--controls-height);
+    justify-items:center;
+  }
+
+  /* Limit magnification on wide monitors. Songs with hands at the bottom
+     keep their full height and a shorter fade. Both media layers share it. */
+  #movie {
+    --zoom:1;
+    --focus:50%;
+    --fade:94%;
+    --available:calc(100cqh - var(--score-height) - var(--controls-height));
+    --frame-width:calc(var(--available) * var(--ratio) * var(--zoom));
+    --edge:clamp(0px,calc(2 * (100cqw - var(--frame-width))),15%);
+    grid-row:1;
+    width:min(100%,var(--frame-width));
+    max-height:calc(100cqw / var(--ratio));
+    align-self:end;
+    mask-image:linear-gradient(to right,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);
+  }
+  /* Autumn Leaves, including the two excerpts. */
+  #view[data-song^="ej95s3triFs"] #movie { --zoom:1.75; --focus:52%; --fade:73%; }
+  /* My Foolish Heart (4:3), I'll Be Home for Christmas, How Deep Is Your Love. */
+  #view[data-song="qyOFmR5Om-4"] #movie { --zoom:1.58; --focus:62%; --fade:82%; }
+  #view[data-song="4fuF9uU26X8"] #movie { --zoom:1.36; --focus:44%; --fade:82%; }
+  #view[data-song="bApQqay1iJA"] #movie { --zoom:1.04; --focus:30%; --fade:85%; }
+  #film,#scrub-frame { object-position:50% var(--focus); }
+  #movie::after {
+    background:
+      linear-gradient(to top,transparent 68%,#0007),
+      linear-gradient(115deg,#0009,transparent 38%),
+      linear-gradient(transparent var(--fade),var(--paper,#050505));
+  }
+
+  #title {
+    justify-self:start;
+    margin-left:var(--gutter);
+    margin-top:clamp(14px,4cqh,46px);
+    align-self:start;
+    text-align:left;
+    height:auto;
+    max-width:60%;
+  }
+  #title h1 { margin:0; font-size:clamp(28px,min(4cqw,5.2cqh),54px); }
+  #view[data-glow="strings"] h1 { font-size:clamp(24px,min(3.25cqw,4.4cqh),44px); }
+  #view[data-glow="pixel"] #artist { font-size:clamp(12px,2cqh,19px); }
+  #song { align-items:start; text-shadow:0 1px 10px #0009; }
+  #song[data-length="long"] .song-name { font-size:.72em; }
+  #artist { font-size:clamp(10px,1.55cqh,15px); }
+  #top {
+    top:var(--tools-y);
+    right:calc(var(--gutter) - 10px);
+    filter:drop-shadow(0 1px 4px #000b);
+  }
+  #top { left:auto; gap:10px; }
+  #lighting { order:-1; }
+  #enlarge { position:static; filter:none; }
+
+  #notes { grid-row:2; width:min(90%,1600px); }
+  #transport {
+    grid-row:3;
+    width:min(80%,1080px);
+    padding:clamp(4px,2cqh,24px) 0 clamp(10px,3cqh,32px);
+  }
+  #transport > div:first-child { position:relative; }
+  #seek { width:calc(100% - 100px); margin:auto; height:clamp(24px,3.6cqh,36px); }
+  #times { position:absolute; inset:0; pointer-events:none; font-size:14px; }
+  #gesture-hint { clip-path:inset(50%); position:absolute; }
+  #enable-scrub { position:absolute; left:50%; transform:translateX(-50%); bottom:100%; pointer-events:auto; }
+  #row { width:min(100%,460px); align-self:center; }
+}
+
+/* Portrait tablets have space for a separate title above the full frame. */
+@media (min-width:721px) and (orientation:portrait) {
+  #view,#phone:fullscreen #view {
+    --tools-y:5.5dvh;
+    grid-template-rows:11dvh min(45dvh,calc(100vw / var(--ratio))) minmax(0,1fr) var(--controls-height);
+  }
+  #title { margin-top:0; align-self:center; }
+  #movie { grid-row:2; width:100%; --edge:0px; }
+  #movie::after { background:linear-gradient(transparent 76%,var(--paper,#050505)); }
+  #notes { grid-row:3; }
+  #transport { grid-row:4; }
+}

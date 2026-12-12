@@ -18,4 +18,4 @@ Quick made 135 requests. The per-attack run made 1,237 requests and cost 10.419 
 
 Quick runtimes measure fresh clip preparation, API calls, mapping and file exports on a local machine. They exclude note detection and downloading the recording. Two excerpts ran concurrently. The total is the sum of the six individual durations. Model abstentions are excluded from the count of reported hand regions. A reported region can still be wrong.
 
-[Comparison route](https://tabs.salmas.kim/gaps/?song=qyOFmR5Om-4&tab=quick) · [Sampling comparison](../sparse/README.md) · [Frozen mapping study](../README.md) · [Per-recording results](results.json)
+[Comparison route](https://youtubetoguitartabs.com/gaps/?song=qyOFmR5Om-4&tab=quick) · [Sampling comparison](../sparse/README.md) · [Frozen mapping study](../README.md) · [Per-recording results](results.json)

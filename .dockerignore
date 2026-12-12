@@ -6,6 +6,7 @@ runner/**
 !runner/engine/
 runner/engine/**
 !runner/engine/*.py
+!runner/engine/UNLICENSE
 !runner/requirements.txt
 !scripts/
 scripts/**
@@ -18,3 +19,8 @@ public/data/**
 !public/media/
 public/media/**
 !public/media/performance.mp4
+!public/songs/
+public/songs/**
+!public/songs/*/
+public/songs/*/**
+!public/songs/*/performance.mp4

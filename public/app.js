@@ -1,5 +1,7 @@
+import { checkoutPath, playerReturn } from './nocturne/checkout.js';
 import {generationRequestSignal} from './generation-steps.js';
 import {updateSharePage} from './share.js';
+import { mountAnalysis } from './analysis.js';
 import { mountCost } from './cost.js';
 import { generatedSong, hideGenerationPage, loadFinalScore, mountGenerationForm, mountReviewRetry, showDraftLayout, showGenerationPage, waitForJob } from './generations.js';
 import { mountSongPicker } from './song-picker.js';
@@ -12,11 +14,12 @@ import { mountVideoSeek } from './video-seek.js';
 const byId = id => document.getElementById(id);
 mountSnow(byId('snow-toggle'));
 const updateCost = mountCost();
+const updateAnalysis = mountAnalysis();
 const video = byId('video');
 const scoreFiles = byId('exports');
 const desktopLayout = matchMedia('(min-width: 1100px), (min-width: 1000px) and (min-aspect-ratio: 6/5)');
 function placeScoreFiles() {
-  const next = desktopLayout.matches ? document.querySelector('.review-foot') : byId('setup');
+  const next = desktopLayout.matches && !byId('review').hidden ? document.querySelector('.review-foot') : byId('setup');
   next.before(scoreFiles);
 }
 desktopLayout.addEventListener('change', placeScoreFiles);
@@ -28,6 +31,8 @@ let score, staff, previousMeasure, reviewedEvent, frame;
 let decisions;
 let reviewNotice = '';
 let reviewsDisabled = false;
+let astraReview = false;
+let revisedLibraryTab = false;
 let selectRecheck;
 
 function element(tag, className, text) {
@@ -86,7 +91,9 @@ function showReview(event) {
     byId('review').dataset.level = 'unreviewed';
     byId('votes').replaceChildren();
     byId('distribution').replaceChildren();
-    const text = reviewsDisabled ? reviewNotice : ['No video check for this fingering.', reviewNotice].filter(Boolean).join(' ');
+    const text = revisedLibraryTab && !reviewNotice ? 'Astra revised this passage. No saved Gemini vote matches this attack.'
+      : astraReview || reviewsDisabled ? reviewNotice
+      : ['No video check for this fingering.', reviewNotice].filter(Boolean).join(' ');
     if (message.textContent !== text) message.textContent = text;
     return;
   }
@@ -127,7 +134,7 @@ function update(followNow = false) {
   const measure = score.measures.findLast(m => m.start <= time) ?? score.measures[0];
   const attack = score.events.findLast(e => e.time <= time);
   const sounding = attack?.notes.some(note => note.end >= time);
-  const attackChanged = staff.setActive(sounding ? attack.id : null);
+  const attackChanged = staff.setActive(attack?.id, sounding);
   staff.setMeasure(measure.number);
   if (followNow || previousMeasure !== measure.number) {
     byId('progress').textContent = 'Passage ' + measure.number + ' / ' + score.measures.length;
@@ -172,15 +179,21 @@ let selectSong;
 const workspace = document.querySelector('.workspace');
 
 function navigate(href) {
-  const url = new URL(href, location.href);
+  const url = new URL(checkoutPath(href), location.href);
   if (url.href !== location.href) history.pushState(null, '', url);
   renderRoute();
 }
 
-function clearPlayer() {
+function clearPlayer(analysisInDialog = false) {
+  if (byId('analysis-dialog').open) byId('analysis-dialog').close();
+  byId('review').hidden = analysisInDialog;
+  byId('analysis-trigger').hidden = !analysisInDialog;
+  placeScoreFiles();
   staff = decisions = selectRecheck = score = undefined;
   reviewedEvent = previousMeasure = null;
   reviewsDisabled = false;
+  astraReview = false;
+  revisedLibraryTab = false;
   reviewNotice = '';
   cancelAnimationFrame(frame);
   video.pause();
@@ -228,6 +241,14 @@ async function load(songs, context) {
   const url = new URL(location.href);
   updateSharePage(url, songs);
   const params = url.searchParams;
+  const back = playerReturn(params);
+  const checkout = params.get('add') === '1' && !params.has('job');
+  document.body.classList.toggle('player-checkout', checkout);
+  document.body.classList.toggle('player-job', Boolean(back && params.has('job')));
+  document.querySelector('meta[name="theme-color"]').content = checkout ? '#0c0c0d' : '#fcf9f0';
+  byId('return-player').hidden = !back && !checkout;
+  byId('return-player').href = back || '/';
+  byId('generation-form').hidden = !checkout;
   if (params.get('edition') === 'slides') {
     params.delete('edition');
     params.delete('slide');
@@ -239,7 +260,11 @@ async function load(songs, context) {
     const id = params.get('job');
     clearPlayer();
     selectSong.select(params.has('job') ? '/?job=' + id : '/?add=1');
-    showGenerationPage(params.has('job') ? 'Your transcription' : 'Transcribe your own', context);
+    if (checkout) {
+      hideGenerationPage();
+      workspace.hidden = true;
+      document.title = 'Transcribe your own · YouTube to Guitar Tabs';
+    } else showGenerationPage('Your transcription', context);
     if (video.hasAttribute('src')) {
       video.removeAttribute('src');
       video.removeAttribute('poster');
@@ -329,7 +354,7 @@ async function load(songs, context) {
   }
   draftController?.abort();
   videoSeek = null;
-  clearPlayer();
+  clearPlayer(Boolean(song.analysis));
   score = songScore;
   hideGenerationPage();
   workspace.hidden = false;
@@ -381,7 +406,7 @@ async function load(songs, context) {
     link.href = (song.downloads || '/songs/' + song.id) + '/' + file;
     if (file !== 'tab.txt') link.download = song.title + '.' + file.split('.').pop();
   }
-  if (!song.job && !song.syntheticDemo) selectRecheck = mountRecheck(song.id, describeGrip, timestamp, seek, signal);
+  if (!song.job && !song.syntheticDemo && !song.analysis) selectRecheck = mountRecheck(song.id, describeGrip, timestamp, seek, signal);
   staff = mountScore(byId('sheet'), score, seek, signal, song.christmasHighlights);
   update();
   if (Number.isFinite(startAt) && startAt > 0 && startAt <= score.duration) {
@@ -390,7 +415,12 @@ async function load(songs, context) {
   if (draftScroll) byId('sheet').scrollTop = draftScroll;
   if (draftPlaying) void video.play().catch(() => {});
   if (song.job) byId('generation-announcement').textContent = song.job.retryable
-    ? 'Your tabs are available. Some video checks are incomplete.' : 'Your tabs are ready to play.';
+    ? (song.job.reviewEngine === 'astra' ? 'Your tabs are available. Astra review is incomplete.'
+      : 'Your tabs are available. Some video checks are incomplete.')
+    : 'Your tabs are ready to play.';
+  if (song.analysis) {
+    return updateAnalysis(song, score, reviewFiles.cost, signal);
+  }
   await loadReviews(song, signal, reviewFiles);
   if (!signal.aborted && song.job) mountReviewRetry({...song.job, segmentSeconds:score.duration}, renderRoute, context);
 }
@@ -419,7 +449,10 @@ async function reviewFile(song, name, signal) {
 }
 
 function fetchReviewFiles(song, signal) {
-  return {votes:reviewFile(song, 'decisions', signal), cost:reviewFile(song, 'generation-cost', signal)};
+  return {
+    votes: song.analysis ? null : reviewFile(song, 'decisions', signal),
+    cost: reviewFile(song, 'generation-cost', signal),
+  };
 }
 
 async function loadReviews(song, signal, files) {
@@ -442,10 +475,23 @@ async function loadReviews(song, signal, files) {
   count.textContent = coverage + total.toLocaleString('en-US') + ' ' + subject[total === 1 ? 0 : 1];
   count.title = someFrames ? 'One fingering check per attack, including chords' : 'One performance clip per attack, including chords';
   count.hidden = !decisions.size;
+  astraReview = song.job?.reviewEngine === 'astra';
+  revisedLibraryTab = song.transcriptionAgent === 'gpt-6.3-astra' && !song.job;
+  const passCoverage = astraReview ? song.job.reviewCoverage ?? votes?.coverage : null;
+  if (Number.isInteger(passCoverage?.reviewed) && passCoverage.total > 0) {
+    count.textContent = passCoverage.reviewed + ' of ' + passCoverage.total + ' Astra passes';
+    count.title = 'Astra review and recheck progress';
+    count.hidden = false;
+  }
+  if (astraReview && valid) {
+    reviewNotice = (typeof votes.notice === 'string' && votes.notice.trim())
+      || (passCoverage?.reviewed > 0 ? 'Astra’s corrections are applied to the tab and downloads.'
+        : 'Astra review has not completed a pass yet.');
+  }
 
   const model = byId('review-model');
   model.replaceChildren();
-  model.hidden = !decisions.size || !votes?.model;
+  model.hidden = (!astraReview && !decisions.size) || !votes?.model;
   if (!model.hidden) {
     if (/^google\/gemini-decision-1(?:$|[-:])/.test(votes.model)) {
       const link = element('a', 'text-link', 'Gemini Decisions 1');
@@ -454,14 +500,14 @@ async function loadReviews(song, signal, files) {
       link.rel = 'noopener noreferrer';
       model.append(link);
     } else {
-      model.textContent = votes.model;
+      model.textContent = astraReview ? 'GPT-6.3 Astra' : votes.model;
     }
   }
   reviewedEvent = null;
   update();
   const cost = await files.cost;
   if (signal.aborted) return;
-  if (cost) updateCost(cost, score.events, valid ? decisions : null, votes?.model, song.transcriptionAgent);
+  if (cost) updateCost(cost, score.events, valid && !astraReview && !reviewsDisabled ? decisions : null, votes?.model, song.transcriptionAgent, passCoverage);
   else byId('generation-cost').hidden = true;
   return cost;
 }
@@ -482,11 +528,12 @@ async function renderRoute() {
     if (!context.signal.aborted && url.searchParams.get('library') === '1') {
       url.searchParams.delete('library');
       history.replaceState(history.state, '', url);
-      selectSong.open();
+      if (!document.body.classList.contains('player-checkout')) selectSong.open();
     }
   } catch {
     if (context.signal.aborted) return;
     clearPlayer();
+    document.body.classList.remove('player-checkout');
     showGenerationPage('Performance unavailable', context);
     video.removeAttribute('src');
     video.removeAttribute('poster');

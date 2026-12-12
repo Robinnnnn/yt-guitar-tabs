@@ -8,20 +8,21 @@ test('fresh requests and saved choices after OAuth allow only the primary video 
   for (const primary of [true,false]) {
     for (const legacy of [{}, {secondary:true, cap:'1.70', mode:'sampled'}]) {
       assert.deepEqual(plannedInput(source, {primary,...legacy}), {
-        ...source,primaryReviewEnabled:primary,secondaryReviewMode:'full',secondaryBudgetUsd:0,
+        ...source,primaryReviewEnabled:primary,...(primary ? {reviewEngine:'astra'} : {}),secondaryReviewMode:'full',secondaryBudgetUsd:0,
       });
     }
   }
 });
 
-test('retries recognize the same source and primary choice regardless of legacy secondary terms', () => {
+test('retries match the review engine without reusing legacy paid IDs for Astra', () => {
   for (const previous of [source, {...source,secondaryReviewMode:'sampled',secondaryBudgetUsd:.08},
     {...source,primaryReviewEnabled:false,secondaryBudgetUsd:0}]) {
     const signature = JSON.stringify(previous);
     const choices = reviewSelection(previous);
     const input = plannedInput(previous, choices);
     assert.equal(input.secondaryBudgetUsd,0);
-    assert.equal(samePlannedRequest(signature,input),true);
+    assert.equal(samePlannedRequest(signature,input),!choices.primary);
+    if (choices.primary) assert.equal(samePlannedRequest(signature,{...input,reviewEngine:undefined}),true);
     assert.equal(samePlannedRequest(JSON.stringify(input),input),true);
     for (const changed of [{videoId:'newlink1234'}, {mode:'preview'}, {startSeconds:2},
       {primaryReviewEnabled:!choices.primary}]) {

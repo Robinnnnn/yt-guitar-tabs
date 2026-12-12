@@ -1,3 +1,4 @@
+import { demoHome, nocturneRedirect } from './nocturne-route.js';
 import {renderSharePage} from '../public/share.js';
 import { DurableObject } from 'cloudflare:workers';
 import { reviewEvent, reviewId, ReviewError } from './review.js';
@@ -79,10 +80,17 @@ const routes = new Map([
 
 async function dispatch(request, env) {
   const url = new URL(request.url);
+  const destination = nocturneRedirect(url, request.method);
+  if (destination) return redirect(destination);
   if (['/', '/index.html'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
     const [page, catalog] = await Promise.all(['/', '/data/songs.json'].map(path => env.ASSETS.fetch(new Request(new URL(path,url)))));
     if (!page.ok) return page;
-    const html = renderSharePage(await page.text(), url, catalog.ok ? await catalog.json() : []);
+    const songs = catalog.ok ? await catalog.json() : [];
+    if (demoHome(url, songs)) {
+      await page.body?.cancel();
+      return redirect('/nocturne/');
+    }
+    const html = renderSharePage(await page.text(), url, songs);
     return new Response(request.method === 'HEAD' ? null : html, {headers:{
       'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff',
     }});
@@ -342,7 +350,7 @@ export class TabSession extends DurableObject {
       if (session?.owner) return json({scope:'account', jobs:await listJobs(this.env, session.owner)});
       if (!canSpend) return json({scope:'signed-out', jobs:[]});
       const jobs = await this.storage.list({prefix:'job:'});
-      return json({scope:'session', jobs:[...jobs].map(([key,r]) => ({id:key.slice(4),mode:r.mode,title:r.title,status:r.status,secondaryBudgetUsd:r.secondaryBudgetUsd, secondaryReviewMode:r.secondaryReviewMode ?? 'full',primaryReviewEnabled:r.primaryReviewEnabled ?? true,updated:r.updated}))
+      return json({scope:'session', jobs:[...jobs].map(([key,r]) => ({id:key.slice(4),mode:r.mode,title:r.title,status:r.status,secondaryBudgetUsd:r.secondaryBudgetUsd, secondaryReviewMode:r.secondaryReviewMode ?? 'full',primaryReviewEnabled:r.primaryReviewEnabled ?? true,reviewEngine:r.reviewEngine,updated:r.updated}))
         .sort((a,b) => (b.updated || 0) - (a.updated || 0))});
     }
     const job = generationRoute(url.pathname);

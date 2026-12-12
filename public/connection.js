@@ -83,7 +83,7 @@ disconnect.addEventListener('click', async () => {
     render(await response.json());
     document.dispatchEvent(new Event('library-sign-out'));
     notice('Signed out of this browser.');
-    document.getElementById('song').focus();
+    document.getElementById(document.body.classList.contains('player-checkout') ? 'library-signin' : 'song').focus();
   } catch {
     notice('Could not disconnect. Try again.');
   } finally {
@@ -94,6 +94,11 @@ disconnect.addEventListener('click', async () => {
 const page = new URL(location.href);
 if (page.searchParams.has('connection')) {
   const result = page.searchParams.get('connection');
+  if (result === 'denied' || result === 'error') {
+    // A previous grant can remain usable when a new request was canceled.
+    page.searchParams.delete('action');
+    page.searchParams.delete('library');
+  }
   if (result === 'denied') notice('OpenRouter authorization was canceled.');
   if (result === 'error') notice('Could not connect to OpenRouter. Try connecting again.');
   page.searchParams.delete('connection');

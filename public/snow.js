@@ -27,7 +27,7 @@ export function mountSnow(button) {
     document.body.append(layer);
   }
 
-  const preference = 'yt-guitar-tabs:snow';
+  const preference = 'tab-session:snow';
   let enabled = true;
   try { enabled = localStorage.getItem(preference) !== 'off'; } catch {}
   setSnow(enabled);

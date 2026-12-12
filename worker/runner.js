@@ -183,10 +183,10 @@ export class TranscriptionRunner extends DurableObject {
     const score = await draft.json();
     const groups = score.events;
     const notes = groups.flatMap(event => event.notes);
-    const tuning = [64,59,55,50,45,40];
+    const tuning = [64,59,55,50,45,40,35].slice(0,score.stringLabels?.length ?? 6);
     const valid = groups.length > 0 && notes.length > 0 && groups.every((event,i) =>
       event.id === i && Number.isFinite(event.time) && event.time >= 0 && event.time < score.duration) &&
-      notes.every(n => Number.isInteger(n.string) && n.string >= 1 && n.string <= 6 &&
+      notes.every(n => Number.isInteger(n.string) && n.string >= 1 && n.string <= tuning.length &&
         Number.isInteger(n.fret) && n.fret >= 0 && n.fret <= 22 && tuning[n.string-1] + n.fret === n.pitch);
     return {available:true, running:true, groups:groups.length, notes:notes.length, valid,
       playbackAvailable:score.playbackAvailable === true};

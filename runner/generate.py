@@ -3,9 +3,9 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import importlib.util
 import json
+import math
 import platform
 import re
-from importlib.metadata import version
 import os
 from pathlib import Path
 import signal
@@ -16,7 +16,7 @@ import threading
 import time
 
 from accounting import Ledger, record_posts, usd
-from media import JobError, SourceUnavailable, prepare, ROOT, duration, still_picture
+from media import JobError, SourceUnavailable, prepare, ROOT, duration, still_picture, library_song
 
 sys.path.insert(0, str(Path(__file__).with_name("engine")))
 import requests
@@ -24,9 +24,11 @@ from export_tab import write_outputs
 from fingerings import map_guitar, limit_sustains
 import review as skill_review
 from review import MODEL, review_events, save_json
-from transcribe import detect
+from transcribe import detect, detector_info
 import stills
 import second_opinion
+import astra
+from basic_evidence import detect_raw
 from draft import draft_score
 
 spec = importlib.util.spec_from_file_location("song_import", ROOT / "scripts/import-song.py")
@@ -34,6 +36,16 @@ song_import = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(song_import)
 NAMES = ["E2", "A2", "D3", "G3", "B3", "E4"]
 TUNING = [64, 59, 55, 50, 45, 40]
+
+
+def guitar(record):
+    if record.get("reviewEngine") == "astra" or record.get("primaryReviewEnabled") is False:
+        # Older catalogs lack the string count for Boyer's seven-string performance.
+        video_id = record["videoId"]
+        song = library_song(video_id) or {}
+        if song.get("stringCount", 7 if video_id == "qyOFmR5Om-4" else 6) == 7:
+            return [*TUNING, 35], ["B1", *NAMES]
+    return TUNING, NAMES
 
 
 def progress(job, stage, **fields):
@@ -54,22 +66,25 @@ def prepare_job(job, request, ledger):
     video = assets / "performance.mp4"
     if all((work / name).is_file() for name in ("notes.json", "tab.txt", "tab.gp5", "performance.mid")):
         return source, json.loads((work / "notes.json").read_text())["events"]
-    progress(job, "Detecting guitar notes with Basic Pitch", title=source["title"], artist=source["artist"])
+    progress(job, "Detecting guitar notes with GAPS", title=source["title"], artist=source["artist"])
+    tuning, names = guitar(request)
     with ledger.stage("noteDetection"):
-        notes = detect(video, TUNING, 22, work)
-        events, dropped = map_guitar(notes, TUNING, 22)
+        notes = detect(video, tuning, 22, work)
+        if request.get("reviewEngine") == "astra":
+            save_json(work / "gaps.json", notes)
+        events, dropped = map_guitar(notes, tuning, 22)
         if not events:
             raise JobError("No playable guitar attacks were detected in the selected passage.")
         limit_sustains(events)
     # The exact media in the player supplies the detector clock and the review frames.
     with ledger.stage("export"):
-        write_outputs(work, source["title"], source["artist"], source["source"], events, TUNING, 0, 22)
+        write_outputs(work, source["title"], source["artist"], source["source"], events, tuning, 0, 22)
         ascii_path = work / "tab.txt"
         ascii_path.write_text(ascii_path.read_text().replace("from the start of the source",
                                                             "from the start of this passage"))
-        settings = {"id": request["videoId"], "tuning_low_to_high": NAMES, "capo": 0, "physical_frets": 22}
+        settings = {"id": request["videoId"], "tuning_low_to_high": names, "capo": 0, "physical_frets": 22}
         save_json(work / "notes.json", {"source":source["source"], "sourceStartSeconds":request["startSeconds"],
-                                        "settings":settings, "events":events, "omitted_unplayable_detections":dropped})
+                                        "settings":settings, "detection":detector_info(), "events":events, "omitted_unplayable_detections":dropped})
     return source, events
 
 
@@ -141,7 +156,7 @@ def diagnostic(exc):
             elif "insufficient credits" in text or "not enough credits" in text:
                 kind = "insufficient_credit_unspecified"
         return {"httpStatus":status, "kind":kind, **details}
-    if isinstance(exc, second_opinion.RepeatedInvalidOpinions):
+    if isinstance(exc, (second_opinion.RepeatedInvalidOpinions, astra.InvalidTab)):
         return {"kind":"invalid_model_output"}
     return {"kind":"provider_connection" if isinstance(exc, requests.RequestException) else "review_interrupted"}
 
@@ -158,6 +173,10 @@ def notice_for(reason):
         return "OpenRouter reported a spending limit on the connected key."
     if kind == "runner_restart":
         return "The runner stopped. Completed checks and their receipts were saved."
+    if kind == "invalid_astra_tab":
+        return "Astra returned an unusable tab. Your last playable version was kept. A retry can incur a new charge."
+    if kind == "basic_pitch_unavailable":
+        return "Basic Pitch could not run. The GAPS tab is available. Resume to try Astra again."
     if kind == "invalid_model_output":
         return "The model repeatedly returned unusable fingering choices."
     if kind == "insufficient_credit_unspecified":
@@ -287,12 +306,15 @@ def apply_supported_positions(events, primary, opinions):
     return arranged, adopted
 
 
-def publish(job, source, events, results, reason=None, ledger=None, disputes=None, dispute_reason=None, allowance=None, policy="full"):
+def publish(job, source, events, results, reason=None, ledger=None, disputes=None, dispute_reason=None, allowance=None, policy="full", astra_report=None):
     work, assets = job / "work", job / "assets"
     ledger = ledger or Ledger(job)
     results = sorted(results, key=lambda row: row["time"])
     complete = len(results) == len(events)
     coverage = {"reviewed":len(results), "total":len(events)}
+    if astra_report is not None:
+        coverage = astra_report["coverage"]
+        complete = coverage["reviewed"] == coverage["total"]
     second_rows = disputes["results"] if disputes else []
     audio_only = (reason or {}).get("kind") == "reviews_disabled"
     secondary = None
@@ -324,7 +346,7 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             count = "One model response produced" if invalid == 1 else f"{invalid} model responses produced"
             secondary["notice"] = (secondary.get("notice", "") + f" {count} no usable fingering.").strip()
     by_time = {r["time"]:r for r in results}
-    arranged, adopted = apply_supported_positions(events, by_time, second_rows)
+    arranged, adopted = apply_supported_positions(events, by_time, second_rows) if second_rows else (events, set())
     if disputes:
         secondary["updated"] = len(adopted)
     # A provider may have returned a billable receipt even when its vote failed validation.
@@ -341,6 +363,11 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
         ledger.set_prices(found)
         prices.update(found)
     published_costs = [prices[row["request_id"]] for row in results]
+    if astra_report is not None:
+        for item in astra_report["passes"]:
+            price = prices.get(item["providerRequestId"])
+            item["costUsd"] = None if price is None else float(price)
+            published_costs.append(price)
     published = float(sum(published_costs)) if None not in published_costs and (published_costs or audio_only) else None
     for row, charge in zip(results, published_costs):
         row["cost_usd"] = float(charge) if charge is not None else None
@@ -353,10 +380,18 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             "applied":row["time"] in adopted}
     static = (reason or {}).get("kind") == "still_picture"
     notice = None if complete else notice_for(reason or {})
+    # The importer expects one distribution per attack. Astra returns an edited
+    # score instead. Export it without votes and then attach its pass receipts.
+    model = astra.MODEL if astra_report is not None else (None if audio_only else MODEL)
     save_json(work / "decisions.json", {**({"primaryReviewEnabled":False} if audio_only else {}),
-                                       "model":None if audio_only else MODEL, "complete":complete, "results":results,
+                                       "model":model, "complete":complete and astra_report is None, "results":results,
                                        "notice":notice, "secondReview":secondary, "cost":{"total_usd":published}})
     note = "Times are relative to the start of this passage."
+    if astra_report is not None:
+        if coverage["reviewed"]:
+            note += " GPT-6.3 Astra reviewed the tab using GAPS, Basic Pitch and video."
+        if not complete:
+            note += " Unreviewed passages retain audio-derived fingerings."
     if audio_only:
         note += " Fingerings were estimated from the audio."
     # The previous playable files stay readable throughout a resume, including open video byte ranges.
@@ -367,25 +402,36 @@ def publish(job, source, events, results, reason=None, ledger=None, disputes=Non
             os.link(assets / name, stage / name)
         with ledger.stage("export"):
             input_dir = work
-            if adopted:
+            if adopted or astra_report is not None:
                 input_dir = stage / "arrangement"
                 input_dir.mkdir()
                 notes = json.loads((work/"notes.json").read_text())
                 save_json(input_dir/"notes.json", {**notes,"events":arranged})
                 os.link(work/"decisions.json", input_dir/"decisions.json")
-                write_outputs(input_dir, source["title"], source["artist"], source["source"], arranged, TUNING, 0, 22)
+                tuning = [*TUNING,35] if len(notes["settings"]["tuning_low_to_high"]) == 7 else TUNING
+                write_outputs(input_dir, source["title"], source["artist"], source["source"], arranged, tuning, 0, 22)
                 tab = input_dir/"tab.txt"
                 tab.write_text(tab.read_text().replace("from the start of the source", "from the start of this passage"))
             song_import.export_player_files(input_dir, stage, source["title"], source["artist"], note,
                                            include_receipts=True, allow_partial=True)
+        if astra_report is not None:
+            save_json(stage / "decisions.json", {**astra_report, "model":astra.MODEL, "complete":complete,
+                      "results":[], "notice":notice, "primaryReviewEnabled":True})
         accounting = ledger.summary(skipped_stages=("visualReview",) if audio_only else ())
+        # Old checkpoints predate the detector metadata and contain Basic Pitch notes.
+        detection = json.loads((work / "notes.json").read_text()).get("detection")
+        if detection is None:
+            previous_cost = assets / "generation-cost.json"
+            previous = json.loads(previous_cost.read_text()).get("execution", {}) if previous_cost.is_file() else {}
+            detection = {"detector": "Basic Pitch", **{k:previous[k] for k in ("basicPitchVersion", "onnxRuntimeVersion") if k in previous}}
         save_json(stage / "generation-cost.json", {
-            **accounting, "execution":{"runtime":os.environ.get("TAB_SESSION_RUNTIME", "local-runner"),
+            **accounting, **({"reviewModel":astra.MODEL, "reasoningEffort":"high",
+                            "reviewCoverage":coverage} if astra_report is not None else {}), "execution":{"runtime":os.environ.get("TAB_SESSION_RUNTIME", "local-runner"),
                 "engineRevision":os.environ.get("TAB_SESSION_ENGINE_REVISION"),
                 "system":platform.system(), "architecture":platform.machine(), "kernel":platform.release(),
-                "detector":"Basic Pitch", "basicPitchVersion":version("basic-pitch"), "onnxRuntimeVersion":version("onnxruntime")},
+                **detection},
             "usd":accounting["providerAccounting"]["totalUsd"] if (complete or static or audio_only) and not (disputes and disputes["unavailable"]) else None, "publishedUsd":published,
-            "secondReview":secondary, "requests":len(results), "receiptCount":len(prices), "currency":"USD",
+            "secondReview":secondary, "requests":coverage["reviewed"], "receiptCount":len(prices), "currency":"USD",
             "attackCount":len(events), "noteCount":sum(len(event["notes"]) for event in events),
             "basis":"Unique OpenRouter generation receipts. Timing covers active runner stages across attempts. "
                     "Local compute and hosting have no per-job dollar measurement."})
@@ -443,6 +489,43 @@ def review_attacks(job, record, source, events):
     return None
 
 
+def astra_job(job, record, source, events, ledger, recover=False):
+    video, work = job / "assets/performance.mp4", job / "work"
+    seconds = duration(video)
+    if record["mode"] == "preview":
+        seconds = min(seconds, astra.WINDOW)
+    total = 2 * math.ceil(seconds / astra.WINDOW)
+    title = {"title":source["title"], "artist":source["artist"]}
+    def checkpoint(count):
+        progress(job, f"Astra · {count} of {total} passes", **title)
+    reason = {"kind":"runner_restart"} if recover else None
+    tuning, _ = guitar(record)
+    if not recover:
+        if not ledger.prices() and still_picture(video):
+            reason = {"kind":"still_picture"}
+        else:
+            try:
+                progress(job, "Detecting guitar notes with Basic Pitch", **title)
+                with ledger.stage("noteDetection"):
+                    basic = detect_raw(video, tuning, 22, work)
+                    gaps = json.loads((work / "gaps.json").read_text())
+            except Exception:
+                reason = {"kind":"basic_pitch_unavailable"}
+            if not reason:
+                try:
+                    with ledger.stage("visualReview"):
+                        astra.run(job, ledger, video, seconds, tuning, gaps, basic, checkpoint)
+                except astra.InvalidTab:
+                    reason = {"kind":"invalid_astra_tab"}
+                except Exception as exc:
+                    reason = diagnostic(exc)
+    arranged, passes = astra.arrangement(job, seconds, events)
+    if not recover:
+        progress(job, "Preparing the score and downloads", **title)
+    report = {"coverage":{"reviewed":len(passes), "total":total}, "passes":passes, "reviewEngine":"astra"}
+    return publish(job, source, arranged, [], reason, ledger, astra_report=report)
+
+
 def generate(job, key):
     record = json.loads((job / "job.json").read_text())
     ledger = Ledger(job)
@@ -464,6 +547,8 @@ def generate(job, key):
             print(f"Audio draft unavailable ({type(exc).__name__})", file=sys.stderr)
     os.environ["OPENROUTER_API_KEY"] = key
     try:
+        if record.get("reviewEngine") == "astra":
+            return astra_job(job, record, source, events, ledger)
         with ledger.stage("visualReview"), record_posts(skill_review, ledger, "video"), record_posts(stills, ledger, "three-frames"):
             already_reviewed = ledger.prices() or saved_reviews(job / "work", events)
             if not already_reviewed and still_picture(job / "assets/performance.mp4"):
@@ -547,7 +632,9 @@ def publish_checkpoint(job):
     allowance = record.get("secondaryBudgetUsd", 0)
     ledger = Ledger(job)
     restart = {"kind":"runner_restart"}
-    if record.get("primaryReviewEnabled") is False:
+    if record.get("reviewEngine") == "astra":
+        result = astra_job(job, record, source, events, ledger, recover=True)
+    elif record.get("primaryReviewEnabled") is False:
         result = publish(job, source, events, [], {"kind":"reviews_disabled"}, ledger)
     elif record.get("secondaryBudgetUsd") == 0:
         result = publish(job, source, events, saved_reviews(work, events).values(), restart, ledger,

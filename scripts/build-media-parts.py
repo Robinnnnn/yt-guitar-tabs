@@ -8,8 +8,14 @@ PART_SIZE = 1024 * 1024
 
 
 def build():
-    for song in json.loads((PUBLIC / "data/songs.json").read_text()):
-        video = PUBLIC / urlsplit(song["video"]).path.lstrip("/")
+    catalog = json.loads((PUBLIC / "data/songs.json").read_text())
+    videos = {PUBLIC / urlsplit(song["video"]).path.lstrip("/") for song in catalog}
+    # Nocturne also uses recordings outside the classic song picker.
+    videos.update((PUBLIC / "songs").glob("*/performance.mp4"))
+    videos.update((PUBLIC / "gaps/data").glob("*/performance.mp4"))
+    videos.update((PUBLIC / "studies").glob("*/*.mp4"))
+    videos.update((PUBLIC / "nocturne").glob("*/performance.mp4"))
+    for video in sorted(videos):
         folder = video.with_suffix(".mp4.parts")
         folder.mkdir(exist_ok=True)
         with video.open("rb") as source:

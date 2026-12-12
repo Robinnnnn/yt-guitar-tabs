@@ -41,6 +41,22 @@ class RunnerTests(unittest.TestCase):
                 submission({**free,**overrides})
         self.assertTrue(self.jobs.pending.empty())
 
+    def test_astra_requires_a_grant_and_cannot_switch_review_engines(self):
+        paid = {**self.spec, "reviewEngine":"astra", "apiKey":"fixture"}
+        for overrides in ({"apiKey":None}, {"reviewEngine":"other"}, {"secondaryBudgetUsd":1},
+                          {"primaryReviewEnabled":False, "apiKey":None}):
+            with self.subTest(overrides=overrides), self.assertRaises(Problem):
+                submission({**paid, **overrides})
+        with self.assertRaises(Problem):
+            submission({**self.spec, "reviewEngine":"astra", "primaryReviewEnabled":False})
+        spec, key = submission(paid)
+        self.assertEqual(self.jobs.submit(spec, key)["reviewEngine"], "astra")
+        self.assertEqual(self.jobs.submit(spec, key)["status"], "queued")
+        self.assertEqual(self.jobs.pending.qsize(), 1)
+        with self.assertRaises(Problem) as conflict:
+            self.jobs.submit(self.spec, key, resume_reviews=True)
+        self.assertEqual(conflict.exception.status, 409)
+
     def test_idempotent_keyless_recovery(self):
         spec, key = submission({**self.spec, "apiKey":"test-connected-key"})
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:

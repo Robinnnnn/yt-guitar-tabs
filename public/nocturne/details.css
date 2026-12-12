@@ -1,0 +1,106 @@
+/* A sibling of the tappable movie so keyboard and tap targets stay separate. */
+#show-details {
+  position:relative;
+  grid-area:2 / 1;
+  place-self:end end;
+  margin:0 10px 2px 0;
+  min-height:44px;
+  font:500 13px/1.2 var(--sans);
+  border-radius:18px;
+}
+#show-details span {
+  gap:6px;
+  padding:7px 11px;
+  background:#09090b99;
+  border:1px solid #ffffff30;
+  border-radius:18px;
+}
+#show-details svg { width:16px; height:16px; color:var(--accent,white); }
+@media (max-height:540px) and (orientation:landscape) {
+  #show-details { grid-row:2 / 4; }
+}
+@media (min-width:721px) and (min-height:541px) and (orientation:landscape) {
+  #show-details { grid-row:1; margin-right:var(--gutter); }
+  @supports (anchor-name:--film) {
+    #movie { anchor-name:--film; }
+    #show-details {
+      position:absolute;
+      position-anchor:--film;
+      grid-area:auto;
+      right:anchor(right);
+      bottom:anchor(bottom);
+      margin-right:14px;
+    }
+  }
+}
+#view[aria-busy=true] #show-details,
+#view:has(#song[aria-expanded=true], #notes.dragging, #seek:active, #scrub-frame:not([hidden]), #settings[open]) #show-details {
+  display:none;
+}
+
+#details {
+  width:min(100%,400px);
+  max-width:none;
+  max-height:92dvh;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:24px;
+  color:#fff;
+  background:#101012;
+  box-shadow:inset 0 1px #ffffff1c, 0 20px 60px #0008;
+  font:500 15px/1.3 var(--sans);
+  overscroll-behavior:contain;
+}
+#details::backdrop { background:#0007; }
+#details .sheet { padding:16px 20px max(20px,env(safe-area-inset-bottom)); }
+#details header { align-items:flex-start; gap:8px; }
+#details h2 {
+  font:var(--song-style) var(--song-weight) 28px/1.1 var(--song-font);
+  letter-spacing:var(--song-spacing);
+  text-wrap:balance;
+}
+#details a { color:inherit; text-decoration:none; }
+#details a:focus-visible { outline:2px solid white; outline-offset:2px; }
+#details-video { display:block; min-height:44px; padding-block:6px; }
+#details-video svg { display:inline; width:18px; height:18px; vertical-align:baseline; margin-left:5px; }
+#close-details { flex:none; width:44px; height:44px; margin-right:-10px; border-radius:50%; }
+.artist-row { gap:6px; }
+#details-artist { color:var(--accent,#f6e4bf); font:500 15px/1.24 var(--artist-font); }
+.artist-row nav,#artist-profiles { display:flex; flex:none; }
+.artist-row nav { margin-right:-10px; }
+#artist-profiles a,#more-profiles {
+  display:grid;
+  place-items:center;
+  width:clamp(36px,11vw,44px);
+  height:44px;
+  border-radius:50%;
+}
+#artist-profiles svg,#more-profiles svg { width:21px; height:21px; }
+#more-profiles svg { fill:currentColor; stroke:none; }
+#more-profiles[aria-expanded=true] { background:#27272b; }
+#artist-links { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; padding:6px 0; }
+#artist-links a, #artist-tab span, #score-downloads a { display:flex; gap:6px; align-items:center; }
+#artist-links a { min-height:40px; font-size:14px; color:#dadade; }
+#artist-links svg,#artist-tab svg,#score-downloads svg { flex:none; width:16px; height:16px; }
+#artist-tab { margin-top:8px; min-height:50px; border-top:1px solid #ffffff1c; font-size:14px; }
+#artist-tab span:last-child { color:var(--accent,#f6e4bf); }
+#score-downloads { margin-top:14px; display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:7px; }
+#artist-tab:not([hidden]) + #score-downloads { margin-top:5px; }
+#score-downloads a { justify-content:center; background:#27272b; border-radius:12px; min-height:46px; font-size:14px; }
+@media (hover:hover) {
+  #show-details:hover span, #close-details:hover, #artist-profiles a:hover, #score-downloads a:hover, #more-profiles:hover { background:#38383d; }
+  #artist-links a:hover,#details-video:hover,#artist-tab:hover span:last-child { text-decoration:underline; text-underline-offset:3px; }
+}
+@media (max-width:360px) {
+  #details .sheet { padding-inline:14px; }
+  #details h2 { font-size:24px; }
+  #score-downloads { gap:4px; }
+  #score-downloads a,#artist-tab { font-size:13px; }
+  #score-downloads a { gap:4px; }
+}
+@media (max-width:720px), (max-height:540px) {
+  #details { width:min(100%,510px); margin:auto auto 0; border-radius:24px 24px 0 0; }
+}
+
+#details-video:not([href]) svg { display:none; }

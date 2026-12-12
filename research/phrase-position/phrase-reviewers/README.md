@@ -20,4 +20,4 @@ On the first minute of each of the three showcase recordings, GAPS alone matched
 
 These scores measure agreement with an arrangement. They cannot establish exact finger contacts on every frame. Three short openings are too small a sample to rank models across guitar performances. For the lower-cost Decisions pipeline, the [six-player test](../quick-confirm/README.md) and [full songs](../batched/README.md) cover longer and more varied material.
 
-[Model output counts](metrics.json) · [Packet and source hashes](inputs.json) · [Live comparisons](https://tabs.salmas.kim/gaps/?song=gIrNZxDOYUY)
+[Model output counts](metrics.json) · [Packet and source hashes](inputs.json) · [Live comparisons](https://youtubetoguitartabs.com/gaps/?song=gIrNZxDOYUY)

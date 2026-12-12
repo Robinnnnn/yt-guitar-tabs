@@ -73,6 +73,8 @@ class ReviewsTests(unittest.TestCase):
     def test_primary_with_secondary_disabled_skips_secondary_including_recovery(self):
         generate.save_json(self.job / "job.json", {**self.record,"mode":"preview","secondaryBudgetUsd":0})
         generate.save_json(self.work / "metadata.json", self.source)
+        legacy = {"detector": "Basic Pitch", "basicPitchVersion": "0.4.0", "onnxRuntimeVersion": "1.32.0"}
+        generate.save_json(self.assets / "generation-cost.json", {"execution": legacy})
         with patch.object(generate,"prepare_job",return_value=(self.source,self.events)), \
                 patch.object(generate,"still_picture",return_value=False), \
                 patch.object(generate,"review_attacks",return_value={"kind":"payment_required"}) as primary, \
@@ -113,7 +115,8 @@ class ReviewsTests(unittest.TestCase):
         self.assertTrue(score["events"])
         self.assertEqual(result["reviewCoverage"], {"reviewed": 0, "total": len(score["events"])})
         self.assertFalse(result["retryable"])
-        self.assertEqual(report["execution"]["detector"], "Basic Pitch")
+        self.assertEqual(report["execution"]["detector"], "GAPS")
+        self.assertEqual(report["execution"]["modelCheckpointSha256"], generate.detector_info()["modelCheckpointSha256"])
         self.assertEqual(report["providerAccounting"]["coverage"], "complete")
         self.assertEqual((report["usd"], report["providerAccounting"]["attempts"]), (0, 0))
         self.assertIn("still image", json.loads((assets / "decisions.json").read_text())["notice"])

@@ -48,7 +48,7 @@ class Problem(Exception):
 
 
 def submission(data):
-    if not isinstance(data, dict) or set(data) - {"id", "videoId", "startSeconds", "mode", "apiKey", "resumeReviews", "secondaryBudgetUsd", "secondaryReviewMode", "primaryReviewEnabled"}:
+    if not isinstance(data, dict) or set(data) - {"id", "videoId", "startSeconds", "mode", "apiKey", "resumeReviews", "secondaryBudgetUsd", "secondaryReviewMode", "primaryReviewEnabled", "reviewEngine"}:
         raise Problem(400, "Invalid generation request")
     job_id, video_id, key = data.get("id"), data.get("videoId"), data.get("apiKey")
     primary = data.get("primaryReviewEnabled", True)
@@ -63,6 +63,10 @@ def submission(data):
             or not 0 <= start <= 1_000_000 or not math.isfinite(start)):
         raise Problem(400, "Invalid generation request")
     spec = {"id":job_id, "videoId":video_id, "startSeconds":start, "mode":mode}
+    if "reviewEngine" in data:
+        if data["reviewEngine"] != "astra" or not primary or data.get("secondaryBudgetUsd", 0) != 0:
+            raise Problem(400, "Invalid review engine")
+        spec["reviewEngine"] = "astra"
     if not primary:
         spec.update(primaryReviewEnabled=False, secondaryBudgetUsd=0)
     if "secondaryReviewMode" in data:
@@ -147,6 +151,8 @@ class Jobs:
             summary = {**result, "secondaryReviewMode":spec.get("secondaryReviewMode", "full")}
             if spec.get("primaryReviewEnabled") is False:
                 summary["primaryReviewEnabled"] = False
+            if "reviewEngine" in spec:
+                summary["reviewEngine"] = spec["reviewEngine"]
             if "secondaryBudgetUsd" in spec:
                 summary["secondaryBudgetUsd"] = spec["secondaryBudgetUsd"]
             return summary
@@ -224,7 +230,7 @@ class Jobs:
                 # The media child gets the submitting user's key and the runtime paths.
                 # Omit the bearer secret, developer credentials and unrelated host environment.
                 env = {name:os.environ[name] for name in (
-                    "PATH", "HOME", "TMPDIR", "LANG", "GUITAR_TAB_SKILL", "PYTHONDONTWRITEBYTECODE",
+                    "PATH", "HOME", "TMPDIR", "LANG", "TAB_SESSION_MODEL_DIR", "PYTHONDONTWRITEBYTECODE",
                     "SSL_CERT_FILE", "XDG_CACHE_HOME", "TAB_SESSION_RUNTIME", "TAB_SESSION_ENGINE_REVISION", "OPENBLAS_NUM_THREADS") if name in os.environ}
                 if key is not None:
                     env["OPENROUTER_API_KEY"] = key

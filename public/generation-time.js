@@ -1,7 +1,11 @@
 // Wall time in seconds. The calibration set contains three hosted 15-second
 // previews and three hosted 96–275-second tracks. Queueing before a job and
 // uncached full-track downloads were not measured.
-export function stageTimes({seconds, preview, catalog}) {
+export function reviewBlocks(seconds) {
+  return Math.ceil(seconds / 15);
+}
+
+export function stageTimes({seconds, preview, catalog, reviewEngine}) {
   const previewScale = Math.min(1, seconds / 15);
   // Uncached previews took 20–26 s. For a new full track the low end
   // allows for fixed startup, the high end scales that observed rate.
@@ -10,12 +14,13 @@ export function stageTimes({seconds, preview, catalog}) {
   const gemini = preview ? [Math.max(2, 45 * previewScale), Math.max(5, 75 * previewScale)]
     : [Math.max(2, 1.2 * seconds), Math.max(5, 2.6 * seconds)];
 
-  return {prepare, detect, gemini};
+  const blocks = reviewBlocks(seconds);
+  return {prepare, detect, review:reviewEngine === 'astra' ? [120 * blocks, 420 * blocks] : gemini};
 }
 
 export function totalTime(stages, primary) {
   const included = [stages.prepare, stages.detect];
-  if (primary) included.push(stages.gemini);
+  if (primary) included.push(stages.review);
   return included.reduce(([low, high], stage) => [low + stage[0], high + stage[1]], [0, 0]);
 }
 
@@ -24,7 +29,7 @@ export function formatTime([low, high]) {
   const [divisor, unit, increment] = high >= 7200 ? [3600, 'hr', .5]
     : high >= 120 ? [60, 'min', 1] : [1, 'sec', 1];
   if (low < divisor && divisor > 1) {
-    const short = formatTime([low, low]);
+    const short = low >= 60 ? Math.floor(low / 60) + ' min' : Math.floor(low) + ' sec';
     return short + '–' + Math.ceil(high / divisor / increment) * increment + ' ' + unit;
   }
   const start = Math.floor(low / divisor / increment) * increment;

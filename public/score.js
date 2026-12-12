@@ -9,31 +9,79 @@ function element(tag, className, text) {
   return node;
 }
 
-function barWidth(bar) {
-  const wide = bar.events.some(event => event.notes.some(note => note.fret >= 10 || note.harmonic_touch_fret));
-  return barPadding + Math.max(1, bar.events.length) * (wide ? columnWidth : 21);
-}
+// Keep a passage intact if it fits. For longer passages, let the section
+// layout choose breaks between attacks, never inside a chord. This lets the
+// next passage share the row instead of stretching a short tail across it.
+export function systemsFor(bars, width) {
+  const units = [];
+  for (const bar of bars) {
+    const wide = bar.events.some(event => event.notes.some(note => note.fret >= 10 || note.harmonic_touch_fret));
+    const step = wide ? columnWidth : 21;
+    const size = Math.max(1, bar.events.length) * step;
+    if (barPadding + size <= width || bar.events.length < 2) {
+      units.push({ bar, offset: 0, size });
+    } else {
+      for (let offset = 0; offset < bar.events.length; offset++) {
+        units.push({ bar, offset, size: step });
+      }
+    }
+  }
 
-// Choose breaks for a whole musical section, so its last system isn't left
-// with one short measure when the previous systems could share the space.
-function systemsFor(bars, width) {
-  const options = Array(bars.length + 1);
-  options[bars.length] = { cost: 0 };
-  for (let start = bars.length - 1; start >= 0; start--) {
+  const options = Array(units.length + 1);
+  options[units.length] = { cost: 0 };
+  for (let start = units.length - 1; start >= 0; start--) {
     let used = 0;
-    for (let end = start + 1; end <= bars.length; end++) {
-      used += barWidth(bars[end - 1]);
+    for (let end = start + 1; end <= units.length; end++) {
+      const { bar, offset, size } = units[end - 1];
+      used += size;
+      if (end === start + 1 || !offset) used += barPadding;
       if (used > width && end > start + 1) break;
       const slack = 1 - used / width;
-      const cost = 1 + slack ** 2 * (end === bars.length ? 0.7 : 1) + options[end].cost;
+      // Favor bar lines and avoid stranding just one or two attacks at a break.
+      const split = units[end]?.offset;
+      const penalty = split ? (Math.min(split, bar.events.length - split) < 3 ? 1.25 : 0.05) : 0;
+      const cost = 1 + slack ** 2 + penalty + options[end].cost;
       if (!options[start] || cost < options[start].cost) options[start] = { cost, end };
     }
   }
+
   const systems = [];
-  for (let start = 0; start < bars.length; start = options[start].end) {
-    systems.push(bars.slice(start, options[start].end));
+  for (let start = 0; start < units.length; start = options[start].end) {
+    const parts = [];
+    const end = options[start].end;
+    for (let i = start; i < end; i++) {
+      const { bar, offset } = units[i];
+      if (i !== start && offset) continue;
+      const limit = units[end]?.bar === bar ? units[end].offset : bar.events.length;
+      parts.push({ number: bar.number, continued: offset > 0, events: bar.events.slice(offset, limit) });
+    }
+    systems.push(parts);
   }
   return systems;
+}
+
+// The scroll position follows the latest attack, even in the gap between
+// its release and the next attack. Only the visible highlight expires.
+export function createScoreCursor(buttons) {
+  let position = null;
+  let highlighted = null;
+
+  function setActive(id, sounding = true) {
+    const next = buttons.get(id) ?? null;
+    const moved = next !== position;
+    position = next;
+    const highlight = sounding ? next : null;
+    if (highlight !== highlighted) {
+      highlighted?.classList.remove('active');
+      highlighted?.removeAttribute('aria-current');
+      highlight?.classList.add('active');
+      highlight?.setAttribute('aria-current', 'true');
+      highlighted = highlight;
+    }
+    return moved;
+  }
+
+  return { setActive, get position() { return position; } };
 }
 
 export function mountScore(sheet, score, seek, signal, christmasHighlights = false) {
@@ -50,8 +98,9 @@ export function mountScore(sheet, score, seek, signal, christmasHighlights = fal
     events: score.events.filter(event => event.measure === measure.number)
   }));
   const page = element('div', 'score-page');
+  page.style.setProperty('--string-count', (score.stringLabels ?? strings).length);
   sheet.replaceChildren(page);
-  let active = null;
+  const cursor = createScoreCursor(buttons);
   let current = null;
   let barNodes = new Map();
   let renderedWidth = 0;
@@ -62,10 +111,10 @@ export function mountScore(sheet, score, seek, signal, christmasHighlights = fal
     button.dataset.event = event.id;
     const notes = event.notes.map(note => {
       const touch = note.harmonic_touch_fret;
-      const fret = element('span', 'fret', String(note.fret) + (touch ? '°' : ''));
+      const fret = element('span', 'fret', String(note.fret) + (touch ? '°' : note.slide_to_fret ? '/' : ''));
       fret.style.gridArea = note.string + ' / 1';
       button.append(fret);
-      return 'string ' + note.string + ', fret ' + note.fret + (touch ? ', touch fret ' + touch : '');
+      return 'string ' + note.string + ', fret ' + note.fret + (touch ? ', touch fret ' + touch : note.slide_to_fret ? ', slide to fret ' + note.slide_to_fret : '');
     });
     button.title = 'Passage ' + event.measure + ', ' + event.time.toFixed(2) + ' seconds, ' + notes.join(' and ');
     button.setAttribute('aria-label', button.title);
@@ -195,9 +244,11 @@ export function mountScore(sheet, score, seek, signal, christmasHighlights = fal
       const bar = element('div', 'score-bar');
       bar.style.flexGrow = Math.max(1, part.events.length);
       bar.dataset.measure = part.number;
-      const label = element('span', 'score-bar-number', String(part.number) + (part.continued ? '↪' : ''));
-      label.setAttribute('aria-hidden', 'true');
-      bar.append(label);
+      if (!part.continued) {
+        const label = element('span', 'score-bar-number', String(part.number));
+        label.setAttribute('aria-hidden', 'true');
+        bar.append(label);
+      }
       for (const event of part.events) {
         bar.append(buttons.get(event.id));
         event.notes.filter(note => note.harmonic_touch_fret).forEach(note => {
@@ -225,20 +276,15 @@ export function mountScore(sheet, score, seek, signal, christmasHighlights = fal
     const anchor = Array.from(page.children).find(row => row.getBoundingClientRect().bottom > top);
     const anchorEvent = anchor?.querySelector('.attack');
     const offset = anchor ? anchor.getBoundingClientRect().top - top : 0;
-    const maxEvents = Math.max(1, Math.floor((width - barPadding) / columnWidth));
     const sections = [];
     for (const bar of bars) {
-      if (!sections.length || headings.has(bar.number)) sections.push({ heading: headings.get(bar.number), parts: [] });
-      const parts = sections.at(-1).parts;
-      if (bar.events.length <= maxEvents) parts.push(bar);
-      else for (let i = 0; i < bar.events.length; i += maxEvents) {
-        parts.push({ number: bar.number, continued: i > 0, events: bar.events.slice(i, i + maxEvents) });
-      }
+      if (!sections.length || headings.has(bar.number)) sections.push({ heading: headings.get(bar.number), bars: [] });
+      sections.at(-1).bars.push(bar);
     }
     barNodes = new Map();
     const fragment = document.createDocumentFragment();
     for (const section of sections) {
-      systemsFor(section.parts, width).forEach((parts, index) => {
+      systemsFor(section.bars, width).forEach((parts, index) => {
         fragment.append(renderSystem(parts, index === 0 && section.heading));
       });
     }
@@ -252,18 +298,6 @@ export function mountScore(sheet, score, seek, signal, christmasHighlights = fal
       if (bounds.top < top) sheet.scrollTop += bounds.top - top;
       else if (bounds.bottom > top + sheet.clientHeight) sheet.scrollTop += bounds.bottom - top - sheet.clientHeight;
     }
-  }
-
-  function setActive(id) {
-    if (id === active) return false;
-    const previous = buttons.get(active);
-    previous?.classList.remove('active');
-    previous?.removeAttribute('aria-current');
-    active = id;
-    const next = buttons.get(id);
-    next?.classList.add('active');
-    next?.setAttribute('aria-current', 'true');
-    return true;
   }
 
   function setMeasure(number) {
@@ -280,20 +314,27 @@ export function mountScore(sheet, score, seek, signal, christmasHighlights = fal
     if (explicit) resumeFollowAt = 0;
     else if (touching || performance.now() < resumeFollowAt) return;
     // A delayed media seeking event can arrive just after pointer release.
-    if (lastScrubbed && lastScrubbed === buttons.get(active)) return;
+    if (lastScrubbed && lastScrubbed === cursor.position) return;
     lastScrubbed = null;
-    const bar = parts.find(part => part.contains(buttons.get(active) ?? null)) ?? parts[0];
+    const bar = parts.find(part => part.contains(cursor.position)) ?? parts[0];
     const row = bar.closest('.score-system');
     const distance = row.getBoundingClientRect().top - sheet.getBoundingClientRect().top - sheet.clientTop;
     if (distance < -1 || distance + row.offsetHeight > sheet.clientHeight + 1) sheet.scrollTop += distance;
   }
 
   layout();
-  const observer = new ResizeObserver(layout);
+  // Reflowing the score changes its own height. Wait for the next frame so
+  // resizing the player cannot trigger another resize in the same delivery.
+  let pendingLayout;
+  const observer = new ResizeObserver(() => {
+    cancelAnimationFrame(pendingLayout);
+    pendingLayout = requestAnimationFrame(layout);
+  });
   observer.observe(page);
   signal.addEventListener('abort', () => {
     observer.disconnect();
+    cancelAnimationFrame(pendingLayout);
     sheet.classList.remove('scrubbing');
   }, {once:true});
-  return { setActive, follow, setMeasure };
+  return { setActive: cursor.setActive, follow, setMeasure };
 }

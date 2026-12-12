@@ -1,0 +1,306 @@
+/* A playable draft moves #add-song out of .video-stage. At that point the
+   regular score and playback layout takes over, including on small screens. */
+.checkout-account, #return-player span { display:none; }
+:root:has(> .player-checkout, > .player-job .video-stage > #add-song:not([hidden])) {
+  color-scheme:dark;
+  --outer:#0c0c0d;
+  --paper:var(--outer);
+  --ink:#fafafa;
+  --muted:#b1b1b7;
+  --rule:#38383c;
+  --menu-paper:#1b1b1e;
+  --accent:#fff;
+  --inset:clamp(18px,5vw,28px);
+  --space:clamp(18px,3svh,28px);
+  font-size:15px;
+  line-height:1.4;
+  -webkit-font-smoothing:antialiased;
+}
+:is(.player-checkout,.player-job:has(.video-stage > #add-song:not([hidden]))) {
+  & main {
+    display:block;
+    place-items:normal;
+    width:min(100%,570px);
+    height:auto;
+    min-height:100dvh;
+    padding:0 var(--inset) max(32px,env(safe-area-inset-bottom));
+    border:0;
+  }
+  & :is(#snow-toggle,.snowfall) { display:none; }
+  & .song-nav {
+    position:relative;
+    min-height:0;
+    align-items:center;
+    padding:max(8px,env(safe-area-inset-top)) 0 0;
+  }
+  & #return-player {
+    display:flex;
+    gap:6px;
+    flex-basis:auto;
+    margin:0;
+    font-size:14px;
+    text-decoration:none;
+  }
+  & #connection-message { padding:10px 0; font-size:14px; border:0; }
+  & :focus-visible:not(:where(#youtube-url)) { outline:2px solid #c3d4ff; outline-offset:3px; }
+  & #signin-dialog { border-radius:18px; background:#19191c; }
+  & #signin-dialog::backdrop { background:#000b; }
+  & #signin-title { font:italic 27px/1.15 Georgia,serif; letter-spacing:-.035em; }
+  & #signin-title:focus { outline:none; }
+  & #signin-dialog button { border-radius:30px; padding-inline:14px; min-height:44px; }
+  & #signin-dialog form:has(#signin-existing:not([hidden])) button { width:100%; }
+  & #signin-dialog .signin-note { font-size:14px; }
+  & #signin-grant { color:var(--ink); }
+}
+
+.player-checkout {
+  /* The score workspace can be hidden here even after startup has finished. */
+  & main > .workspace, & .song-heading, & main:has(.workspace) > #startup { display:none; }
+  & main > #startup + .song-nav:not([hidden]) { display:flex; width:100%; gap:12px; }
+  & main:has(> .workspace[hidden]) > #connection-message { display:block; }
+  & #return-player span { display:inline; }
+  & .checkout-account {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-left:auto;
+    font-size:14px;
+  }
+  & #connection { margin:0; font:inherit; }
+  & #saved-tabs { flex-shrink:0; }
+  & summary::-webkit-details-marker { display:none; }
+  & :is(#library-signin,.checkout-account summary) {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin:0;
+    padding:0;
+    color:var(--ink);
+    border:0;
+    background:none;
+    min-height:44px;
+    list-style:none;
+  }
+  & .checkout-account summary::after {
+    content:"";
+    width:6px;
+    height:6px;
+    border:solid currentColor;
+    border-width:0 1.5px 1.5px 0;
+    transform:translateY(-2px) rotate(45deg);
+  }
+  & .checkout-account details[open] summary::after { transform:translateY(2px) rotate(225deg); }
+  & .connection-menu {
+    position:absolute;
+    z-index:1;
+    right:0;
+    top:100%;
+    width:min(320px,100%);
+    max-height:min(60dvh,420px);
+    overflow:auto;
+    overscroll-behavior:contain;
+    background:var(--menu-paper);
+    border:1px solid var(--rule);
+    border-radius:14px;
+    padding:16px;
+    box-shadow:0 12px 36px #0007;
+  }
+  & .connection-menu p { font-size:14px; }
+  & .connection-menu button, & .connection-menu .text-link { min-height:36px; }
+  & #saved-list { gap:0; overflow-wrap:anywhere; }
+  & #saved-list a { display:block; text-decoration:none; padding:10px 0; }
+  & #saved-list a + a { border-top:1px solid var(--rule); }
+  & #saved-list small { display:block; margin-top:3px; color:var(--muted); font-size:13px; }
+
+  & #generation-form { margin-top:clamp(14px,4svh,48px); }
+  & #transcribe-title {
+    font:italic clamp(32px,8.6vw,40px)/1.12 Georgia,serif;
+    letter-spacing:-.04em;
+  }
+  & .intro { margin:8px 0 var(--space); color:#c3c3c8; font-size:16px; text-wrap:pretty; }
+  & :is(label,legend) { font-weight:600; }
+  & .link-field {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:8px;
+    padding-inline:14px;
+    background:#18181b;
+    border:1px solid var(--rule);
+    border-radius:12px;
+    color:var(--muted);
+  }
+  & .link-field:focus-within { border-color:#c3d4ff; }
+  & .link-field:has([aria-invalid=true]) { border-color:#ffaba4; }
+  & #youtube-url {
+    flex:1;
+    min-width:0;
+    height:48px;
+    font:400 16px/1.25 "Instrument Sans",sans-serif;
+    background:transparent;
+    color:var(--ink);
+    border:0;
+    padding:0;
+    outline:none;
+  }
+  & .link-field:has(:focus-visible) { outline:2px solid #c3d4ff; outline-offset:2px; }
+  & #youtube-url::placeholder { color:#97979f; }
+  & :is(#link-help,#checkout-error,#review-summary,#checkout-billing,#remote-limit-note,#checkout-status) {
+    margin-top:6px;
+    color:var(--muted);
+    font-size:14px;
+  }
+  & :is(#checkout-error,#checkout-status):empty { display:none; }
+  & #checkout-error { color:#ffaba4; }
+  & #remote-limit-note { color:var(--ink); }
+  & #checkout-status { text-align:center; }
+  & .review-choice {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:44px;
+    margin:calc(var(--space) - 9px) 0 -8px;
+    cursor:pointer;
+  }
+  & #plan-primary {
+    appearance:none;
+    width:44px;
+    height:26px;
+    margin:0;
+    padding:3px;
+    border:0;
+    border-radius:18px;
+    background:#54545a;
+    color:#fff;
+    cursor:pointer;
+  }
+  & #plan-primary::before {
+    content:"";
+    display:block;
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    background:currentColor;
+  }
+  & #plan-primary:checked { background:var(--ink); color:var(--paper); }
+  & #plan-primary:checked::before { transform:translateX(18px); }
+  & .length-options { min-width:0; margin:var(--space) 0 0; border:0; padding:0; }
+  & .length-options legend { padding:0; }
+  & .length-options label {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    align-items:center;
+    gap:12px;
+    margin-top:8px;
+    padding:12px 14px;
+    border:1px solid var(--rule);
+    border-radius:12px;
+    cursor:pointer;
+    line-height:1.25;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+  }
+  & .length-options label:has(:checked) { border-color:#e4e4e7; background:#1b1b1d; }
+  & .length-options input { width:18px; height:18px; margin:0; accent-color:white; cursor:pointer; }
+  & .length-options span:last-child { text-align:right; }
+  & .length-options strong { font-weight:600; }
+  & .length-options small { display:block; color:var(--muted); font-size:13px; margin-top:4px; font-weight:400; }
+  & #checkout-billing { margin-top:10px; }
+  & #remote-open {
+    display:block;
+    width:100%;
+    margin-top:var(--space);
+    padding:12px 16px;
+    min-height:50px;
+    background:var(--ink);
+    color:var(--paper);
+    border:0;
+    border-radius:40px;
+    font-size:16px;
+    font-weight:600;
+  }
+  & #remote-open:disabled { opacity:.65; }
+  & :is(#legacy-resume,#local-open) {
+    width:100%;
+    background:none;
+    border:0;
+    min-height:44px;
+    color:var(--muted);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    font-size:14px;
+  }
+  & .checkout-study { color:var(--muted); font-size:14px; border-bottom:1px solid var(--rule); }
+  & .checkout-study:first-of-type { margin-top:16px; }
+  & .checkout-study summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:48px;
+    list-style:none;
+    font-weight:500;
+    color:#d7d7dc;
+  }
+  & .checkout-study summary::after { content:"+"; font-size:20px; font-weight:400; }
+  & .checkout-study[open] summary::after { content:"−"; }
+  & .checkout-study p { margin-bottom:14px; }
+  & .checkout-study dl div { display:flex; justify-content:space-between; gap:8px; color:var(--ink); padding-block:3px; }
+  & .checkout-study dd { margin:0; font-variant-numeric:tabular-nums; }
+}
+
+/* The header can still open the library while a job is processing. */
+.player-job:has(.video-stage > #add-song:not([hidden])) {
+  & :is(.score,.transport,#review) { display:none; }
+  & .song-heading { padding:0 0 0 10px; }
+  & h1 { font:italic 26px/1.2 Georgia,serif; letter-spacing:-.03em; }
+  & .picker-list button:is(:hover,[aria-current]) { background:#313135; }
+  & .workspace { display:block; border:0; margin-top:clamp(48px,20svh,190px); }
+  & .video-stage { aspect-ratio:auto; overflow:visible; background:none; }
+  & .video-stage > #add-song {
+    position:static;
+    height:auto;
+    padding:0;
+    overflow:visible;
+    background:none;
+    --paper:#f7f7f7;
+    --ink:#f7f7f7;
+    --muted:#b1b1b7;
+    --rule:#535358;
+  }
+  & #job-steps { margin:0 auto 32px; }
+  & #job-steps li { font-size:13px; }
+  & #job-phase { font:italic clamp(24px,6.5vw,32px)/1.15 Georgia,serif; letter-spacing:-.03em; }
+  & .job-count { margin:20px 0 8px; font-size:14px; }
+  & #job-hint { font-size:14px; }
+  & .generation-feedback { width:min(100%,27rem); margin:auto; font-size:15px; }
+  & .generation-feedback button { min-height:44px; }
+}
+
+@media (hover:hover) {
+  .player-checkout .length-options label:not(:has(:checked)):hover { border-color:#89898d; }
+  .player-checkout :is(#return-player,#library-signin,#remote-open,.checkout-account summary):hover { opacity:.82; }
+  .player-checkout #saved-list a:hover { text-decoration:underline; }
+}
+@media (max-height:740px) {
+  .player-checkout {
+    --space:16px;
+    & #generation-form { margin-top:12px; }
+    & .intro { font-size:15px; }
+    & #youtube-url { height:44px; }
+    & .length-options label { padding-block:10px; }
+    & #remote-open { min-height:46px; }
+  }
+}
+@media (max-width:370px) {
+  .player-checkout {
+    & .length-options label { gap:8px; padding-inline:10px; font-size:14px; }
+    & .checkout-account { gap:10px; font-size:13px; }
+    & #return-player span { display:none; }
+    & #signin-dialog form button { width:100%; }
+  }
+}
+@media (forced-colors:active) {
+  .player-checkout #plan-primary { appearance:auto; }
+  .player-checkout #plan-primary::before { display:none; }
+  .player-checkout .length-options label:has(:checked) { border-color:Highlight; }
+}

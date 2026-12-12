@@ -54,3 +54,31 @@ test('private job reads stop on navigation or deadline, including a pending body
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.equal(deadline.reason.name,'TimeoutError');
 });
+
+test('Astra reports progress in passes without changing legacy meters', () => {
+  const processing = {status:'processing',stage:'Astra · 2 of 6 passes'};
+  assert.deepEqual(reviewProgress(processing.stage), {
+    phase:'Reviewing the tab', label:'GPT-6.3 Astra', count:'2 of 6 passes', done:2, total:6, metered:true,
+  });
+  assert.deepEqual(stepStates(processing,new Set()),['complete','complete','current','unconfirmed']);
+});
+
+test('ready Astra scores use saved pass coverage even when polling misses the last pass', () => {
+  const done = new Set();
+  const job = {reviewEngine:'astra', status:'processing', stage:'Astra · 3 of 4 passes'};
+  assert.equal(stepStates(job, done)[2], 'current');
+  assert.equal(stepStates({...job,stage:'Preparing the score and downloads'}, done)[2], 'unconfirmed');
+  const ready = reviewCoverage => stepStates({...job,status:'ready',reviewCoverage}, done)[2];
+  assert.equal(ready({reviewed:4,total:4}), 'complete');
+  assert.equal(ready({reviewed:3,total:4}), 'incomplete');
+  assert.equal(ready({reviewed:0,total:4}), 'incomplete');
+  for (const invalid of [undefined, {}, {reviewed:0,total:0}, {reviewed:5,total:4}, {reviewed:-1,total:4}]) {
+    assert.equal(ready(invalid), 'unconfirmed');
+  }
+});
+
+test('primary coverage alone cannot confirm legacy second reviews or override audio-only mode', () => {
+  const ready = {status:'ready',reviewCoverage:{reviewed:4,total:4}};
+  assert.equal(stepStates(ready,new Set())[2], 'unconfirmed');
+  assert.equal(stepStates({...ready,primaryReviewEnabled:false},new Set())[2], 'skipped');
+});

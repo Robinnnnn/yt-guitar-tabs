@@ -8,7 +8,7 @@ def shapes(notes, tuning, frets):
         [(i, n["pitch"] - p) for i, p in enumerate(tuning, 1) if 0 <= n["pitch"] - p <= frets]
         for n in notes
     ]
-    if len(pools) > 6:
+    if len(pools) > len(tuning):
         return []
     possible = []
     for grip in product(*pools):

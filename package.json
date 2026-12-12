@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/build-nocturne-media.mjs",
     "dev": "node server.js",
     "start": "node server.js",
     "test": "node --test",
-    "build": "python3 scripts/build-media-parts.py && python3 scripts/build-review-frames.py",
+    "build": "node scripts/build-nocturne-media.mjs && python3 scripts/build-media-parts.py && python3 scripts/build-review-frames.py",
     "deploy": "wrangler deploy --containers-rollout none",
     "pretest": "cmp .agents/skills/yt-guitar-tabs/SKILL.md public/local/SKILL.md && python3 scripts/build-runner-release.py",
     "predeploy": "python3 scripts/build-runner-release.py",

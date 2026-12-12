@@ -105,6 +105,10 @@ test('private library survives a closed browser, runner loss and partial archive
   assert.equal((await (await read()).json()).status,'ready');
   await call('observe',{summary:{status:'processing'},options:{revision:1,resume:true}});
   running = true; version = 2;
+  await call('observe',{summary:{status:'ready'},options:{revision:2}});
+  // A cache miss here routes the browser to the just-completed runner files.
+  assert.equal((await read({file:'score.json'})).status,503);
+  assert.equal((await read({file:'generation-cost.json'})).status,503);
   await call('cron');
   const changed = await (await read()).json();
   assert.equal(changed.secondaryBudgetUsd,0.0123);
@@ -137,10 +141,21 @@ test('private library survives a closed browser, runner loss and partial archive
   running = true;
   await call('cron');
   assert.equal((await (await call('reserve',{id:orphan,spec})).json()).requestedSecondaryBudgetUsd,0.5);
+
+  const astraId = crypto.randomUUID();
+  const astraSpec = {...spec, runnerId:crypto.randomUUID(), secondaryBudgetUsd:0,
+    requestedSecondaryBudgetUsd:0, primaryReviewEnabled:true, reviewEngine:'astra'};
+  await call('reserve',{id:astraId,spec:astraSpec});
+  await call('observe',{id:astraId,summary:{status:'processing'},options:{revision:0}});
+  await call('cron');
+  const archived = await (await read({id:astraId})).json();
+  assert.equal(archived.status,'ready');
+  assert.equal(archived.reviewEngine,'astra');
+  assert.equal((await (await call('list')).json()).find(job => job.id === astraId).reviewEngine,'astra');
 });
 
 test('legacy allowance replays read runner status without opening a grant or starting reviews', async () => {
-  const source = {requestId:crypto.randomUUID(), videoId:'jNQXAC9IVRw', mode:'full', startSeconds:0};
+  const source = {requestId:crypto.randomUUID(), videoId:'practice005', mode:'full', startSeconds:0};
   for (const allowance of [undefined,0.5]) {
     const record = {...source, runnerId:crypto.randomUUID(), secondaryBudgetUsd:allowance};
     for (const resumeReviews of [undefined,true]) {

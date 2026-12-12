@@ -9,11 +9,11 @@
   overflow-anchor: none;
 }
 .score-system { position: relative; padding: 9px 0 10px; }
-/* Regular systems have a fixed six-string staff. Reserve that exact height so
+/* Reserve the height of the string staff so
    the browser can skip offscreen notes without moving the scrollbar. */
 .score-system:not(:has(.score-harmonics)) {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto calc(6 * var(--string-gap) + 15px);
+  contain-intrinsic-block-size: auto calc(var(--string-count, 6) * var(--string-gap) + 15px);
 }
 .score-staff {
   position: relative;
@@ -22,7 +22,7 @@
 }
 .score-strings, .score-page .attack {
   display: grid;
-  grid-template-rows: repeat(6, var(--string-gap));
+  grid-template-rows: repeat(var(--string-count, 6), var(--string-gap));
   justify-items: center;
   align-items: center;
 }

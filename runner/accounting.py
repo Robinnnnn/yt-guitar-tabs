@@ -106,7 +106,7 @@ class Ledger:
                              reply["model"], reply.get("cost_usd"))
 
     def post(self, send, input_type, url, **kwargs):
-        if url not in (DECISIONS, CHAT):
+        if url not in (DECISIONS, CHAT, "https://openrouter.ai/api/v1/responses"):
             return send(url, **kwargs)
         model = kwargs["json"]["model"]
         with self.db() as db:
