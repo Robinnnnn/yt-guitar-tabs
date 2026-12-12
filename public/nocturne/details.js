@@ -1,3 +1,5 @@
+import { mountSheet } from './sheets.js';
+
 // Use the links published by each performer, not a search for the song
 // title. Only a verified tab of the artist's own arrangement gets a CTA.
 const artists = {
@@ -109,19 +111,7 @@ export function mountDetails(film) {
   for (const event of ['loadeddata', 'canplay', 'play', 'pause', 'seeking', 'seeked', 'emptied', 'error']) {
     film.addEventListener(event, sync);
   }
-  trigger.onclick = () => {
-    expand(false);
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    trigger.setAttribute('aria-expanded', 'true');
-  };
-  dialog.onclose = () => trigger.setAttribute('aria-expanded', 'false');
-  dialog.onclick = event => {
-    if (event.target === dialog) dialog.close();
-  };
-  // Keep player shortcuts out of the modal. Native Escape and Tab still work.
-  dialog.onkeydown = event => event.stopPropagation();
-  dialog.querySelector('#close-details').onclick = () => dialog.close();
+  mountSheet(trigger, dialog, () => expand(false));
 
   return song => {
     if (dialog.open) dialog.close();

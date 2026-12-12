@@ -1,3 +1,4 @@
+import { mountSheet } from './sheets.js';
 import { mountDetails } from './details.js';
 import { libraryEntries, mountPicker } from '../song-picker.js';
 import { rememberPlayer } from './checkout.js';
@@ -479,8 +480,7 @@ $('#movie').onkeydown = (e) => {
     toggle();
   }
 };
-const settings = $('#settings');
-const prefs = $('#prefs');
+mountSheet($('#prefs'), $('#settings'));
 const colorPreference = 'nocturne.color';
 const colors = $('#colors');
 function applyColor(input) {
@@ -509,16 +509,6 @@ scrubSound.onchange = () => {
     scrub?.prepare();
   }
 };
-prefs.onclick = () => {
-  settings.showModal();
-  prefs.setAttribute('aria-expanded', 'true');
-  scrubSound.focus({ preventScroll: true });
-};
-settings.onclose = () => prefs.setAttribute('aria-expanded', 'false');
-settings.onclick = event => {
-  if (event.target === settings) settings.close();
-};
-$('#close').onclick = () => settings.close();
 $('#sound').onclick = () => {
   v.muted = !v.muted;
   $('#sound').setAttribute('aria-pressed', v.muted);
@@ -566,7 +556,7 @@ if (!document.fullscreenEnabled) $('#enlarge').hidden = true;
 $('#enlarge').onclick = () =>
   document.fullscreenElement ? document.exitFullscreen() : $('#phone').requestFullscreen();
 document.addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || settings.open || !$('#song-list').hidden || e.target === seek) return;
+  if (e.defaultPrevented || e.target.closest?.('dialog') || !$('#song-list').hidden || e.target === seek) return;
   if (e.key === ' ' && !e.target.matches('button')) {
     e.preventDefault();
     toggle();

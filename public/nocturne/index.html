@@ -8,6 +8,7 @@
     <meta name="robots" content="noindex" />
     <link rel="stylesheet" href="./player.css" />
     <link rel="stylesheet" href="./song-menu.css" />
+    <link rel="stylesheet" href="./sheets.css" />
     <link rel="stylesheet" href="./details.css" />
     <script type="module" src="./player.js"></script>
   </head>
@@ -23,6 +24,7 @@
 
         <path id="skip-arc" d="M14 4.5a10.5 10.5 0 1 1-9.4 5.8M17.7 1.5l-4 3 4 3" />
         <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6" /></symbol>
+        <symbol id="sheet-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
         <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
         <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
         <symbol id="youtube" viewBox="0 0 24 24">
@@ -134,14 +136,14 @@
           <div id="alert" role="status" hidden></div>
           <dialog id="details" aria-labelledby="details-song">
             <div class="sheet">
-              <header class="line">
+              <header tabindex="-1" autofocus>
                 <h2>
                   <a id="details-video" target="_blank" rel="noopener noreferrer">
                     <span id="details-song"></span><svg aria-hidden="true"><use href="#external"/></svg>
                   </a>
                 </h2>
-                <button id="close-details" class="center" type="button" aria-label="Close song details" autofocus>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+                <button class="sheet-close" type="button" aria-label="Close song details">
+                  <svg aria-hidden="true"><use href="#sheet-x"/></svg>
                 </button>
               </header>
               <div class="line artist-row">
@@ -172,10 +174,10 @@
           </dialog>
           <dialog id="settings" aria-labelledby="settings-title">
             <div class="sheet">
-              <header>
+              <header class="center" tabindex="-1" autofocus>
                 <h2 id="settings-title">Settings</h2>
-                <button aria-label="Close settings" id="close" class="center">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+                <button class="sheet-close" type="button" aria-label="Close settings">
+                  <svg aria-hidden="true"><use href="#sheet-x"/></svg>
                 </button>
               </header>
               <fieldset id="colors">
