@@ -133,6 +133,8 @@ export function pixelCheers(events, accents, strings, session = 0) {
   const pickWord = cheerPicker();
   const lastUsed = Array(strings + 1).fill(-Infinity);
   for (const [index, { notes, impact }] of accents) {
+    // Accents already group rolls and count each string once. Keep dyad hearts quiet.
+    if (notes.length < 3) continue;
     const time = events[index].time;
     const random = pluckRandom(notes[0], session);
     const last = cheers.at(-1);

@@ -10,7 +10,16 @@ const events = Array.from({length: 72}, (_, i) => {
 });
 const accents = chordAccents(events);
 
-test('Pixel cheers follow every heart, spread across nearby gaps and replay consistently', () => {
+test('Pixel keeps two-note hearts but saves words for three or more strings', () => {
+  const hits = [[1, 2], [1, 2, 3], [1, 1, 2], [1, 3, 5, 6]].map((strings, time) => ({
+    time, notes: strings.map(string => ({ string, start: time, end: time + 0.3 })),
+  }));
+  const hearts = chordAccents(hits);
+  assert.deepEqual([...hearts.keys()], [0, 1, 2, 3]);
+  assert.deepEqual(pixelCheers(hits, hearts, 6).map(c => c.index), [1, 3]);
+});
+
+test('Pixel cheers follow three-string chords, spread across nearby gaps and replay consistently', () => {
   const cues = pixelCheers(events, accents, 6, 32);
   assert.deepEqual(cues, pixelCheers(events, accents, 6, 32));
   assert.notDeepEqual(cues, pixelCheers(events, accents, 6, 84));
