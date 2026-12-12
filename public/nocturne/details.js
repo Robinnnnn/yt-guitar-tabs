@@ -1,4 +1,4 @@
-import { mountSheet } from './sheets.js';
+import { mountSheet, setCuratedLink } from './sheets.js';
 
 // Use the links published by each performer, not a search for the song
 // title. Only a verified tab of the artist's own arrangement gets a CTA.
@@ -75,35 +75,38 @@ export function songDetails(song) {
   };
 }
 
-function artistLink(service, url, artist, iconOnly) {
-  const a = document.createElement('a');
-  a.href = url;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
-  if (iconOnly) {
-    a.title = service;
-    a.setAttribute('aria-label', artist + ' on ' + service);
-  } else a.append(service);
+const serviceIcons = {
+  'Apple Music': 'apple-music',
+  'Buy Me a Coffee': 'coffee',
+  'Guitar school': 'guitar-school',
+  Lessons: 'guitar-school',
+  HearNow: 'music',
+  Arrangements: 'sheet-music',
+  'Other tab stores': 'sheet-music',
+};
+
+function icon(id) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('aria-hidden', 'true');
   const use = document.createElementNS(svg.namespaceURI, 'use');
-  use.setAttribute('href', '#' + (iconOnly ? service.toLowerCase() : 'external'));
+  use.setAttribute('href', '#' + id);
   svg.append(use);
-  a.append(svg);
+  return svg;
+}
+
+function artistLink(service, url, artist) {
+  const a = document.createElement('a');
+  setCuratedLink(a, url);
+  a.setAttribute('aria-label', service + ' · ' + artist);
+  a.append(icon(serviceIcons[service] ?? service.toLowerCase()), service, icon('external'));
   return a;
 }
 
 export function mountDetails(film) {
   const trigger = document.querySelector('#show-details');
   const dialog = document.querySelector('#details');
-  const more = dialog.querySelector('#more-profiles');
   const links = dialog.querySelector('#artist-links');
   const support = dialog.querySelector('#artist-tab');
-  function expand(show) {
-    links.hidden = !show;
-    more.setAttribute('aria-expanded', String(show));
-  }
-  more.onclick = () => expand(links.hidden);
   function sync() {
     trigger.hidden = !film.paused || film.seeking || film.readyState < 2 || !!film.error;
     if (!film.paused && dialog.open) dialog.close();
@@ -111,7 +114,7 @@ export function mountDetails(film) {
   for (const event of ['loadeddata', 'canplay', 'play', 'pause', 'seeking', 'seeked', 'emptied', 'error']) {
     film.addEventListener(event, sync);
   }
-  mountSheet(trigger, dialog, () => expand(false));
+  mountSheet(trigger, dialog);
 
   return song => {
     if (dialog.open) dialog.close();
@@ -121,19 +124,19 @@ export function mountDetails(film) {
     dialog.querySelector('#details-artist').textContent = info.artist;
     const video = dialog.querySelector('#details-video');
     if (info.video) {
-      video.href = info.video;
+      setCuratedLink(video, info.video);
       video.setAttribute('aria-label', song.title + ' on YouTube');
     } else {
       video.removeAttribute('href');
       video.removeAttribute('aria-label');
     }
-    dialog.querySelector('.artist-row nav').hidden = !Object.keys(info.profiles).length && !Object.keys(info.more).length;
+    const profiles = Object.entries({ ...info.profiles, ...info.more });
     dialog.querySelector('#artist-profiles').replaceChildren(
-      ...Object.entries(info.profiles).map(([name, url]) => artistLink(name, url, info.artist, true)));
-    links.replaceChildren(...Object.entries(info.more).map(([name, url]) => artistLink(name, url, info.artist, false)));
-    more.hidden = !links.childElementCount;
+      ...profiles.map(([name, url]) => artistLink(name, url, info.artist)));
+    links.hidden = !profiles.length && !info.tab;
+    links.scrollTop = 0;
     support.hidden = !info.tab;
-    if (info.tab) support.href = info.tab;
+    if (info.tab) setCuratedLink(support, info.tab);
     else support.removeAttribute('href');
     const label = song.preview ? song.title + ' (' + song.sourceStart + 's excerpt)' : song.title;
     dialog.querySelector('#score-downloads').setAttribute('aria-label', song.preview

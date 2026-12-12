@@ -56,3 +56,30 @@ dialog:has(> .sheet)::backdrop { background:#0009; }
 @media (max-height:540px) and (orientation:landscape) {
   .sheet { padding-top:6px; }
 }
+
+/* Keep the confirmation centered over the originating sheet. */
+#confirm-link { width:min(380px,calc(100% - 32px)); margin:auto; border-radius:22px; }
+#confirm-title { font-size:24px; }
+#confirm-url {
+  margin:6px 0 20px;
+  color:#c8c8cf;
+  font:400 15px/1.45 var(--sans);
+  overflow-wrap:anywhere;
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+.confirm-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.confirm-actions > * {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  min-height:var(--sheet-target);
+  border-radius:12px;
+  background:#27272b;
+  font:550 15px/1.25 var(--sans);
+  text-decoration:none;
+}
+#confirm-open { background:#f5f5f7; color:#111; }
+#confirm-open svg { width:16px; height:16px; }

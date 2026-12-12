@@ -44,6 +44,36 @@
         <symbol id="tiktok" viewBox="0 0 24 24">
           <path fill="currentColor" stroke="none" d="M13 2h3.5A5.5 5.5 0 0 0 22 7.5V11q-3.1 0-5.5-1.9v6.3A6.6 6.6 0 1 1 11 8.9v3.6a3.1 3.1 0 1 0 2 2.9Z"/>
         </symbol>
+        <symbol id="website" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+        </symbol>
+        <symbol id="patreon" viewBox="0 0 24 24">
+          <path fill="currentColor" stroke="none" d="M3 12C3 5.2 6.5 2 13 2c5 0 8.4 2.9 8.4 7.1 0 4.5-3.1 5.3-6.7 6.3C10.8 16.5 11 22 7.4 22 4.1 22 3 17.3 3 12Z"/>
+        </symbol>
+        <symbol id="apple-music" viewBox="0 0 24 24">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4.8"/><path d="M10 16V8l6.5-1.4v8"/><path fill="currentColor" stroke="none" d="M10.8 13.6v2.5c0 2.7-4.6 3.2-4.6.4 0-1.7 1.4-2.2 2.6-2.5ZM17.3 12.2v2.5c0 2.7-4.6 3.2-4.6.4 0-1.7 1.4-2.2 2.6-2.5Z"/>
+        </symbol>
+        <symbol id="music" viewBox="0 0 24 24">
+          <path d="M14 16V3c.8 4.6 6 3.8 6 9"/><ellipse cx="9.5" cy="17" rx="4.5" ry="3.5" transform="rotate(-18 9.5 17)"/>
+        </symbol>
+        <symbol id="guitar-school" viewBox="0 0 24 24">
+          <path d="m2 9 10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6M22 9v7"/>
+        </symbol>
+        <symbol id="coffee" viewBox="0 0 24 24">
+          <path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6ZM17 11h2a2.5 2.5 0 0 1 0 5h-2M7 4v2.5M10.5 3v3.5M14 4v2.5"/>
+        </symbol>
+        <symbol id="sheet-music" viewBox="0 0 24 24">
+          <path d="M6 2.5h9l5 5v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2ZM14.5 3v5H20M12 16V9l3 2"/><ellipse cx="9.8" cy="16" rx="2.2" ry="1.8"/>
+        </symbol>
+        <symbol id="deezer" viewBox="0 0 24 24">
+          <path stroke-width="2.2" d="M2.4 9v3M5.6 6v9M8.8 5v13M12 8v12M15.2 5v13M18.4 6v9M21.6 9v3"/>
+        </symbol>
+        <symbol id="soundslice" viewBox="0 0 24 24">
+          <path d="M2 10v4M5.5 7v10M9 4v8M15 12v8M18.5 7v10M22 10v4M15 3 9 21"/>
+        </symbol>
+        <symbol id="store" viewBox="0 0 24 24">
+          <path d="M5 7h14l1.5 12q.2 2-2 2h-13q-2.2 0-2-2ZM8.5 10V6a3.5 3.5 0 0 1 7 0v4"/>
+        </symbol>
       </defs>
     </svg>
     <main id="stage">
@@ -146,25 +176,15 @@
                   <svg aria-hidden="true"><use href="#sheet-x"/></svg>
                 </button>
               </header>
-              <div class="line artist-row">
-                <span id="details-artist"></span>
-                <nav aria-label="Artist profiles">
-                  <span id="artist-profiles"></span>
-                  <button type="button" id="more-profiles" class="center" aria-label="More artist links" aria-expanded="false" aria-controls="artist-links" hidden>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>
-                    </svg>
-                  </button>
-                </nav>
-              </div>
-              <nav id="artist-links" aria-label="More artist links" hidden></nav>
-              <a id="artist-tab" class="line" target="_blank" rel="noopener noreferrer" hidden>
-                <span>
+              <p id="details-artist"></p>
+              <nav id="artist-links" aria-label="Artist links" hidden>
+                <a id="artist-tab" target="_blank" rel="noopener noreferrer" hidden>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.4a5.6 5.6 0 0 1 8-8l.4.5.4-.5a5.6 5.6 0 0 1 8 8Z"/></svg>
-                  Support the artist
-                </span>
-                <span>Official tab <svg aria-hidden="true"><use href="#external"/></svg></span>
-              </a>
+                  Support the artist <span>Official tab</span>
+                  <svg aria-hidden="true"><use href="#external"/></svg>
+                </a>
+                <div id="artist-profiles"></div>
+              </nav>
               <nav id="score-downloads" aria-label="Download generated tabs">
                 <a data-file="tab.txt" download><svg aria-hidden="true"><use href="#download"/></svg>ASCII</a>
                 <a data-file="tab.gp5" download><svg aria-hidden="true"><use href="#download"/></svg>Guitar Pro</a>
@@ -202,6 +222,21 @@
                   Robin Kim on X <svg aria-hidden="true"><use href="#external"/></svg>
                 </a>
               </nav>
+            </div>
+          </dialog>
+          <dialog id="confirm-link" aria-labelledby="confirm-title" aria-describedby="confirm-url">
+            <div class="sheet">
+              <header tabindex="-1" autofocus>
+                <h2 id="confirm-title">Open this link?</h2>
+                <button class="sheet-close" type="button" aria-label="Close link confirmation">
+                  <svg aria-hidden="true"><use href="#sheet-x"/></svg>
+                </button>
+              </header>
+              <p id="confirm-url" dir="ltr"></p>
+              <div class="confirm-actions">
+                <button type="button" id="confirm-cancel">Cancel</button>
+                <a id="confirm-open" target="_blank" rel="noopener noreferrer">Open link <svg aria-hidden="true"><use href="#external"/></svg></a>
+              </div>
             </div>
           </dialog>
         </div>

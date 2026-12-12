@@ -1,4 +1,4 @@
-import { mountSheet } from './sheets.js';
+import { mountExternalLinks, mountSheet } from './sheets.js';
 import { mountDetails } from './details.js';
 import { libraryEntries, mountPicker } from '../song-picker.js';
 import { rememberPlayer } from './checkout.js';
@@ -481,6 +481,7 @@ $('#movie').onkeydown = (e) => {
   }
 };
 mountSheet($('#prefs'), $('#settings'));
+mountExternalLinks(view, $('#confirm-link'));
 const colorPreference = 'nocturne.color';
 const colors = $('#colors');
 function applyColor(input) {
