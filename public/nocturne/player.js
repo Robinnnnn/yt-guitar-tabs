@@ -9,7 +9,7 @@ import { createOpalVelvet } from './opal-velvet.js';
 import { createPixel } from './pixel.js';
 import { createStarlight, starHues } from './starlight.js';
 import { chordAccents, createGlowRenderer, glowFrame, nextGlow, noteEnergy, resolveGlow, soundingNotes, spotlightHues } from './glow.js';
-import { attackAt, fretSize, hitColumn, layoutScore, lineAt, makeLines, mountTabGestures, scoreClock } from './navigation.js';
+import { attackAt, fretSize, hitColumn, layoutScore, lineAt, makeLines, mountTabGestures, scoreClock, slideColumns } from './navigation.js';
 import { createScrubFrames } from './scrub-frames.js';
 import { createSnowfall, iceHues } from './snowfall.js';
 import { createScrubAudio } from './scrub-audio.js';
@@ -26,7 +26,7 @@ let effect = resolveGlow(query.get('glow'), query.get('song'));
 const { drawGlow, drawGlimmers } = createGlowRenderer(ctx);
 const drawStrings = createStrings(ctx);
 let snow, pixel, stars, bands, opalVelvet;
-let accents;
+let accents, slides;
 let colorHue = null;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let pendingTime = null;
@@ -52,6 +52,7 @@ function timestamp(t) {
   return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
 }
 function resize() {
+  slides = null;
   cinema = getComputedStyle(view).getPropertyValue('--cinema').trim() === '1';
   const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
   canvas.width = Math.round(canvas.clientWidth * dpr);
@@ -206,15 +207,38 @@ function drawLights(t, layout, step, cy, size, w, rowHeight) {
   if (effect === 'glimmer' && !reduced) drawGlimmers(t, events, positions, cy, radius, hueFor);
 }
 
+function drawSlides(positions, cy, size) {
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (const { index, x } of positions) {
+    const column = slides.get(index);
+    if (!column) continue;
+    for (const { string, direction, center } of column.marks) {
+      const y = cy(string);
+      ctx.moveTo(x + center - size * 0.19, y + direction * size * 0.29);
+      ctx.lineTo(x + center + size * 0.19, y - direction * size * 0.29);
+    }
+  }
+  ctx.strokeStyle = '#08080ce0';
+  ctx.lineWidth = size * 0.24;
+  ctx.stroke();
+  ctx.strokeStyle = effect === 'snowfall' ? '#c9edff' : '#ffffffeb';
+  ctx.lineWidth = Math.max(1.25, size * 0.105);
+  ctx.stroke();
+  ctx.restore();
+}
+
 function score(t, w, H) {
-  const layout = layoutScore(events, starts, openingPage, t, rows, moving, w, singleStart);
+  const rowHeight = H / rows,
+    step = rowHeight / (stringCount + (rows === 1 ? 1.55 : 1.15)),
+    sz = fretSize(step, w, rows, cinema);
+  slides ??= slideColumns(events, w, sz, moving);
+  const layout = layoutScore(events, starts, openingPage, t, rows, moving, w, singleStart, slides);
   singleStart = layout.singleStart;
   const { active, activeRow, lines, lightPositions, left, right, head } = layout;
   const showHead = !moving || (rows === 1 && canvas.classList.contains('dragging'));
   targets.length = 0;
-  const rowHeight = H / rows,
-    step = rowHeight / (stringCount + (rows === 1 ? 1.55 : 1.15)),
-    sz = fretSize(step, w, rows, cinema);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const winter = effect === 'snowfall';
@@ -271,6 +295,7 @@ function score(t, w, H) {
     if (playingLine && effect === 'pixel' && !still) {
       pixel.cheer(t, layout, moving, cy(1), step, pixelScale);
     }
+    if (slides.size) drawSlides(positions, cy, sz);
     for (const { index, x } of positions) {
       if (!moving) ctx.globalAlpha = clamp(Math.min(x - left, right - x) / (0.037 * w), 0, 1);
       for (const note of events[index].notes) {
@@ -564,6 +589,7 @@ function mountLighting() {
   const label = name => name[0].toUpperCase() + name.slice(1);
   function apply(name) {
     effect = name;
+    slides = null;
     moving = !effect; // Retain the playhead behavior of old Original links.
     const current = effect ?? 'original';
     view.dataset.glow = current;
@@ -617,6 +643,7 @@ function playPerformance(song, data, params) {
   scrubPrompt(false);
 
   events = data.events;
+  slides = null;
   stringCount = data.strings;
   pendingTime = openingTime(song, events, params);
   starts = makeLines(events);

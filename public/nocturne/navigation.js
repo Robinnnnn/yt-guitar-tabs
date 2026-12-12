@@ -66,7 +66,37 @@ export function lineAt(starts, index) {
   );
 }
 
-export function layoutScore(events, starts, openingPage, time, rows, moving, width, singleStart = null) {
+// A slide is an explicit link to the next fret on the same string. Find
+// the destination before laying out the viewport so a drag cannot change
+// which notes are joined. Leave the landing on its exact time and reserve
+// just enough space to read a quick grace chord and its diagonal strokes.
+export function slideColumns(events, width, size, moving) {
+  const columns = new Map();
+  const next = new Map();
+  const scale = pixelsPerSecond(width, moving);
+  for (let i = events.length - 1; i >= 0; i--) {
+    const marks = [];
+    let offset = 0;
+    for (const note of events[i].notes) {
+      const { string, fret, slide_to_fret: to } = note;
+      const target = next.get(string);
+      next.set(string, { index: i, fret });
+      if (!(to > 0 && fret > 0 && to !== fret && target?.fret === to)) continue;
+      const j = target.index;
+      const distance = (events[j].time - events[i].time) * scale + (columns.get(j)?.offset ?? 0);
+      const fromEdge = size * (fret >= 10 ? 0.68 : 0.4);
+      const toEdge = size * (to >= 10 ? 0.68 : 0.4);
+      offset = Math.min(offset, distance - fromEdge - toEdge - size * 0.72);
+      marks.push({ string, direction: Math.sign(to - fret), center: (distance + fromEdge - toEdge) / 2 });
+    }
+    if (!marks.length) continue;
+    for (const mark of marks) mark.center -= offset / 2;
+    columns.set(i, { marks, offset });
+  }
+  return columns;
+}
+
+export function layoutScore(events, starts, openingPage, time, rows, moving, width, singleStart = null, slides = null) {
   const active = attackAt(events, time);
   const current = lineAt(starts, active);
   const activeRow = moving && rows === 2 ? Math.abs(current - openingPage) % 2 : 0;
@@ -100,7 +130,7 @@ export function layoutScore(events, starts, openingPage, time, rows, moving, wid
     const end = paged ? (starts[page + 1] ?? events.length) : events.length;
     const notes = [];
     for (let index = start; index < end; index++) {
-      const x = originX + (events[index].time - originTime) * scale;
+      const x = originX + (events[index].time - originTime) * scale + (slides?.get(index)?.offset ?? 0);
       if (x >= right || (single && events[index].time - singleStart > lineSeconds)) break;
       if (x >= left && (!single || events[index].time >= singleStart - 0.0005)) notes.push({ index, x });
       if (x < left && x >= lightEdge) trails.push({ index, x });
