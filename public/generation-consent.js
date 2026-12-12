@@ -156,14 +156,17 @@ async function confirmPaid(input, signal) {
   const title = byId('signin-title');
   const description = byId('signin-description');
   const submit = byId('signin-confirm');
-  const saved = [title.textContent, description.textContent, submit.textContent];
+  const label = submit.firstElementChild ?? submit;
+  const brand = submit.lastElementChild;
+  const saved = [title.textContent, description.textContent, label.textContent];
+  if (brand) brand.hidden = true;
   const full = input.mode === 'full';
   const duration = secondsFor(input);
   title.textContent = full ? 'Transcribe full track?' : 'Transcribe preview?';
   description.textContent = (full && !duration
     ? 'The duration is unknown. The price shown is per minute for the entire track. ' : '')
     + 'Astra will use your existing OpenRouter credits. The final cost depends on the recording.';
-  submit.textContent = full ? 'Start full track' : 'Start preview';
+  label.textContent = full ? 'Start full track' : 'Start preview';
   try {
     if (!await confirmOpenRouter(signal)) return 'cancel';
     if (full && duration !== secondsFor(input)) {
@@ -171,7 +174,8 @@ async function confirmPaid(input, signal) {
     }
     return 'existing';
   } finally {
-    [title.textContent, description.textContent, submit.textContent] = saved;
+    [title.textContent, description.textContent, label.textContent] = saved;
+    if (brand) brand.hidden = false;
   }
 }
 

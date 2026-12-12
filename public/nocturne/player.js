@@ -677,7 +677,7 @@ async function mountLibrary() {
   if (!response.ok) throw new Error('Missing catalog');
   const songs = songList(await response.json());
   let request, current;
-  const add = { value: '/?add=1', title: 'Transcribe your own', detail: 'YouTube · OpenRouter', divider: true };
+  const add = { value: '/?add=1', title: 'Transcribe your own', detail: 'YouTube', divider: true };
   const performances = songs.map(song => ({
     value: song.id, title: song.title, detail: credit(song), poster: song.poster, glow: resolveGlow(null, song.id),
   }));

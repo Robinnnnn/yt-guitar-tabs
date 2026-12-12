@@ -279,7 +279,10 @@ export function mountGenerationForm({signal = new AbortController().signal, navi
       ? 'Check notes and fingerings against the video. Turn off for a free audio-only tab.'
       : 'GAPS estimates notes and fingerings from the audio.' + (signedIn ? '' : ' Sign in to save the tab.');
     const action = mode === 'full' ? 'full track' : 'preview';
-    remoteOpen.textContent = !signedIn ? 'Continue with OpenRouter'
+    const brand = remoteOpen.lastElementChild;
+    const label = remoteOpen.firstElementChild ?? remoteOpen;
+    if (brand) brand.hidden = signedIn;
+    label.textContent = !signedIn ? (brand ? 'Continue with' : 'Continue with OpenRouter')
       : primary.checked ? 'Review ' + action + ' cost' : (resume ? 'Resume ' : 'Start ') + action;
   }
   const refreshEstimate = mountEstimate(signal, readInput, () => mode, songs, selection);

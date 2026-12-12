@@ -109,17 +109,24 @@ test('a connected checkout waits for explicit confirmation and restores the sign
   t.after(() => controller.abort());
   const dialog = element('signin-dialog');
   const button = element('signin-confirm');
-  button.textContent = 'Continue to OpenRouter';
+  const action = button.firstElementChild = {textContent:'Continue to'};
+  const provider = button.lastElementChild = {textContent:'OpenRouter',hidden:false};
+  t.after(() => {
+    delete button.firstElementChild;
+    delete button.lastElementChild;
+  });
   dialog.showModal = () => { dialog.open = true; };
   for (const answer of ['cancel','continue']) {
     const decision = chooseGrant(input('preview'), 30, controller.signal, '/?add=1&action=preview', true);
     assert.equal(dialog.open, true);
-    assert.equal(button.textContent, 'Start preview');
+    assert.equal(action.textContent, 'Start preview');
+    assert.equal(provider.hidden, true);
     dialog.open = false;
     dialog.returnValue = answer;
     dialog.dispatchEvent(new Event('close'));
     assert.equal(await decision, answer === 'cancel' ? 'cancel' : 'existing');
-    assert.equal(button.textContent, 'Continue to OpenRouter');
+    assert.equal(action.textContent, 'Continue to');
+    assert.equal(provider.hidden, false);
   }
 });
 

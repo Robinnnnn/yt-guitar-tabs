@@ -85,7 +85,7 @@
       </fieldset>
       <p id="checkout-billing"></p>
       <p id="remote-limit-note" hidden></p>
-      <button id="remote-open" type="submit">Continue with OpenRouter</button>
+      <button id="remote-open" type="submit"><span>Continue with</span> <span class="openrouter-name">OpenRouter</span></button>
       <p id="checkout-status" role="status"></p>
       <button id="legacy-resume" type="submit" formnovalidate value="legacy" hidden></button>
       <details class="checkout-study">
@@ -109,14 +109,14 @@
         <p>These Astra tests used a subscription. Results vary by recording and may differ on OpenRouter.</p>
       </details>
       <details class="checkout-study">
-        <summary>What happened to Gemini Decisions 1?</summary>
-        <p>Gemini helped choose fingerings for notes GAPS found. In the first 30 seconds of Chopin’s Nocturne, it raised the number of matches with the published tab from 33 to 36 out of 76. Our best two-pass Gemini setup matched 51, with no extra notes.</p>
-        <p>We switched to Astra for new tabs because it can also add missed notes and remove notes that weren’t played. With GAPS, Basic Pitch and a second review, Astra matched 74 of 76 positions and added three extra notes.</p>
-      </details>
-      <details class="checkout-study">
         <summary>How do estimates work?</summary>
         <p>GAPS and Basic Pitch find notes in the recording. Astra checks them against the video in two passes per 15 seconds of music. A 15-second test on My Foolish Heart cost $0.77. Processing times vary with the queue and the performance.</p>
         <p>Full tracks can be up to 20 minutes. If the length is unavailable, we show a per-minute price. A spending limit caps what the app can use. OpenRouter bills the actual usage.</p>
+      </details>
+      <details class="checkout-study">
+        <summary>What happened to Gemini Decisions 1?</summary>
+        <p>Gemini helped choose fingerings for notes GAPS found. In the first 30 seconds of Chopin’s Nocturne, it raised the number of matches with the published tab from 33 to 36 out of 76. Our best two-pass Gemini setup matched 51, with no extra notes.</p>
+        <p>We switched to Astra for new tabs because it can also add missed notes and remove notes that weren’t played. With GAPS, Basic Pitch and a second review, Astra matched 74 of 76 positions and added three extra notes.</p>
       </details>
       <button id="local-open" type="button" aria-haspopup="dialog" hidden>Local command-line instructions</button>
     </form>
@@ -210,7 +210,7 @@
     <form method="dialog">
       <button value="cancel">Cancel</button>
       <button id="signin-existing" value="existing" hidden>Use remaining</button>
-      <button id="signin-confirm" value="continue">Continue to OpenRouter</button>
+      <button id="signin-confirm" value="continue"><span>Continue to</span> <span class="openrouter-name">OpenRouter</span></button>
     </form>
   </dialog>
   <dialog id="analysis-dialog" aria-labelledby="analysis-title">

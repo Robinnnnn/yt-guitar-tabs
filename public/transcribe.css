@@ -43,6 +43,16 @@
   }
   & #connection-message { padding:10px 0; font-size:14px; border:0; }
   & :focus-visible:not(:where(#youtube-url)) { outline:2px solid #c3d4ff; outline-offset:3px; }
+  & .openrouter-name { white-space:nowrap; font-weight:600; }
+  & .openrouter-name::before {
+    content:"";
+    display:inline-block;
+    width:1.35em;
+    aspect-ratio:1024 / 730;
+    vertical-align:-.13em;
+    margin:0 .3em 0 .15em;
+    background:url("/openrouter-ink.svg") center / contain no-repeat;
+  }
   & #signin-dialog { border-radius:18px; background:#19191c; }
   & #signin-dialog::backdrop { background:#000b; }
   & #signin-title { font:italic 27px/1.15 Georgia,serif; letter-spacing:-.035em; }
