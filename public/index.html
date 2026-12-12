@@ -90,12 +90,28 @@
       <button id="legacy-resume" type="submit" formnovalidate value="legacy" hidden></button>
       <details class="checkout-study">
         <summary>How accurate are the tabs?</summary>
-        <p>We checked 30 seconds of Chopin’s Nocturne against the published tab. A match needed the same string and fret within 0.1 seconds.</p>
-        <dl>
-          <div><dt>GAPS alone</dt><dd>33 of 76 notes matched</dd></div>
-          <div><dt>With Astra</dt><dd>74 of 76 notes matched</dd></div>
-        </dl>
-        <p>Astra also added three extra notes. This was one blind test using a subscription. Results vary by recording and may differ on OpenRouter.</p>
+        <p>We checked the first 30 seconds of Chopin’s Nocturne against <a href="https://ilonaguitar.gumroad.com/l/chopinnocturne" target="_blank" rel="noopener noreferrer">Ilona Skowrońska’s published tab</a>. A match needed the same string and fret within 0.1 seconds. Extra notes had no matching pitch in that window.</p>
+        <table>
+          <caption class="sr-only">Matches out of 76 published notes and extra notes in each transcription</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Matched</th><th scope="col">Extra</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Astra alone</th><td>18 / 76</td><td>55</td></tr>
+            <tr><th scope="row">Basic Pitch alone</th><td>32 / 76</td><td>9</td></tr>
+            <tr><th scope="row">GAPS alone</th><td>33 / 76</td><td>0</td></tr>
+            <tr><th scope="row">Basic Pitch + Astra</th><td>70 / 76</td><td>1</td></tr>
+            <tr><th scope="row">Basic Pitch + Astra (repeat)</th><td>74 / 76</td><td>2</td></tr>
+            <tr><th scope="row">GAPS + Basic&nbsp;Pitch + Astra</th><td>74 / 76</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <p>Astra alone worked from the video and its audio. Basic Pitch and GAPS detect notes and their timing. Without Astra, the app maps those notes to strings and frets automatically.</p>
+        <p>These Astra tests used a subscription. Results vary by recording and may differ on OpenRouter.</p>
+      </details>
+      <details class="checkout-study">
+        <summary>What happened to Gemini Decisions 1?</summary>
+        <p>Gemini helped choose fingerings for notes GAPS found. In the first 30 seconds of Chopin’s Nocturne, it raised the number of matches with the published tab from 33 to 36 out of 76. Our best two-pass Gemini setup matched 51, with no extra notes.</p>
+        <p>We switched to Astra for new tabs because it can also add missed notes and remove notes that weren’t played. With GAPS, Basic Pitch and a second review, Astra matched 74 of 76 positions and added three extra notes.</p>
       </details>
       <details class="checkout-study">
         <summary>How do estimates work?</summary>

@@ -236,6 +236,7 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
+    gap:12px;
     min-height:48px;
     list-style:none;
     font-weight:500;
@@ -244,8 +245,20 @@
   & .checkout-study summary::after { content:"+"; font-size:20px; font-weight:400; }
   & .checkout-study[open] summary::after { content:"−"; }
   & .checkout-study p { margin-bottom:14px; }
-  & .checkout-study dl div { display:flex; justify-content:space-between; gap:8px; color:var(--ink); padding-block:3px; }
-  & .checkout-study dd { margin:0; font-variant-numeric:tabular-nums; }
+  & .checkout-study table {
+    width:100%;
+    margin-bottom:14px;
+    border-collapse:collapse;
+    font-variant-numeric:tabular-nums;
+    text-align:right;
+    color:var(--ink);
+  }
+  & .checkout-study :is(th,td) { padding:6px 0; font-weight:400; }
+  & .checkout-study th:first-child { text-align:left; text-wrap:balance; }
+  & .checkout-study :is(th,td):not(:first-child) { padding-left:14px; white-space:nowrap; }
+  & .checkout-study thead { color:var(--muted); font-size:13px; }
+  & .checkout-study tbody { border-block:1px solid var(--rule); }
+  & .checkout-study tbody tr:last-child > * { font-weight:600; }
 }
 
 /* The header can still open the library while a job is processing. */
