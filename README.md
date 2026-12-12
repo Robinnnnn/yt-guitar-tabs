@@ -18,6 +18,8 @@ Open [localhost:4188](http://localhost:4188/) to try the 12-second string-crossi
 
 This repository contains the player, checkout, API and transcription runner used by the site. The local catalog uses an original synthesized exercise. The hosted recordings, artist transcriptions, user libraries, billing records and production configuration stay out of the distribution.
 
+Keep hosting configuration in a local `wrangler.jsonc` copied from [the template](wrangler.example.jsonc). Use the ignored `private/` directory for local source material. Git still tracks the bundled exercise, so keep personal recordings and account data separate from those sample files.
+
 ## How a transcription works
 
 1. **Transcribe your own** opens the [checkout](public/generations.js). Paste a YouTube link, then choose a 15-second preview or a full performance. A link timestamp sets the preview start.

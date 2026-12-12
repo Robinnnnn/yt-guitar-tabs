@@ -10,8 +10,39 @@ public/review-frames/
 public/**/*.mp4.parts/
 
 worker/runner-release.generated.js
-public/studies/astra/*.mp4
-public/nocturne/scrub.mp3
 public/nocturne/dynamics.json
-public/nocturne/strips/
-public/nocturne/previews/
+
+# Local deployment settings. Keep wrangler.example.jsonc generic.
+/wrangler.json
+/wrangler.jsonc
+/wrangler.toml
+/wrangler.local.*
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
+*.log
+
+# Local captures, job artifacts and additional catalogs. The original
+# practice001 exercise is tracked. Hosted assets live outside this checkout.
+/private/
+/work/
+/jobs/
+/recordings/
+/exports/
+/public/data/
+/public/media/
+/public/share/
+/public/songs/
+/public/gaps/data/
+/public/nocturne/*/
+/public/studies/
+/scripts/data/
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.mid
+*.gp5

@@ -19,10 +19,16 @@ Open the [local player](http://localhost:4188/) and choose **Transcribe your own
 
 ## Cloudflare
 
-The example Wrangler configuration uses Cloudflare Workers, Durable Objects, Containers, D1 and a private R2 bucket. Enable these services in your account and install Docker for the initial image deployment. The Node demo server serves the frontend and uses process-local state. Use the Worker for durable account history.
+Copy the [example configuration](../wrangler.example.jsonc) to a local file before adding any account information.
+
+```sh
+cp wrangler.example.jsonc wrangler.jsonc
+```
+
+Git ignores the local `wrangler.jsonc`. Keep secrets in the runtime secret store. The configuration uses Cloudflare Workers, Durable Objects, Containers, D1 and a private R2 bucket. Enable these services in your account and install Docker for the initial image deployment. The Node demo server serves the frontend and uses process-local state. Use the Worker for durable account history.
 
 1. Authenticate with `npx wrangler login`. Create the database and bucket with `npx wrangler d1 create yt-guitar-tabs-library` and `npx wrangler r2 bucket create yt-guitar-tabs-library`.
-2. Set the generated D1 database ID in [wrangler.jsonc](../wrangler.jsonc). Adjust resource names there if your account already uses them. Keep the R2 bucket private. The internal container origin in that file is routed by the Worker.
+2. Set the generated D1 database ID in your local `wrangler.jsonc`. Adjust resource names there if your account already uses them. Keep the R2 bucket private. The internal container origin in that file is routed by the Worker.
 3. Generate two independent random secrets and pipe them directly to Wrangler.
 
    ```sh
