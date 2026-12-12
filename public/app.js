@@ -180,6 +180,8 @@ const workspace = document.querySelector('.workspace');
 
 function navigate(href) {
   const url = new URL(checkoutPath(href), location.href);
+  // Public song links leave the transcription workspace for the main player.
+  if (url.searchParams.has('song')) return location.assign(url);
   if (url.href !== location.href) history.pushState(null, '', url);
   renderRoute();
 }
@@ -244,9 +246,9 @@ async function load(songs, context) {
   const back = playerReturn(params);
   const checkout = params.get('add') === '1' && !params.has('job');
   document.body.classList.toggle('player-checkout', checkout);
-  document.body.classList.toggle('player-job', Boolean(back && params.has('job')));
+  document.body.classList.toggle('player-job', params.has('job'));
   document.querySelector('meta[name="theme-color"]').content = checkout ? '#0c0c0d' : '#fcf9f0';
-  byId('return-player').hidden = !back && !checkout;
+  byId('return-player').hidden = !checkout && !params.has('job');
   byId('return-player').href = back || '/';
   byId('generation-form').hidden = !checkout;
   if (params.get('edition') === 'slides') {

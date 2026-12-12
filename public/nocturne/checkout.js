@@ -15,7 +15,7 @@ export function rememberPlayer(song, time, glow, theme) {
   const params = new URLSearchParams({ song, t: time.toFixed(3), glow });
   if (theme) params.set('theme', theme);
   try { sessionStorage.setItem(key, params.toString()); } catch { /* Back still has the timestamp. */ }
-  history.replaceState(history.state, '', '/nocturne/?' + params);
+  history.replaceState(history.state, '', '/?' + params);
 }
 
 // Never use a supplied URL as the link destination. Only restore the
@@ -29,5 +29,5 @@ export function playerReturn(params) {
       if (saved.has(name)) resume.set(name, saved.get(name));
     }
   } catch { /* Use the default player. */ }
-  return '/nocturne/' + (resume.size ? '?' + resume : '');
+  return '/' + (resume.size ? '?' + resume : '');
 }

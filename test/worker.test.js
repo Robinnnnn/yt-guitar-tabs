@@ -31,7 +31,7 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
     durableObjects:{SESSIONS:{className:'TabSession', useSQLite:true}},
     serviceBindings:{ASSETS:async req => {
       const path = new URL(req.url).pathname;
-      if (path === '/') return new Response('<title>Classic</title>');
+      if (path === '/') return new Response('<title>Checkout</title><script src="/app.js"></script>');
       if (path === '/nocturne/') return new Response('Nocturne');
       if (assets.has(path)) return json(assets.get(path));
       if (path.endsWith('.jpg')) return new Response(new Uint8Array([255,216,255,217]));
@@ -90,15 +90,24 @@ test('worker binds OAuth and paid votes to individual durable browser sessions',
   const request = (path, cookie, options = {}) => worker.dispatchFetch(origin + path, {
     redirect:'manual', ...options, headers:{...(cookie && {cookie}), ...options.headers},
   });
-  await t.test('Nocturne aliases redirect once and preserve the player query', async () => {
-    assert.equal((await request('/')).status, 200);
+  await t.test('public and demo catalogs use the same player at root, including previous classic links', async () => {
     const song = assets.get('/data/songs.json')[0];
-    song.syntheticDemo = true;
-    assert.equal((await request('/')).headers.get('location'), '/nocturne/');
-    for (const path of ['/?view=classic', '/?song=practice001', '/?add=1&from=nocturne', '/?job=fixture']) {
-      assert.equal((await request(path)).status, 200);
+    for (const demo of [false, true]) {
+      song.syntheticDemo = demo;
+      for (const path of ['/', '/index.html', '/?view=classic', '/?song=practice001&t=2', '/?library=1']) {
+        const response = await request(path);
+        assert.equal(response.status, 200, path);
+        assert.equal(await response.text(), 'Nocturne', path);
+      }
     }
     delete song.syntheticDemo;
+    for (const path of ['/?add=1&from=nocturne', '/?add=1&action=full&connection=denied', '/?job=fixture&song=practice001']) {
+      const response = await request(path);
+      assert.equal(response.status, 200);
+      assert.match(await response.text(), /src="\/app\.js"/);
+    }
+  });
+  await t.test('Nocturne aliases redirect once and preserve the player query', async () => {
     for (const path of ['/Nocturne?', '/Nocturne/?', '/nocturne?', '/%5CNocturne?', '/?view=nocturne&']) {
       const response = await request(path + 'glow=echo');
       assert.equal(response.status, 303);

@@ -15,10 +15,12 @@ test('standalone catalogs never request hosted recordings or studies', async t =
   const song = songs[0];
   for (const id of ['missing', null, ...studies.map(s => s.id)]) assert.equal(songForId(songs, id), song);
   const score = read(song.data + '/score.json');
-  const { root } = previewConfig(song);
   const n = score.events.flatMap(e => e.notes).length;
-  const files = new Map([[song.data + '/score.json', score], [root + 'dynamics.json', Array(n).fill(68)]]);
-  t.mock.method(globalThis, 'fetch', async path => Response.json(files.get(path)));
+  t.mock.method(globalThis, 'fetch', async path => {
+    if (path === song.data + '/score.json') return Response.json(score);
+    assert.ok(path.pathname.endsWith('/nocturne/previews/practice001/dynamics.json'));
+    return Response.json(Array(n).fill(68));
+  });
   const { events, strings } = await loadPerformance(song);
   assert.equal(strings, 6);
   assert.equal(events[0].notes[0].dynamics, 68);
@@ -43,8 +45,23 @@ test('the hosted catalog can opt in to the full arrangement and excerpt links', 
   for (const clip of studies) assert.equal(songForId(songs, clip.id), clip);
 });
 
+test('the homepage opens at the first phrase and only old demo URLs start mid-song', () => {
+  const song = { id:'qyOFmR5Om-4', durationSeconds:283 };
+  const events = [{ time:2.45 }];
+  const params = new URLSearchParams();
+  assert.equal(openingTime(song, events, params), 2);
+  assert.equal(openingTime(song, events, params, true), 64.01);
+  params.set('glow', 'pixel');
+  assert.equal(openingTime(song, events, params, true), 66.69);
+  assert.equal(openingTime(song, events, params), 2);
+  params.set('t', '14.15');
+  assert.equal(openingTime(song, events, params, true), 14.15);
+  assert.equal(openingTime(song, events, params), 14.15);
+});
+
 test('switching songs clears the timestamp and lighting override but preserves theme', () => {
   const url = songURL('https://example.org/nocturne/?glow=opal&t=3.405&theme=studio', 'practice001');
+  assert.equal(url.pathname, '/');
   assert.equal(url.searchParams.get('song'), 'practice001');
   assert.equal(url.searchParams.has('glow'), false);
   assert.equal(url.searchParams.get('theme'), 'studio');

@@ -1,4 +1,4 @@
-import { demoHome, nocturneRedirect } from './worker/nocturne-route.js';
+import { entryDirectory, nocturneRedirect } from './worker/nocturne-route.js';
 import {renderSharePage} from './public/share.js';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
@@ -109,12 +109,14 @@ export function createTabServer({
     const {pathname} = url;
     const destination = nocturneRedirect(url, req.method);
     if (destination) return redirect(res, destination);
-    if (['/', '/index.html'].includes(pathname) && ['GET','HEAD'].includes(req.method)) {
-      const [html, catalogText] = await Promise.all([readFile(resolve(publicDir,'index.html'),'utf8'), readFile(resolve(publicDir,'data/songs.json'),'utf8')]);
-      const catalog = JSON.parse(catalogText);
-      if (demoHome(url, catalog)) return redirect(res, '/nocturne/');
+    const directory = entryDirectory(url, req.method);
+    if (directory) {
+      const [html, catalogText] = await Promise.all([
+        readFile(resolve(publicDir, '.' + directory, 'index.html'), 'utf8'),
+        readFile(resolve(publicDir, 'data/songs.json'), 'utf8'),
+      ]);
       res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store'});
-      return res.end(req.method === 'HEAD' ? undefined : renderSharePage(html,url,catalog));
+      return res.end(req.method === 'HEAD' ? undefined : renderSharePage(html, url, JSON.parse(catalogText)));
     }
     if (!/^\/(auth|api)\//.test(pathname)) {
       return files(req, res, error => {

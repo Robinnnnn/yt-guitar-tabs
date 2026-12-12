@@ -30,15 +30,15 @@ test('the back link restores only public playback state in this tab', t => {
     delete globalThis.history;
   });
   const form = new URLSearchParams('from=nocturne&add=1');
-  assert.equal(playerReturn(form), '/nocturne/');
+  assert.equal(playerReturn(form), '/');
   rememberPlayer('ej95s3triFs-full', 125.75, 'pixel', 'studio');
-  assert.equal(browserBack, '/nocturne/?song=ej95s3triFs-full&t=125.750&glow=pixel&theme=studio');
+  assert.equal(browserBack, '/?song=ej95s3triFs-full&t=125.750&glow=pixel&theme=studio');
   assert.equal(playerReturn(form), browserBack);
   assert.equal(playerReturn(new URLSearchParams('from=nocturne&job=123')), browserBack);
   store.setItem('tab-session/nocturne-return', '//example.com?job=private&action=full&from=nocturne');
-  assert.equal(playerReturn(form), '/nocturne/');
+  assert.equal(playerReturn(form), '/');
   store.getItem = () => { throw new Error('Storage disabled'); };
-  assert.equal(playerReturn(form), '/nocturne/');
+  assert.equal(playerReturn(form), '/');
 });
 
 test('both menus use the active library and suppress signed-out and failed jobs', async t => {

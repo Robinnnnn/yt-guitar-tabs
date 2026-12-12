@@ -1,7 +1,7 @@
 export function nocturneRedirect(url, method) {
   if (method !== 'GET' && method !== 'HEAD') return;
   const canonical = '/nocturne/';
-  if (url.pathname === '/' && url.searchParams.get('view') === 'nocturne') {
+  if (url.pathname === '/' && url.searchParams.get('view') === 'nocturne' && entryDirectory(url, method) === canonical) {
     const params = new URLSearchParams(url.search);
     params.delete('view');
     return canonical + (params.size ? '?' + params : '');
@@ -11,9 +11,10 @@ export function nocturneRedirect(url, method) {
   }
 }
 
-// Only the standalone demo defaults to Nocturne. Existing links and checkout
-// callbacks retain the classic player, as do full catalogs.
-export function demoHome(url, catalog) {
-  return url.pathname === '/' && !url.search &&
-    catalog.length === 1 && catalog[0].syntheticDemo === true;
+// Serve the player at the requested URL. Only checkout and private jobs
+// need the transcription workspace, including their OpenRouter callbacks.
+export function entryDirectory(url, method) {
+  if (!['GET', 'HEAD'].includes(method) || !['/', '/index.html'].includes(url.pathname)) return;
+  const params = url.searchParams;
+  return params.has('job') || params.get('add') === '1' ? '/' : '/nocturne/';
 }

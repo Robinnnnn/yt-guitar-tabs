@@ -1,6 +1,7 @@
 import { mountExternalLinks, mountSheet } from './sheets.js';
 import { mountDetails } from './details.js';
 import { libraryEntries, mountPicker } from '../song-picker.js';
+import { updateSharePage } from '../share.js';
 import { rememberPlayer } from './checkout.js';
 import { loadPerformance, openingTime, songForId, songList, songURL } from './library.js';
 import { bandHues, createBands } from './bands.js';
@@ -636,7 +637,7 @@ function playPerformance(song, data, params) {
   events = data.events;
   slides = null;
   stringCount = data.strings;
-  pendingTime = openingTime(song, events, params);
+  pendingTime = openingTime(song, events, params, location.pathname.startsWith('/nocturne/'));
   starts = makeLines(events);
   openingPage = lineAt(starts, attackAt(events, pendingTime));
   accents = chordAccents(events);
@@ -654,7 +655,7 @@ function playPerformance(song, data, params) {
   $('#artist').textContent = credit(song);
   $('#song').dataset.length = song.title.length > 25 ? 'long' : song.title.length > 17 ? 'medium' : 'short';
   $('#song').setAttribute('aria-label', 'Choose song, ' + song.title + ', ' + credit(song));
-  document.title = 'Nocturne • ' + song.title;
+  document.title = song.title + ' · YouTube to Guitar Tabs';
   canvas.setAttribute('aria-label', 'Synchronized ' + (stringCount === 7 ? 'seven' : 'six') + '-string guitar tablature');
   seek.max = song.durationSeconds;
   $('#duration').textContent = timestamp(Math.round(song.durationSeconds));
@@ -675,7 +676,8 @@ function playPerformance(song, data, params) {
 async function mountLibrary() {
   const response = await fetch('/data/songs.json');
   if (!response.ok) throw new Error('Missing catalog');
-  const songs = songList(await response.json());
+  const catalog = await response.json();
+  const songs = songList(catalog);
   let request, current;
   const add = { value: '/?add=1', title: 'Transcribe your own', detail: 'YouTube', divider: true };
   const performances = songs.map(song => ({
@@ -732,6 +734,7 @@ async function mountLibrary() {
       const data = await loadPerformance(song, signal);
       if (signal.aborted) return;
       if (push) history.pushState(null, '', url);
+      updateSharePage(url, catalog);
       const params = new URLSearchParams(location.search);
       applyLighting(resolveGlow(params.get('glow'), song.id));
       playPerformance(song, data, params);
@@ -749,7 +752,21 @@ async function mountLibrary() {
     picker.close();
     open(new URL(location.href), false);
   });
-  await open(new URL(location.href), false);
+  // Some older sign-in links return directly to the public player.
+  const url = new URL(location.href);
+  const notice = query.get('connection');
+  const library = query.get('library') === '1';
+  if (library || query.has('connection')) {
+    for (const key of ['connection', 'action', 'library']) url.searchParams.delete(key);
+    history.replaceState(null, '', url);
+  }
+  await open(url, false);
+  if (notice === 'denied' || notice === 'error') {
+    if (current) {
+      $('#alert').textContent = notice === 'denied' ? 'OpenRouter authorization was canceled.' : 'Could not connect to OpenRouter. Try connecting again.';
+      $('#alert').hidden = false;
+    }
+  } else if (library) picker.open();
 }
 mountLibrary().catch(() => {
   $('#alert').textContent = 'Could not load the song list. Reload to try again.';

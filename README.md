@@ -1,6 +1,6 @@
 # YouTube to Guitar Tabs
 
-[Play the live catalog](https://youtubetoguitartabs.com/nocturne/) · [Transcribe a performance](https://youtubetoguitartabs.com/?add=1&from=nocturne) · [Self-hosting guide](docs/self-hosting.md)
+[Play the live catalog](https://youtubetoguitartabs.com/) · [Transcribe a performance](https://youtubetoguitartabs.com/?add=1&from=nocturne) · [Self-hosting guide](docs/self-hosting.md)
 
 Follow a guitar performance on a synchronized six- or seven-string score. Swipe along the strings to seek, slow down a phrase, or tap a fret to hear it again. The button at the top right cycles through seven lighting effects. Pause and open **Song details** for ASCII, Guitar Pro and MIDI downloads, artist profiles and official editions where available.
 
@@ -16,7 +16,7 @@ npm run build
 npm start
 ```
 
-Open [localhost:4188](http://localhost:4188/) to try the 12-second string-crossing exercise. Playback and downloads work without credentials. The [classic score](http://localhost:4188/?song=practice001) is also available.
+Open [localhost:4188](http://localhost:4188/) to try the 12-second string-crossing exercise. Playback and downloads work without credentials. The homepage and [direct song links](http://localhost:4188/?song=practice001) open the same player. Existing `/nocturne/` links still work.
 
 This repository contains the player, checkout, API and transcription runner used by the site. The local catalog uses an original synthesized exercise. The hosted recordings, artist transcriptions, user libraries, billing records and production configuration stay out of the distribution.
 

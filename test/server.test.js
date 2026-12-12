@@ -52,15 +52,31 @@ async function setup(t, overrides = {}) {
   return {request, start, calls, expiresAt, setStatus:status => {keyStatus = status;}, advance:ms => {time += ms;}};
 }
 
-test('Nocturne links keep their query and resolve to the canonical directory', async t => {
+test('the root serves the player directly and preserves checkout and job pages', async t => {
   const {request} = await setup(t);
-  const catalog = await (await request('/data/songs.json')).json();
-  const home = await request('/');
-  if (catalog.length === 1 && catalog[0].syntheticDemo) assert.equal(home.headers.get('location'), '/nocturne/');
-  else assert.equal(home.status, 200);
-  for (const path of ['/?view=classic', '/?add=1&from=nocturne', '/?job=fixture', '/?library=1', '/?connection=denied']) {
-    assert.equal((await request(path)).status, 200);
+  for (const path of ['/', '/index.html', '/?view=classic', '/?song=practice001&t=5.5', '/?library=1', '/?connection=denied']) {
+    const page = await request(path);
+    assert.equal(page.status, 200, path);
+    const html = await page.text();
+    assert.match(html, /src="\/nocturne\/player\.js"/);
+    assert.doesNotMatch(html, /noindex|src="\/app\.js"/);
+    for (const [, file] of html.matchAll(/(?:href|src)="([^"]+\.(?:js|css))"/g)) {
+      assert.ok(file.startsWith('/nocturne/'), file);
+      assert.equal((await request(file)).status, 200, file);
+    }
   }
+  const head = await request('/', null, {method:'HEAD'});
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+  for (const path of ['/?add=1', '/?add=1&from=nocturne', '/?add=1&library=1', '/?job=fixture', '/?job=fixture&view=nocturne']) {
+    const html = await (await request(path)).text();
+    assert.match(html, /src="\/app\.js"/);
+    assert.doesNotMatch(html, /src="\/nocturne\/player\.js"/);
+  }
+});
+
+test('existing Nocturne links preserve the original demo and their query', async t => {
+  const {request} = await setup(t);
   const query = '?glow=echo&next=//example.org&name=a%20b';
   for (const path of ['/Nocturne', '/Nocturne/', '/nocturne', '/%5CNocturne', '/%5cnOCTURNE/']) {
     const response = await request(path + query);

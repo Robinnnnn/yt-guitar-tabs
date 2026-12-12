@@ -103,7 +103,7 @@ export function mountPicker(trigger, list, entries, choose, currentType, onOpen,
       if (event.target !== trigger && !trigger.contains(event.target) && !list.contains(event.target)) setOpen(false);
     });
   }
-  window.addEventListener('pageshow', () => setOpen(false));
+  window.addEventListener('pageshow', event => { if (event.persisted) setOpen(false); });
   return {setCurrent, close:() => setOpen(false), open:() => setOpen(true), refresh:() => { if (!list.hidden) { populate(); setOpen(true); } }};
 }
 

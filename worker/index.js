@@ -1,4 +1,4 @@
-import { demoHome, nocturneRedirect } from './nocturne-route.js';
+import { entryDirectory, nocturneRedirect } from './nocturne-route.js';
 import {renderSharePage} from '../public/share.js';
 import { DurableObject } from 'cloudflare:workers';
 import { reviewEvent, reviewId, ReviewError } from './review.js';
@@ -82,14 +82,11 @@ async function dispatch(request, env) {
   const url = new URL(request.url);
   const destination = nocturneRedirect(url, request.method);
   if (destination) return redirect(destination);
-  if (['/', '/index.html'].includes(url.pathname) && ['GET','HEAD'].includes(request.method)) {
-    const [page, catalog] = await Promise.all(['/', '/data/songs.json'].map(path => env.ASSETS.fetch(new Request(new URL(path,url)))));
+  const directory = entryDirectory(url, request.method);
+  if (directory) {
+    const [page, catalog] = await Promise.all([directory, '/data/songs.json'].map(path => env.ASSETS.fetch(new Request(new URL(path,url)))));
     if (!page.ok) return page;
     const songs = catalog.ok ? await catalog.json() : [];
-    if (demoHome(url, songs)) {
-      await page.body?.cancel();
-      return redirect('/nocturne/');
-    }
     const html = renderSharePage(await page.text(), url, songs);
     return new Response(request.method === 'HEAD' ? null : html, {headers:{
       'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff',

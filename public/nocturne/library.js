@@ -51,20 +51,22 @@ export function songForId(songs, id) {
 
 export function songURL(current, id) {
   const url = new URL(current);
+  url.pathname = '/';
   url.searchParams.set('song', id);
   url.searchParams.delete('t');
   url.searchParams.delete('glow');
+  url.searchParams.delete('view');
   return url;
 }
 
-export function openingTime(song, events, params) {
+export function openingTime(song, events, params, legacyDemo = false) {
   const requested = Number(params.get('t'));
   if (params.has('t') && Number.isFinite(requested) && requested >= 0 && requested < song.durationSeconds) {
     return requested;
   }
   // Preserve the original demo links. Songs chosen from the menu open
   // just before their first attack and can be scrubbed back to zero.
-  if (song.id === defaultSong && !params.has('song')) return params.get('glow') ? 66.69 : 64.01;
+  if (legacyDemo && song.id === defaultSong && !params.has('song')) return params.get('glow') ? 66.69 : 64.01;
   return Math.max(0, events[0].time - 0.45);
 }
 
@@ -75,7 +77,7 @@ export async function loadPerformance(song, signal) {
       if (!response.ok) throw new Error('Missing tab');
       return response.json();
     }),
-    fetch(config.root + 'dynamics.json', { signal }).then(r => r.ok ? r.json() : null).catch(() => null),
+    fetch(new URL(config.root + 'dynamics.json', import.meta.url), { signal }).then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   const { events } = score;
   const notes = events.flatMap(event => event.notes);

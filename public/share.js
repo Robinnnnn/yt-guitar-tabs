@@ -41,8 +41,13 @@ export function renderSharePage(html, url, catalog) {
 export function updateSharePage(url, catalog) {
   const data = shareInfo(url,catalog);
   document.title = data.title;
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.href = data.canonical;
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    document.head.append(canonical);
+  }
+  canonical.href = data.canonical;
   for (const [attr,key,value] of meta(data)) {
     const tag = document.querySelector('meta[' + attr + '="' + key + '"]');
     if (tag) tag.content = value;
